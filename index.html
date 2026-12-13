@@ -50,10 +50,10 @@ header nav a:hover{text-decoration:underline}
 .stats b{display:block;font-family:"Archivo Black",sans-serif;font-size:34px;line-height:1}
 .stats span{font-size:14px;opacity:.9}
 .top{background:#fff;color:#151214;border-radius:18px;padding:24px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.top .tag{position:absolute;top:-18px;right:20px;background:var(--yel);color:#151214;font-family:"Archivo Black",sans-serif;font-size:42px;padding:6px 18px;border-radius:12px;transform:rotate(4deg)}
+.top .tag{z-index:2;position:absolute;top:-18px;right:20px;background:var(--yel);color:#151214;font-family:"Archivo Black",sans-serif;font-size:42px;padding:6px 18px;border-radius:12px;transform:rotate(4deg)}
 .top small{font-weight:600;color:#e2231a}
 .top h2{font-size:clamp(24px,3vw,32px);margin:6px 0 4px}
-.top .ill{height:150px;display:grid;place-items:center;background:#fde7e4;border-radius:12px;margin-bottom:16px}
+.top .ill{position:relative;overflow:hidden;height:220px;display:grid;place-items:center;background:#fde7e4;border-radius:12px;margin-bottom:16px}
 .top .ill svg{height:110px;width:auto}
 .top .pr{display:flex;align-items:baseline;gap:12px;margin:8px 0 16px}
 .top .pr b{font-family:"Archivo Black",sans-serif;font-size:36px}
@@ -108,8 +108,11 @@ main .w{padding-top:8px;padding-bottom:48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
 .card .ill{position:relative;height:130px;display:grid;place-items:center;background:var(--red2)}
+.card .ill{height:190px}
 .card .ill svg{height:80px;width:auto;color:var(--red)}
-.card .pct{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-family:"Archivo Black",sans-serif;font-size:20px;padding:2px 10px;border-radius:8px}
+.ill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ill .ph{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px}
+.card .pct{z-index:1;position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-family:"Archivo Black",sans-serif;font-size:20px;padding:2px 10px;border-radius:8px}
 .card .pct.hot{background:var(--yel);color:#151214}
 .card .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card .store{font-size:13px;font-weight:800;color:var(--red);text-transform:none}
@@ -171,10 +174,11 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <h2>À savoir</h2>
       <p>Les stocks et les prix bougent tous les jours, surtout pendant le Boxing Day. Vérifiez toujours le prix final avant de payer.</p>
       <p>Pour certains magasins (MEC, Gap, Best Buy), le lien mène à la page des aubaines plutôt qu'à la fiche produit. Chez Best Buy, le prix régulier est estimé à partir du montant « économisez » affiché.</p>
+      <p>Les photos montrent le type d'article, pas le produit exact : voyez la fiche du détaillant pour la couleur et le modèle.</p>
     </div>
   </div>
 </section>
-<footer><div class="w"><span>Rabais Boréal — aubaines canadiennes</span><span>Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : 12 décembre 2026</span></div></footer>
+<footer><div class="w"><span>Rabais Boréal — aubaines canadiennes · Photos d'illustration : Unsplash</span><span>Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : 12 décembre 2026</span></div></footer>
 
 <script>
 {
@@ -259,6 +263,22 @@ s:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><
 p:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M4 54 24 18l10 16 8-10 18 30z"/><path d="M24 18l5 9-5-3-5 3z" fill="#fff"/></svg>',
 e:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6"><path d="M12 36v-6a20 20 0 0 1 40 0v6"/><rect x="8" y="34" width="12" height="20" rx="4" fill="currentColor"/><rect x="44" y="34" width="12" height="20" rx="4" fill="currentColor"/></svg>',
 m:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 6 4 30h8v26h40V30h8z"/></svg>'};
+const U="https://images.unsplash.com/photo-";
+const PH={puffer:"1706765779494-2705542ebe74",coatF:"1592327877233-90b9bfd92e48",coatM:"1619603364904-c0498317e145",rack:"1773217509556-d64efab5f150",hoodie:"1624548140129-74786c5f1279",knit:"1773747310662-e7cc9e681226",knit2:"1574201635302-388dd92a4c3f",jeans:"1602293589930-45aad59ba3ab",active:"1618355281951-a174b87198e2",sneak:"1600269452121-4f2416e55c28",sneak2:"1595950653106-6c9ebd614d3a",boots:"1608256246200-53e635b5b65f",boots2:"1605732440685-d0654d81aa30",dress:"1550998358-08b4f83dc345",heels:"1535043934128-cf0b28d52f95",bag:"1598532163257-ae3c6b2524b6",bag2:"1584917865442-de89df76afd3",bag3:"1614179689702-355944cd0918",scarf:"1457545195570-67f207084966",kids:"1770954179366-7a85687c1b64",ski:"1631779202803-7f1415c87a9d",tv:"1560169897-fc0cdbdfa4d5",audio:"1505740420928-5e560c06d30e",audio2:"1618366712010-f4ae9c647dcb",robe:"1704428381445-dc61b037cfd2"};
+const pick=x=>{const n=x.n,t=r=>r.test(n);
+ if(x.c==="e")return t(/Beats|AirPods/)?(t(/AirPods/)?"audio2":"audio"):"tv";
+ if(x.c==="m")return"robe";
+ if(x.c==="p")return t(/Luge|Mitaines/)?"kids":"ski";
+ if(x.c==="s")return t(/Scarf/)?"scarf":t(/Cierraa|poign/)?"bag2":t(/bandouli|Aliciequilted/)?"bag3":"bag";
+ if(x.c==="c")return t(/talon|escarpin|ballerine|sandale/i)?"heels":t(/derby|mocassin/i)?"dress":t(/Boot|botte|Chelsea|Zamberlan|Keen/i)?(t(/UGG|Keen|Chelsea/)?"boots2":"boots"):(t(/Hoka|Cloudmonster|Norvan/)?"sneak2":"sneak");
+ if(t(/Jean/i))return"jeans";
+ if(t(/Legging|Pant|Jogger|Short 7|Yoga/i))return"active";
+ if(t(/Parka|Doudoune|Down|Puffer/i))return"puffer";
+ if(t(/Trench|Long Coat|Duffle|Swing/i))return x.g==="Homme"?"coatM":"coatF";
+ if(t(/Hood|Kangourou|Sweatshirt|Coton ouat|Fleece|Full Zip/i))return"hoodie";
+ if(t(/Pull|Sweater|Cardigan|Crewneck|cachemire|T-shirt|T-Shirt|Polo|Short-Sleeve/i))return x.g==="Homme"?"knit":"knit2";
+ return"rack"};
+const IMG=x=>`<img src="${U+PH[pick(x)]}?auto=format&fit=crop&w=640&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="ph">Photo d'illustration</span>`;
 const SOVRN_KEY=""; // clé API Sovrn Commerce : la coller ici, entre les guillemets
 const L=u=>SOVRN_KEY?"https://redirect.viglink.com?key="+SOVRN_KEY+"&u="+encodeURIComponent(u):u;
 const $=id=>document.getElementById(id);
@@ -269,7 +289,7 @@ const stores=[...new Set(D.map(x=>x.s))].sort();
 $("sN").textContent=D.length;$("sS").textContent=stores.length;
 const best=[...D].sort((a,b)=>b.d-a.d)[0];$("sM").textContent="-"+best.d+" %";
 const hero=D.find(x=>x.n.startsWith("Arc'teryx Liatris"))||best;
-$("topDeal").innerHTML=`<span class="tag">-${hero.d} %</span><div class="ill" style="color:#e2231a">${ICO[hero.c]}</div><small>Deal vedette · ${esc(hero.s)}</small><h2>${esc(hero.n)}</h2><div>${esc(CAT[hero.c])} · ${esc(hero.g)}</div><div class="pr"><b>${f(hero.p)}</b><s>${f(hero.o)}</s></div><a class="cta" href="${esc(L(hero.u))}" target="_blank" rel="sponsored noopener">Voir l'offre</a>`;
+$("topDeal").innerHTML=`<span class="tag">-${hero.d} %</span><div class="ill" style="color:#e2231a">${ICO[hero.c]}${IMG(hero)}</div><small>Deal vedette · ${esc(hero.s)}</small><h2>${esc(hero.n)}</h2><div>${esc(CAT[hero.c])} · ${esc(hero.g)}</div><div class="pr"><b>${f(hero.p)}</b><s>${f(hero.o)}</s></div><a class="cta" href="${esc(L(hero.u))}" target="_blank" rel="sponsored noopener">Voir l'offre</a>`;
 
 $("st").innerHTML+=stores.map(s=>`<option>${esc(s)}</option>`).join("");
 let cat="";
@@ -282,7 +302,7 @@ const draw=()=>{
   const S={d:(a,b)=>b.d-a.d,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,e:(a,b)=>b.e-a.e};
   r.sort(S[so]);
   $("cnt").textContent=r.length+" article"+(r.length>1?"s":"")+" en solde";
-  $("grid").innerHTML=r.length?r.map(x=>`<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${x.d} %</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(x.n)}</h3><span class="meta">${esc(CAT[x.c])} · ${esc(x.g)}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>Économie ${f(x.e)}</em></div><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">Voir l'offre</a></div></article>`).join(""):'<p class="empty">Aucun article ne correspond. Essayez un autre filtre.</p>';
+  $("grid").innerHTML=r.length?r.map(x=>`<article class="card"><div class="ill">${ICO[x.c]}${IMG(x)}<span class="pct${x.d>=50?" hot":""}">-${x.d} %</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(x.n)}</h3><span class="meta">${esc(CAT[x.c])} · ${esc(x.g)}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>Économie ${f(x.e)}</em></div><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">Voir l'offre</a></div></article>`).join(""):'<p class="empty">Aucun article ne correspond. Essayez un autre filtre.</p>';
 };
 
 const P=[
