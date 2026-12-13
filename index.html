@@ -279,8 +279,8 @@ const pick=x=>{const n=x.n,t=r=>r.test(n);
  if(t(/Pull|Sweater|Cardigan|Crewneck|cachemire|T-shirt|T-Shirt|Polo|Short-Sleeve/i))return x.g==="Homme"?"knit":"knit2";
  return"rack"};
 const IMG=x=>`<img src="${U+PH[pick(x)]}?auto=format&fit=crop&w=640&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="ph">Photo d'illustration</span>`;
-const SOVRN_KEY=""; // clé API Sovrn Commerce : la coller ici, entre les guillemets
-const L=u=>SOVRN_KEY?"https://redirect.viglink.com?key="+SOVRN_KEY+"&u="+encodeURIComponent(u):u;
+const SOVRN_KEY="e7c22489b614338773d99ee582c2951d"; // clé API Sovrn Commerce (rabais-boreal.github.io)
+const L=u=>SOVRN_KEY&&!u.includes("sovrn.co/")?"https://redirect.viglink.com?key="+SOVRN_KEY+"&u="+encodeURIComponent(u):u;
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const f=n=>n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
