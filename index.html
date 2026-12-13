@@ -77,7 +77,7 @@ header nav a:hover{text-decoration:underline}
         <div><b id="sS">—</b><span data-i="sS">détaillants</span></div>
         <div><b id="sM">—</b><span data-i="sM">meilleur rabais</span></div>
       </div>
-      <p class="note" data-i="note">Prix relevés le 12 décembre 2026. Ils changent vite : le prix final est celui affiché chez le détaillant. Certains liens sont des liens d'affiliation : nous pouvons toucher une commission si vous achetez, sans frais pour vous.</p>
+      <p class="note" data-i="note">Prix relevés le <span class="upd"></span>. Ils changent vite : le prix final est celui affiché chez le détaillant. Certains liens sont des liens d'affiliation : nous pouvons toucher une commission si vous achetez, sans frais pour vous.</p>
     </div>
     <div class="top" id="topDeal"></div>
   </div>
@@ -180,82 +180,12 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
 </section>
-<footer><div class="w"><span data-i="f1">Rabais Boréal — aubaines canadiennes</span><span data-i="f2">Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : 12 décembre 2026</span></div></footer>
+<footer><div class="w"><span data-i="f1">Rabais Boréal — aubaines canadiennes</span><span data-i="f2">Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : <span class="upd"></span></span></div></footer>
 
 <script>
 {
 const MEC_C="https://www.mec.ca/en/products/clothing/deals",MEC_F="https://www.mec.ca/en/products/footwear/deals",GAP="https://www.gapcanada.ca/browse/category.do?cid=1127938",BB="https://www.bestbuy.ca/en-ca/collection/top-deals/16074";
-// s magasin, n nom, c catégorie, g public, p prix, o prix régulier, u lien
-const D=[
-["Altitude Sports","Vallier Norrebro Down Parka","v","Homme",685.99,979.99,"https://www.altitude-sports.com/p/vallier-norrebro-down-parka-mens-val-vl43mpk002"],
-["Altitude Sports","Lacoste Double Face Piqué Zipped Sweatshirt","v","Homme",174.99,249.99,"https://www.altitude-sports.com/p/lacoste-double-face-piqu-zipped-sweatshirt-mens-lac-sh9454-51"],
-["Altitude Sports","Levi's Ribcage Wide Leg Jeans","v","Femme",82.59,117.99,"https://www.altitude-sports.com/p/levis-ribcage-wide-leg-jeans-womens-lvs-a6081"],
-["Altitude Sports","Dr. Martens Embury Leather Chelsea Boots","c","Unisexe",157.24,184.99,"https://www.altitude-sports.com/p/dr-martens-embury-leather-casual-chelsea-boots-unisex-drm-25978207"],
-["Altitude Sports","Hoka Bondi 9 Running Shoes","c","Femme",159.99,199.99,"https://www.altitude-sports.com/p/hoka-bondi-9-running-shoes-womens-hoo-1162012"],
-["Altitude Sports","Barbour Beaufort Puffer Jacket","v","Homme",438.74,584.99,"https://www.altitude-sports.com/p/barbour-beaufort-puffer-jacket-mens-bar-mqu1921"],
-["Altitude Sports","Nike Killshot 2 Leather Tennis Shoes","c","Homme",93.75,125,"https://www.altitude-sports.com/p/nike-killshot-2-leather-tennis-shoes-mens-nik-432997"],
-["Altitude Sports","Reigning Champ Merino Harry Crewneck","v","Homme",133.5,178,"https://www.altitude-sports.com/p/reigning-champ-harry-crewneck-sweatshirt-mens-rgc-rc-6166"],
-["Altitude Sports","Gloverall Original Monty Duffle Coat","v","Homme",661.59,826.99,"https://www.altitude-sports.com/p/gloverall-original-monty-duffle-coat-mens-gvl-mc5750"],
-["Lacoste","Pull en laine col zippé (brun)","v","Homme",136.99,275,"https://www.lacoste.com/ca/en/lacoste/men/clothing/sweaters-sweatshirts/AH8584-51.html?color=3KE"],
-["Lacoste","Doudoune à capuche déperlante","v","Homme",246.99,495,"https://www.lacoste.com/ca/en/lacoste/men/clothing/jackets-coats/BH5154-52.html?color=GJP"],
-["Lacoste","Cardigan en laine col montant zippé","v","Homme",146.99,295,"https://www.lacoste.com/ca/en/lacoste/men/clothing/sweaters-sweatshirts/AH8585-51.html?color=EL6"],
-["Lacoste","Doudoune mi-longue déperlante","v","Homme",389.99,650,"https://www.lacoste.com/ca/en/lacoste/men/clothing/jackets-coats/BH9386-52.html?color=031"],
-["Lacoste","Polo petit piqué colour-block","v","Homme",79.99,160,"https://www.lacoste.com/ca/en/lacoste/men/clothing/polos/PH9790-52.html?color=DY4"],
-["Lacoste","Coton ouaté molleton embossé","v","Homme",104.99,210,"https://www.lacoste.com/ca/en/lacoste/men/clothing/sweaters-sweatshirts/SH0795-52.html?color=3KE"],
-["Lacoste","Kangourou en molleton","v","Homme",124.99,250,"https://www.lacoste.com/ca/en/lacoste/men/clothing/sweaters-sweatshirts/SH9497-51.html?color=RRF"],
-["Lululemon","Dance Studio Mid-Rise Jogger","v","Femme",49,118,"https://shop.lululemon.com/en-ca/p/dance-studio-jogger-29/o2dx4njotf?color=0001"],
-["Lululemon","Softstreme High-Rise Pant","v","Femme",49,148,"https://sovrn.co/jv117mf"],
-["Lululemon","ABC WovenAir Pull-On Short 7\"","v","Homme",34,98,"https://shop.lululemon.com/en-ca/p/abc-wovenair-pull-on-short-7/krwbf8sb5w?color=33454"],
-["Lululemon","Swiftly Tech Cropped Short-Sleeve 2.0","v","Femme",34,78,"https://shop.lululemon.com/en-ca/p/swiftly-tech-cropped-ss-shirt-2/j3xafxiwqs?color=0572"],
-["Lululemon","Silky High-Rise Wide-Leg Yoga Pant","v","Femme",74,148,"https://shop.lululemon.com/en-ca/p/silky-high-rise-wide-leg-yoga-pant/xk8mk94cu8?color=0001"],
-["Lululemon","Rain Rebel Waterproof Jacket","v","Femme",159,268,"https://shop.lululemon.com/en-ca/p/rain-rebel-waterproof-jacket/eqhrwqmdnk?color=0001"],
-["Lululemon","Define Jacket Nulu","v","Femme",94,138,"https://shop.lululemon.com/en-ca/p/define-jacket-nulu/hnsjuvo8dn?color=4397"],
-["Lululemon","Steady State SuperLoft Hoodie","v","Homme",89,118,"https://shop.lululemon.com/en-ca/p/mens-steady-state-superloft-pullover-hoodie/swl027zrk9?color=75700"],
-["Aldo","Benardo — derby","c","Homme",129.98,245,"https://www.aldoshoes.com/en-ca/products/benardo-brown"],
-["Aldo","Davio — mocassin","c","Homme",129.98,245,"https://www.aldoshoes.com/en-ca/products/davio-brown"],
-["Aldo","Elyne — botte haute","c","Femme",109.98,180,"https://www.aldoshoes.com/en-ca/products/elyne-medium-brown"],
-["Aldo","Norrey — ballerine","c","Femme",64.98,110,"https://www.aldoshoes.com/en-ca/products/norrey-cream-14554115"],
-["Aldo","Stellare — sandale à talon","c","Femme",54.98,110,"https://www.aldoshoes.com/en-ca/products/stellare-medium-brown-14404657"],
-["Aldo","Stessysling2.0 — escarpin à bride","c","Femme",69.98,130,"https://www.aldoshoes.com/en-ca/products/stessysling2-0-light-brown"],
-["Aldo","Cierraa — sac à poignée","s","Femme",34.98,60,"https://www.aldoshoes.com/en-ca/products/cierraa-gold"],
-["Aldo","Furliaax — fourre-tout","s","Femme",69.98,98,"https://www.aldoshoes.com/en-ca/products/furliaax-bone"],
-["Aldo","Aliciequilted — sac bandoulière","s","Femme",54.98,70,"https://www.aldoshoes.com/en-ca/products/aliciequilted-other-black"],
-["MEC","Arc'teryx Liatris Long Coat","v","Femme",540,900,MEC_C],
-["MEC","MEC Synergy HD Gore-Tex Jacket","v","Homme",349.96,499.95,MEC_C],
-["MEC","MEC Guides Down Parka","v","Femme",314.96,449.95,MEC_C],
-["MEC","Arc'teryx Covert Cardigan","v","Homme",161,230,MEC_C],
-["MEC","Rossignol Opside Hoodie Jacket","v","Homme",185.97,309.95,MEC_C],
-["MEC","Arc'teryx Omineca Short Jacket","v","Femme",448,640,MEC_C],
-["MEC","Arc'teryx Norvan LD 4 Gore-Tex","c","Homme",132.56,260,MEC_F],
-["MEC","Arc'teryx Norvan LD 4 Trail Running","c","Femme",112.16,220,MEC_F],
-["MEC","UGG Classic Micro Booties","c","Femme",93.49,164.95,MEC_F],
-["MEC","On Cloudmonster 3","c","Homme",161.47,239.95,MEC_F],
-["MEC","Keen Hightrail Mid Polar Winter Boots","c","Homme",140.21,219.95,MEC_F],
-["MEC","Zamberlan 334 Circe Gore-Tex","c","Femme",208.21,349.95,MEC_F],
-["Decathlon","Parka imperméable d'hiver NH 500","v","Femme",70,140,"https://www.decathlon.ca/en/p/womens-waterproof-winter-parka-nh-500/340342/c377c241m8928779"],
-["Decathlon","T-shirt mérinos demi-zip Merino Resist","v","Femme",34.99,79.99,"https://www.decathlon.ca/en/p/womens-merino-wool-long-sleeved-half-zip-t-shirt-merino-resist/306986/c408m8883025"],
-["Decathlon","Doudoune à capuche MT 100","v","Femme",59.99,85,"https://www.decathlon.ca/en/p/womens-hooded-down-hiking-jacket-mt-100/167572/c106m8587262"],
-["Decathlon","Pantalon de ski 500 (6–14 ans)","p","Enfant",39.99,54.99,"https://www.decathlon.ca/en/p/kids-warm-and-waterproof-ski-pants-500-pnf-age-6-14/378388/c382m8990103"],
-["Decathlon","Manteau de ski 100 (6–14 ans)","p","Enfant",34.99,44.99,"https://www.decathlon.ca/en/p/kids-warm-padded-ski-jacket-100-age-6-14/325558/c329m8993173"],
-["Decathlon","Luge avec freins Trilugik 500","p","Unisexe",36.99,49.99,"https://www.decathlon.ca/en/p/snow-sled-with-brakes-trilugik-500/351828/m8861759"],
-["Decathlon","Mitaines de ski enfant 100","p","Enfant",7.99,11.99,"https://www.decathlon.ca/en/p/kids-warm-and-waterproof-ski-mittens-100/306373/c382m8543179"],
-["Gap","Vegan Leather Swing Jacket","v","Femme",99,248,GAP],
-["Gap","Belted Midi Trench Coat","v","Femme",99,198,GAP],
-["Gap","High Rise Stride Wide-Leg Jeans","v","Femme",59,118,GAP],
-["Gap","CashSoft Scarf","s","Femme",25,64.95,GAP],
-["Gap","CashSoft Crew Sweater","v","Femme",54,108,GAP],
-["Gap","Modern Crew T-Shirt","v","Femme",19,39.95,GAP],
-["Simons","Pull col rond 100 % cachemire","v","Femme",179.95,229,"https://www.simons.ca/en/product--12752-222482?colourId=60"],
-["Simons","Doudoune longue à larges cloisons","v","Femme",159.95,199,"https://www.simons.ca/en/product--11843-223263?colourId=1"],
-["Simons","Coton ouaté molleton col zippé","v","Femme",39.95,59,"https://www.simons.ca/en/product--1533-26943?colourId=60"],
-["Simons","Peignoir en ratine à capuchon","m","Unisexe",99.95,135,"https://www.simons.ca/en/product--6257-17101?colourId=3"],
-["Best Buy","Beats Studio Pro (casque ANC)","e","Unisexe",229.99,399.99,BB],
-["Best Buy","Samsung Galaxy Tab A11+ 128 Go","e","Unisexe",269.99,429.99,BB],
-["Best Buy","Apple AirPods Pro 3","e","Unisexe",259.99,299.99,BB],
-["Best Buy","Samsung 65\" U7900H 4K (2026)","e","Unisexe",649.99,799.99,BB],
-["Best Buy","Roku 55\" Select 4K QLED (2026)","e","Unisexe",329.99,449.99,BB],
-["Best Buy","Meta Quest 3S 128 Go","e","Unisexe",431.99,479.99,BB]
-].map(([s,n,c,g,p,o,u])=>({s,n,c,g,p,o,u,d:Math.round((1-p/o)*100),e:o-p}));
+let D=[],P=[],UPD="";
 
 const CAT={v:"Vêtements",c:"Chaussures",s:"Sacs et accessoires",p:"Sport et hiver",e:"Électronique",m:"Maison"};
 const ICO={
@@ -269,12 +199,6 @@ const SOVRN_KEY="e7c22489b614338773d99ee582c2951d"; // clé API Sovrn Commerce (
 const L=u=>SOVRN_KEY&&!u.includes("sovrn.co/")?"https://redirect.viglink.com?key="+SOVRN_KEY+"&u="+encodeURIComponent(u):u;
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const EN={
-"Pull en laine col zippé (brun)":"Wool high zip-neck sweater (brown)","Doudoune à capuche déperlante":"Water-repellent hooded down jacket","Cardigan en laine col montant zippé":"High-neck zipped wool cardigan","Doudoune mi-longue déperlante":"Mid-length water-repellent down jacket","Polo petit piqué colour-block":"Colour-block petit piqué polo","Coton ouaté molleton embossé":"Embossed fleece sweatshirt","Kangourou en molleton":"Fleece hoodie",
-"Benardo — derby":"Benardo — derby shoe","Davio — mocassin":"Davio — loafer","Elyne — botte haute":"Elyne — knee-high boot","Norrey — ballerine":"Norrey — ballet flat","Stellare — sandale à talon":"Stellare — heeled sandal","Stessysling2.0 — escarpin à bride":"Stessysling2.0 — slingback heel","Cierraa — sac à poignée":"Cierraa — top handle bag","Furliaax — fourre-tout":"Furliaax — tote bag","Aliciequilted — sac bandoulière":"Aliciequilted — crossbody bag",
-"Parka imperméable d'hiver NH 500":"Women's waterproof winter parka NH 500","T-shirt mérinos demi-zip Merino Resist":"Merino half-zip long-sleeve top","Doudoune à capuche MT 100":"Hooded down jacket MT 100","Pantalon de ski 500 (6–14 ans)":"Kids' ski pants 500 (ages 6–14)","Manteau de ski 100 (6–14 ans)":"Kids' ski jacket 100 (ages 6–14)","Luge avec freins Trilugik 500":"Snow sled with brakes Trilugik 500","Mitaines de ski enfant 100":"Kids' ski mittens 100",
-"Pull col rond 100 % cachemire":"100% cashmere crew-neck sweater","Doudoune longue à larges cloisons":"Long wide-baffle puffer jacket","Coton ouaté molleton col zippé":"Zip-neck fleece sweatshirt","Peignoir en ratine à capuchon":"Hooded terry bathrobe",
-"Beats Studio Pro (casque ANC)":"Beats Studio Pro (ANC headphones)","Samsung Galaxy Tab A11+ 128 Go":"Samsung Galaxy Tab A11+ 128GB","Meta Quest 3S 128 Go":"Meta Quest 3S 128GB"};
 const T={
 fr:{cat:CAT,g:{Homme:"Homme",Femme:"Femme",Unisexe:"Unisexe",Enfant:"Enfant"},all:"Tout",star:"Deal vedette",go:"Voir l'offre",goP:"Voir la promo",save:"Économie",none:"Aucun article ne correspond. Essayez un autre filtre.",cnt:n=>n+" article"+(n>1?"s":"")+" en solde",loc:"fr-CA",btn:"EN",btnL:"English",title:"Rabais Boréal — soldes canadiennes",
 P:["50 % de rabais sur l'achat, articles soldés inclus (exclusions possibles).","Tricots à 40 % de rabais, et le General Store aussi à 40 %.","FuelCell Rebel v5 et chaussures Under Armour à 50 % de rabais.","Plus de 4 000 articles en prévente du Boxing Day.","Leggings, joggers et vestes en fin de série.","Près de 780 articles soldés : pulls, doudounes, polos."],
@@ -282,47 +206,47 @@ upTo:"Jusqu'à",sale:"Soldes"},
 en:{cat:{v:"Clothing",c:"Shoes",s:"Bags & accessories",p:"Sports & winter",e:"Electronics",m:"Home"},g:{Homme:"Men",Femme:"Women",Unisexe:"Unisex",Enfant:"Kids"},all:"All",star:"Featured deal",go:"See the deal",goP:"See the sale",save:"You save",none:"No items match. Try another filter.",cnt:n=>n+" item"+(n>1?"s":"")+" on sale",loc:"en-CA",btn:"FR",btnL:"Français",title:"Rabais Boréal — Canadian sales",
 P:["50% off your purchase, sale items included (exclusions may apply).","Knitwear 40% off, and the General Store also 40% off.","FuelCell Rebel v5 and Under Armour shoes 50% off.","Over 4,000 items in the early Boxing Day sale.","End-of-line leggings, joggers and jackets.","Nearly 780 items on sale: sweaters, down jackets, polos."],
 upTo:"Up to",sale:"Sale",
-s:{nav1:"Deals",nav2:"Current sales",nav3:"About",h1:"The best sales, all in one place.",lead:"We browse Canadian online stores — clothing, shoes, bags, sports and electronics — and keep only the real discounts. You click, and you buy directly from the retailer.",sN:"items on sale",sS:"retailers",sM:"best discount",note:"Prices checked on December 12, 2026. They change fast: the final price is the one shown by the retailer. Some links are affiliate links: we may earn a commission if you buy, at no cost to you.",q:"Search: parka, boots, Arc'teryx…",all:"All retailers",m0:"Any discount",m30:"30% and more",m40:"40% and more",m50:"50% and more",sd:"Biggest discount",spa:"Price: low to high",spd:"Price: high to low",se:"Biggest savings ($)",promos:"Current sales",howH:"How it works",how1:"Every item comes from the “sale” or “deals” page of a retailer that sells in Canada, in Canadian dollars. We show the sale price, the regular price listed by the store and the calculated discount.",how2:"The “See the deal” button takes you to the retailer: that's where you buy, and its terms (shipping, returns, available sizes) apply.",affH:"Affiliate links",aff1:"Rabais Boréal is free. When you buy after clicking “See the deal”, we may receive a commission from the retailer or an affiliate partner. It doesn't change your price, and items are chosen only by the size of the discount.",knowH:"Good to know",know1:"Stock and prices change every day, especially around Boxing Day. Always check the final price before paying.",know2:"For some stores (MEC, Gap, Best Buy), the link goes to the deals page rather than the product page. At Best Buy, the regular price is estimated from the “save” amount shown.",f1:"Rabais Boréal — Canadian deals",f2:"Affiliate links: we may earn a commission. · Updated: December 12, 2026"}}};
+s:{nav1:"Deals",nav2:"Current sales",nav3:"About",h1:"The best sales, all in one place.",lead:"We browse Canadian online stores — clothing, shoes, bags, sports and electronics — and keep only the real discounts. You click, and you buy directly from the retailer.",sN:"items on sale",sS:"retailers",sM:"best discount",note:"Prices checked on {d}. They change fast: the final price is the one shown by the retailer. Some links are affiliate links: we may earn a commission if you buy, at no cost to you.",q:"Search: parka, boots, Arc'teryx…",all:"All retailers",m0:"Any discount",m30:"30% and more",m40:"40% and more",m50:"50% and more",sd:"Biggest discount",spa:"Price: low to high",spd:"Price: high to low",se:"Biggest savings ($)",promos:"Current sales",howH:"How it works",how1:"Every item comes from the “sale” or “deals” page of a retailer that sells in Canada, in Canadian dollars. We show the sale price, the regular price listed by the store and the calculated discount.",how2:"The “See the deal” button takes you to the retailer: that's where you buy, and its terms (shipping, returns, available sizes) apply.",affH:"Affiliate links",aff1:"Rabais Boréal is free. When you buy after clicking “See the deal”, we may receive a commission from the retailer or an affiliate partner. It doesn't change your price, and items are chosen only by the size of the discount.",knowH:"Good to know",know1:"Stock and prices change every day, especially around Boxing Day. Always check the final price before paying.",know2:"For some stores (MEC, Gap, Best Buy), the link goes to the deals page rather than the product page. At Best Buy, the regular price is estimated from the “save” amount shown.",f1:"Rabais Boréal — Canadian deals",f2:"Affiliate links: we may earn a commission. · Updated: {d}"}}};
 // mémoriser le texte français d'origine
-T.fr.s={};document.querySelectorAll("[data-i]").forEach(e=>T.fr.s[e.dataset.i]=e.textContent);T.fr.s.q=$("q").placeholder;
+T.fr.s={};document.querySelectorAll("[data-i]").forEach(e=>T.fr.s[e.dataset.i]=e.innerHTML.replace(/<span class="upd"><\/span>/g,"{d}"));T.fr.s.q=$("q").placeholder;
 let lang="fr";try{lang=localStorage.getItem("lang")||((navigator.language||"").toLowerCase().startsWith("fr")?"fr":"en")}catch(e){lang=(navigator.language||"").toLowerCase().startsWith("en")?"en":"fr"}
-const nm=x=>lang==="en"&&EN[x.n]?EN[x.n]:x.n;
+const nm=x=>lang==="en"&&x.en?x.en:x.n;
 const f=n=>n.toLocaleString(T[lang].loc,{style:"currency",currency:"CAD"});
 const pc=d=>lang==="en"?d+"%":d+" %";
-const stores=[...new Set(D.map(x=>x.s))].sort();
-const best=[...D].sort((a,b)=>b.d-a.d)[0];
-const hero=D.find(x=>x.n.startsWith("Arc'teryx Liatris"))||best;
-$("st").innerHTML+=stores.map(s=>`<option>${esc(s)}</option>`).join("");
+let stores=[],best,hero;
 let cat="";
 
 const drawStatic=()=>{const t=T[lang];
   document.documentElement.lang=lang;document.title=t.title;
-  document.querySelectorAll("[data-i]").forEach(e=>{const v=t.s[e.dataset.i];if(v)e.textContent=v});
+  const dt=UPD?new Date(UPD+"T12:00:00").toLocaleDateString(t.loc,{day:"numeric",month:"long",year:"numeric"}):"…";
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=t.s[e.dataset.i];if(v)e.textContent=v.replace("{d}",dt)});
   $("q").placeholder=t.s.q;
   $("lang").textContent=t.btn;$("lang").setAttribute("aria-label",t.btnL);
+  if(!D.length){$("grid").innerHTML=`<p class="empty">${lang==="en"?"Loading deals…":"Chargement des soldes…"}</p>`;return}
   $("sN").textContent=D.length;$("sS").textContent=stores.length;$("sM").textContent="-"+pc(best.d);
   $("topDeal").innerHTML=`<span class="tag">-${pc(hero.d)}</span><div class="ill" style="color:#083b45">${ICO[hero.c]}</div><small>${t.star} · ${esc(hero.s)}</small><h2>${esc(nm(hero))}</h2><div>${esc(t.cat[hero.c])} · ${esc(t.g[hero.g])}</div><div class="pr"><b>${f(hero.p)}</b><s>${f(hero.o)}</s></div><a class="cta" href="${esc(L(hero.u))}" target="_blank" rel="sponsored noopener">${t.go}</a>`;
-  $("pl").innerHTML=P.map(([b,n,u],i)=>`<div><b>${(b.startsWith("~")?t.upTo+" ":"")+pc(b.replace("~",""))}</b><strong>${esc(n.replace("§",t.sale))}</strong><p>${esc(t.P[i])}</p><a href="${esc(L(u))}" target="_blank" rel="sponsored noopener">${t.goP}</a></div>`).join("");
+  $("pl").innerHTML=P.map(p=>`<div><b>${(p.upTo?t.upTo+" ":"")+esc(pc(p.pct))}</b><strong>${esc(lang==="en"?p.nameEn:p.name)}</strong><p>${esc(lang==="en"?p.en:p.fr)}</p><a href="${esc(L(p.u))}" target="_blank" rel="sponsored noopener">${t.goP}</a></div>`).join("");
   drawChips();draw()};
 const drawChips=()=>{const t=T[lang];$("cats").innerHTML=[["",t.all],...Object.entries(t.cat)].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cat}">${esc(l)}</button>`).join("")};
 
 const draw=()=>{const t=T[lang];
   const q=$("q").value.trim().toLowerCase(),st=$("st").value,mn=+$("mn").value,so=$("so").value;
-  let r=D.filter(x=>(!cat||x.c===cat)&&(!st||x.s===st)&&x.d>=mn&&(!q||[x.n,EN[x.n]||"",x.s,CAT[x.c],T.en.cat[x.c],x.g,T.en.g[x.g]].join(" ").toLowerCase().includes(q)));
+  let r=D.filter(x=>(!cat||x.c===cat)&&(!st||x.s===st)&&x.d>=mn&&(!q||[x.n,x.en||"",x.s,CAT[x.c],T.en.cat[x.c],x.g,T.en.g[x.g]].join(" ").toLowerCase().includes(q)));
   const S={d:(a,b)=>b.d-a.d,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,e:(a,b)=>b.e-a.e};
   r.sort(S[so]);
   $("cnt").textContent=t.cnt(r.length);
   $("grid").innerHTML=r.length?r.map(x=>`<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${pc(x.d)}</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(nm(x))}</h3><span class="meta">${esc(t.cat[x.c])} · ${esc(t.g[x.g])}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>${t.save} ${f(x.e)}</em></div><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">${t.go}</a></div></article>`).join(""):`<p class="empty">${t.none}</p>`;
 };
 
-const P=[
-["50","Gap — The Big Gift Event",GAP],
-["40","Roots — The Knit Sale","https://www.roots.com/ca/en/sale"],
-["50","Sporting Life — New Balance","https://www.sportinglife.ca/en-CA/sale/"],
-["~50","Altitude Sports — Boxing Day","https://www.altitude-sports.com/c/boxing-day"],
-["~40","Lululemon — We Made Too Much","https://shop.lululemon.com/en-ca/c/we-made-too-much/n18mhd"],
-["~50","Lacoste — §","https://www.lacoste.com/ca/en/lacoste/sale/sale-1/"]];
-
+const init=j=>{
+  UPD=j.updated||"";P=j.promos||[];
+  D=(j.deals||[]).filter(x=>x&&x.p>0&&x.o>x.p&&x.u).map(x=>({...x,d:Math.round((1-x.p/x.o)*100),e:x.o-x.p}));
+  stores=[...new Set(D.map(x=>x.s))].sort();
+  $("st").innerHTML=`<option value="" data-i="all">${esc(T[lang].s.all)}</option>`+stores.map(s=>`<option>${esc(s)}</option>`).join("");
+  best=[...D].sort((a,b)=>b.d-a.d)[0];
+  hero=[...D].filter(x=>x.d>=35).sort((a,b)=>b.e-a.e)[0]||best;
+  drawStatic()};
+fetch("deals.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>{$("grid").innerHTML=`<p class="empty">${lang==="en"?"Deals could not load. Please refresh the page.":"Les soldes n'ont pas pu se charger. Rechargez la page."}</p>`});
 drawStatic();
 $("lang").addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";try{localStorage.setItem("lang",lang)}catch(e){}drawStatic()});
 $("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.k;drawChips();draw()});
