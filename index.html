@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rabais Boréal — soldes canadiennes</title>
+<link rel="alternate" hreflang="fr" href="https://rabais-boreal.github.io/"><link rel="alternate" hreflang="en" href="https://rabais-boreal.github.io/">
 <meta name="claude:search" content="Site de bons plans en français qui regroupe des articles en solde chez des détaillants canadiens en ligne : vêtements, chaussures, sacs, articles de sport et électronique. On cherche, filtre par catégorie, magasin et rabais minimum, puis on clique pour acheter chez le détaillant. Look d'affiche de soldes, rouge vif sur blanc, gros pourcentages. Semblable à un agrégateur de deals ou un circulaire de rabais.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -30,6 +31,8 @@ header .w{display:flex;align-items:center;justify-content:space-between;gap:16px
 header nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
 header nav a{text-decoration:none;padding:10px 0}
 header nav a:hover{text-decoration:underline}
+#lang{min-height:40px;min-width:48px;padding:0 12px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:transparent;color:#fff;font-weight:800;cursor:pointer;align-self:center}
+#lang:hover{background:#fff;color:var(--red)}
 </style>
 <header>
   <div class="w">
@@ -37,7 +40,7 @@ header nav a:hover{text-decoration:underline}
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 15 3h13v13L16 28z" fill="#fff"/><circle cx="22" cy="9" r="2.6" fill="#083b45"/></svg>
       Rabais Boréal
     </a>
-    <nav><a href="#deals">Les soldes</a><a href="#promos">Promos du moment</a><a href="#apropos">À propos</a></nav>
+    <nav><a href="#deals" data-i="nav1">Les soldes</a><a href="#promos" data-i="nav2">Promos du moment</a><a href="#apropos" data-i="nav3">À propos</a><button type="button" id="lang" aria-label="English">EN</button></nav>
   </div>
 </header>
 
@@ -66,14 +69,14 @@ header nav a:hover{text-decoration:underline}
 <section class="hero" id="top">
   <div class="w">
     <div>
-      <h1>Les meilleurs soldes canadiens, au même endroit.</h1>
-      <p>On parcourt les boutiques en ligne canadiennes — vêtements, chaussures, sacs, sport et électronique — et on garde seulement les vrais rabais. Vous cliquez, vous achetez directement chez le détaillant.</p>
+      <h1 data-i="h1">Les meilleurs soldes, au même endroit.</h1>
+      <p data-i="lead">On parcourt les boutiques en ligne canadiennes — vêtements, chaussures, sacs, sport et électronique — et on garde seulement les vrais rabais. Vous cliquez, vous achetez directement chez le détaillant.</p>
       <div class="stats">
-        <div><b id="sN">—</b><span>articles en solde</span></div>
-        <div><b id="sS">—</b><span>détaillants</span></div>
-        <div><b id="sM">—</b><span>meilleur rabais</span></div>
+        <div><b id="sN">—</b><span data-i="sN">articles en solde</span></div>
+        <div><b id="sS">—</b><span data-i="sS">détaillants</span></div>
+        <div><b id="sM">—</b><span data-i="sM">meilleur rabais</span></div>
       </div>
-      <p class="note">Prix relevés le 12 décembre 2026. Ils changent vite : le prix final est celui affiché chez le détaillant. Certains liens sont des liens d'affiliation : nous pouvons toucher une commission si vous achetez, sans frais pour vous.</p>
+      <p class="note" data-i="note">Prix relevés le 12 décembre 2026. Ils changent vite : le prix final est celui affiché chez le détaillant. Certains liens sont des liens d'affiliation : nous pouvons toucher une commission si vous achetez, sans frais pour vous.</p>
     </div>
     <div class="top" id="topDeal"></div>
   </div>
@@ -91,13 +94,13 @@ header nav a:hover{text-decoration:underline}
 </style>
 <div class="bar" id="deals">
   <div class="w">
-    <input id="q" type="search" placeholder="Chercher : parka, bottes, Arc'teryx…" aria-label="Chercher un article">
-    <select id="st" aria-label="Détaillant"><option value="">Tous les détaillants</option></select>
+    <input id="q" type="search" data-ph="q" placeholder="Chercher : parka, bottes, Arc'teryx…" aria-label="Chercher un article">
+    <select id="st" aria-label="Détaillant"><option value="" data-i="all">Tous les détaillants</option></select>
     <select id="mn" aria-label="Rabais minimum">
-      <option value="0">Tout rabais</option><option value="30">30 % et plus</option><option value="40">40 % et plus</option><option value="50">50 % et plus</option>
+      <option value="0" data-i="m0">Tout rabais</option><option value="30" data-i="m30">30 % et plus</option><option value="40" data-i="m40">40 % et plus</option><option value="50" data-i="m50">50 % et plus</option>
     </select>
     <select id="so" aria-label="Trier">
-      <option value="d">Plus gros rabais</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="e">Plus d'économies ($)</option>
+      <option value="d" data-i="sd">Plus gros rabais</option><option value="pa" data-i="spa">Prix croissant</option><option value="pd" data-i="spd">Prix décroissant</option><option value="e" data-i="se">Plus d'économies ($)</option>
     </select>
   </div>
 </div>
@@ -145,7 +148,7 @@ main .w{padding-top:8px;padding-bottom:48px}
 </style>
 <section class="promos" id="promos">
   <div class="w">
-    <h2>Promos du moment</h2>
+    <h2 data-i="promos">Promos du moment</h2>
     <div class="pl" id="pl"></div>
   </div>
 </section>
@@ -161,22 +164,22 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="about" id="apropos">
   <div class="w">
     <div>
-      <h2>Comment ça marche</h2>
-      <p>Chaque article vient de la page « soldes » ou « aubaines » d'un détaillant qui vend au Canada, en dollars canadiens. On affiche le prix soldé, le prix régulier indiqué par le magasin et le rabais calculé.</p>
-      <p>Le bouton « Voir l'offre » vous amène chez le détaillant : c'est là que vous achetez, et ses conditions (livraison, retours, tailles disponibles) s'appliquent.</p>
+      <h2 data-i="howH">Comment ça marche</h2>
+      <p data-i="how1">Chaque article vient de la page « soldes » ou « aubaines » d'un détaillant qui vend au Canada, en dollars canadiens. On affiche le prix soldé, le prix régulier indiqué par le magasin et le rabais calculé.</p>
+      <p data-i="how2">Le bouton « Voir l'offre » vous amène chez le détaillant : c'est là que vous achetez, et ses conditions (livraison, retours, tailles disponibles) s'appliquent.</p>
     </div>
     <div>
-      <h2>Liens d'affiliation</h2>
-      <p>Rabais Boréal est gratuit. Quand vous achetez après avoir cliqué sur « Voir l'offre », nous pouvons recevoir une commission du détaillant ou d'un partenaire d'affiliation. Cela ne change pas votre prix, et le choix des articles repose uniquement sur la taille du rabais.</p>
+      <h2 data-i="affH">Liens d'affiliation</h2>
+      <p data-i="aff1">Rabais Boréal est gratuit. Quand vous achetez après avoir cliqué sur « Voir l'offre », nous pouvons recevoir une commission du détaillant ou d'un partenaire d'affiliation. Cela ne change pas votre prix, et le choix des articles repose uniquement sur la taille du rabais.</p>
     </div>
     <div>
-      <h2>À savoir</h2>
-      <p>Les stocks et les prix bougent tous les jours, surtout pendant le Boxing Day. Vérifiez toujours le prix final avant de payer.</p>
-      <p>Pour certains magasins (MEC, Gap, Best Buy), le lien mène à la page des aubaines plutôt qu'à la fiche produit. Chez Best Buy, le prix régulier est estimé à partir du montant « économisez » affiché.</p>
+      <h2 data-i="knowH">À savoir</h2>
+      <p data-i="know1">Les stocks et les prix bougent tous les jours, surtout pendant le Boxing Day. Vérifiez toujours le prix final avant de payer.</p>
+      <p data-i="know2">Pour certains magasins (MEC, Gap, Best Buy), le lien mène à la page des aubaines plutôt qu'à la fiche produit. Chez Best Buy, le prix régulier est estimé à partir du montant « économisez » affiché.</p>
     </div>
   </div>
 </section>
-<footer><div class="w"><span>Rabais Boréal — aubaines canadiennes</span><span>Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : 12 décembre 2026</span></div></footer>
+<footer><div class="w"><span data-i="f1">Rabais Boréal — aubaines canadiennes</span><span data-i="f2">Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : 12 décembre 2026</span></div></footer>
 
 <script>
 {
@@ -261,58 +264,66 @@ s:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><
 p:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M4 54 24 18l10 16 8-10 18 30z"/><path d="M24 18l5 9-5-3-5 3z" fill="#fff"/></svg>',
 e:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6"><path d="M12 36v-6a20 20 0 0 1 40 0v6"/><rect x="8" y="34" width="12" height="20" rx="4" fill="currentColor"/><rect x="44" y="34" width="12" height="20" rx="4" fill="currentColor"/></svg>',
 m:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 6 4 30h8v26h40V30h8z"/></svg>'};
-const U="https://images.unsplash.com/photo-";
-const PH={puffer:"1706765779494-2705542ebe74",coatF:"1592327877233-90b9bfd92e48",coatM:"1619603364904-c0498317e145",rack:"1773217509556-d64efab5f150",hoodie:"1624548140129-74786c5f1279",knit:"1773747310662-e7cc9e681226",knit2:"1574201635302-388dd92a4c3f",jeans:"1602293589930-45aad59ba3ab",active:"1618355281951-a174b87198e2",sneak:"1600269452121-4f2416e55c28",sneak2:"1595950653106-6c9ebd614d3a",boots:"1608256246200-53e635b5b65f",boots2:"1605732440685-d0654d81aa30",dress:"1550998358-08b4f83dc345",heels:"1535043934128-cf0b28d52f95",bag:"1598532163257-ae3c6b2524b6",bag2:"1584917865442-de89df76afd3",bag3:"1614179689702-355944cd0918",scarf:"1457545195570-67f207084966",kids:"1770954179366-7a85687c1b64",ski:"1631779202803-7f1415c87a9d",tv:"1560169897-fc0cdbdfa4d5",audio:"1505740420928-5e560c06d30e",audio2:"1618366712010-f4ae9c647dcb",robe:"1704428381445-dc61b037cfd2"};
-const pick=x=>{const n=x.n,t=r=>r.test(n);
- if(x.c==="e")return t(/Beats|AirPods/)?(t(/AirPods/)?"audio2":"audio"):"tv";
- if(x.c==="m")return"robe";
- if(x.c==="p")return t(/Luge|Mitaines/)?"kids":"ski";
- if(x.c==="s")return t(/Scarf/)?"scarf":t(/Cierraa|poign/)?"bag2":t(/bandouli|Aliciequilted/)?"bag3":"bag";
- if(x.c==="c")return t(/talon|escarpin|ballerine|sandale/i)?"heels":t(/derby|mocassin/i)?"dress":t(/Boot|botte|Chelsea|Zamberlan|Keen/i)?(t(/UGG|Keen|Chelsea/)?"boots2":"boots"):(t(/Hoka|Cloudmonster|Norvan/)?"sneak2":"sneak");
- if(t(/Jean/i))return"jeans";
- if(t(/Legging|Pant|Jogger|Short 7|Yoga/i))return"active";
- if(t(/Parka|Doudoune|Down|Puffer/i))return"puffer";
- if(t(/Trench|Long Coat|Duffle|Swing/i))return x.g==="Homme"?"coatM":"coatF";
- if(t(/Hood|Kangourou|Sweatshirt|Coton ouat|Fleece|Full Zip/i))return"hoodie";
- if(t(/Pull|Sweater|Cardigan|Crewneck|cachemire|T-shirt|T-Shirt|Polo|Short-Sleeve/i))return x.g==="Homme"?"knit":"knit2";
- return"rack"};
-const IMG=x=>`<img src="${U+PH[pick(x)]}?auto=format&fit=crop&w=640&q=70" alt="" loading="lazy" onerror="this.remove()"><span class="ph">Photo d'illustration</span>`;
 const SOVRN_KEY="e7c22489b614338773d99ee582c2951d"; // clé API Sovrn Commerce (rabais-boreal.github.io)
 const L=u=>SOVRN_KEY&&!u.includes("sovrn.co/")?"https://redirect.viglink.com?key="+SOVRN_KEY+"&u="+encodeURIComponent(u):u;
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const f=n=>n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
+const EN={
+"Pull en laine col zippé (brun)":"Wool high zip-neck sweater (brown)","Doudoune à capuche déperlante":"Water-repellent hooded down jacket","Cardigan en laine col montant zippé":"High-neck zipped wool cardigan","Doudoune mi-longue déperlante":"Mid-length water-repellent down jacket","Polo petit piqué colour-block":"Colour-block petit piqué polo","Coton ouaté molleton embossé":"Embossed fleece sweatshirt","Kangourou en molleton":"Fleece hoodie",
+"Benardo — derby":"Benardo — derby shoe","Davio — mocassin":"Davio — loafer","Elyne — botte haute":"Elyne — knee-high boot","Norrey — ballerine":"Norrey — ballet flat","Stellare — sandale à talon":"Stellare — heeled sandal","Stessysling2.0 — escarpin à bride":"Stessysling2.0 — slingback heel","Cierraa — sac à poignée":"Cierraa — top handle bag","Furliaax — fourre-tout":"Furliaax — tote bag","Aliciequilted — sac bandoulière":"Aliciequilted — crossbody bag",
+"Parka imperméable d'hiver NH 500":"Women's waterproof winter parka NH 500","T-shirt mérinos demi-zip Merino Resist":"Merino half-zip long-sleeve top","Doudoune à capuche MT 100":"Hooded down jacket MT 100","Pantalon de ski 500 (6–14 ans)":"Kids' ski pants 500 (ages 6–14)","Manteau de ski 100 (6–14 ans)":"Kids' ski jacket 100 (ages 6–14)","Luge avec freins Trilugik 500":"Snow sled with brakes Trilugik 500","Mitaines de ski enfant 100":"Kids' ski mittens 100",
+"Pull col rond 100 % cachemire":"100% cashmere crew-neck sweater","Doudoune longue à larges cloisons":"Long wide-baffle puffer jacket","Coton ouaté molleton col zippé":"Zip-neck fleece sweatshirt","Peignoir en ratine à capuchon":"Hooded terry bathrobe",
+"Beats Studio Pro (casque ANC)":"Beats Studio Pro (ANC headphones)","Samsung Galaxy Tab A11+ 128 Go":"Samsung Galaxy Tab A11+ 128GB","Meta Quest 3S 128 Go":"Meta Quest 3S 128GB"};
+const T={
+fr:{cat:CAT,g:{Homme:"Homme",Femme:"Femme",Unisexe:"Unisexe",Enfant:"Enfant"},all:"Tout",star:"Deal vedette",go:"Voir l'offre",goP:"Voir la promo",save:"Économie",none:"Aucun article ne correspond. Essayez un autre filtre.",cnt:n=>n+" article"+(n>1?"s":"")+" en solde",loc:"fr-CA",btn:"EN",btnL:"English",title:"Rabais Boréal — soldes canadiennes",
+P:["50 % de rabais sur l'achat, articles soldés inclus (exclusions possibles).","Tricots à 40 % de rabais, et le General Store aussi à 40 %.","FuelCell Rebel v5 et chaussures Under Armour à 50 % de rabais.","Plus de 4 000 articles en prévente du Boxing Day.","Leggings, joggers et vestes en fin de série.","Près de 780 articles soldés : pulls, doudounes, polos."],
+upTo:"Jusqu'à",sale:"Soldes"},
+en:{cat:{v:"Clothing",c:"Shoes",s:"Bags & accessories",p:"Sports & winter",e:"Electronics",m:"Home"},g:{Homme:"Men",Femme:"Women",Unisexe:"Unisex",Enfant:"Kids"},all:"All",star:"Featured deal",go:"See the deal",goP:"See the sale",save:"You save",none:"No items match. Try another filter.",cnt:n=>n+" item"+(n>1?"s":"")+" on sale",loc:"en-CA",btn:"FR",btnL:"Français",title:"Rabais Boréal — Canadian sales",
+P:["50% off your purchase, sale items included (exclusions may apply).","Knitwear 40% off, and the General Store also 40% off.","FuelCell Rebel v5 and Under Armour shoes 50% off.","Over 4,000 items in the early Boxing Day sale.","End-of-line leggings, joggers and jackets.","Nearly 780 items on sale: sweaters, down jackets, polos."],
+upTo:"Up to",sale:"Sale",
+s:{nav1:"Deals",nav2:"Current sales",nav3:"About",h1:"The best sales, all in one place.",lead:"We browse Canadian online stores — clothing, shoes, bags, sports and electronics — and keep only the real discounts. You click, and you buy directly from the retailer.",sN:"items on sale",sS:"retailers",sM:"best discount",note:"Prices checked on December 12, 2026. They change fast: the final price is the one shown by the retailer. Some links are affiliate links: we may earn a commission if you buy, at no cost to you.",q:"Search: parka, boots, Arc'teryx…",all:"All retailers",m0:"Any discount",m30:"30% and more",m40:"40% and more",m50:"50% and more",sd:"Biggest discount",spa:"Price: low to high",spd:"Price: high to low",se:"Biggest savings ($)",promos:"Current sales",howH:"How it works",how1:"Every item comes from the “sale” or “deals” page of a retailer that sells in Canada, in Canadian dollars. We show the sale price, the regular price listed by the store and the calculated discount.",how2:"The “See the deal” button takes you to the retailer: that's where you buy, and its terms (shipping, returns, available sizes) apply.",affH:"Affiliate links",aff1:"Rabais Boréal is free. When you buy after clicking “See the deal”, we may receive a commission from the retailer or an affiliate partner. It doesn't change your price, and items are chosen only by the size of the discount.",knowH:"Good to know",know1:"Stock and prices change every day, especially around Boxing Day. Always check the final price before paying.",know2:"For some stores (MEC, Gap, Best Buy), the link goes to the deals page rather than the product page. At Best Buy, the regular price is estimated from the “save” amount shown.",f1:"Rabais Boréal — Canadian deals",f2:"Affiliate links: we may earn a commission. · Updated: December 12, 2026"}}};
+// mémoriser le texte français d'origine
+T.fr.s={};document.querySelectorAll("[data-i]").forEach(e=>T.fr.s[e.dataset.i]=e.textContent);T.fr.s.q=$("q").placeholder;
+let lang="fr";try{lang=localStorage.getItem("lang")||((navigator.language||"").toLowerCase().startsWith("fr")?"fr":"en")}catch(e){lang=(navigator.language||"").toLowerCase().startsWith("en")?"en":"fr"}
+const nm=x=>lang==="en"&&EN[x.n]?EN[x.n]:x.n;
+const f=n=>n.toLocaleString(T[lang].loc,{style:"currency",currency:"CAD"});
+const pc=d=>lang==="en"?d+"%":d+" %";
 const stores=[...new Set(D.map(x=>x.s))].sort();
-
-$("sN").textContent=D.length;$("sS").textContent=stores.length;
-const best=[...D].sort((a,b)=>b.d-a.d)[0];$("sM").textContent="-"+best.d+" %";
+const best=[...D].sort((a,b)=>b.d-a.d)[0];
 const hero=D.find(x=>x.n.startsWith("Arc'teryx Liatris"))||best;
-$("topDeal").innerHTML=`<span class="tag">-${hero.d} %</span><div class="ill" style="color:#083b45">${ICO[hero.c]}</div><small>Deal vedette · ${esc(hero.s)}</small><h2>${esc(hero.n)}</h2><div>${esc(CAT[hero.c])} · ${esc(hero.g)}</div><div class="pr"><b>${f(hero.p)}</b><s>${f(hero.o)}</s></div><a class="cta" href="${esc(L(hero.u))}" target="_blank" rel="sponsored noopener">Voir l'offre</a>`;
-
 $("st").innerHTML+=stores.map(s=>`<option>${esc(s)}</option>`).join("");
 let cat="";
-const cats=[["","Tout"],...Object.entries(CAT)];
-const drawChips=()=>{$("cats").innerHTML=cats.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cat}">${l}</button>`).join("")};
 
-const draw=()=>{
+const drawStatic=()=>{const t=T[lang];
+  document.documentElement.lang=lang;document.title=t.title;
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=t.s[e.dataset.i];if(v)e.textContent=v});
+  $("q").placeholder=t.s.q;
+  $("lang").textContent=t.btn;$("lang").setAttribute("aria-label",t.btnL);
+  $("sN").textContent=D.length;$("sS").textContent=stores.length;$("sM").textContent="-"+pc(best.d);
+  $("topDeal").innerHTML=`<span class="tag">-${pc(hero.d)}</span><div class="ill" style="color:#083b45">${ICO[hero.c]}</div><small>${t.star} · ${esc(hero.s)}</small><h2>${esc(nm(hero))}</h2><div>${esc(t.cat[hero.c])} · ${esc(t.g[hero.g])}</div><div class="pr"><b>${f(hero.p)}</b><s>${f(hero.o)}</s></div><a class="cta" href="${esc(L(hero.u))}" target="_blank" rel="sponsored noopener">${t.go}</a>`;
+  $("pl").innerHTML=P.map(([b,n,u],i)=>`<div><b>${(b.startsWith("~")?t.upTo+" ":"")+pc(b.replace("~",""))}</b><strong>${esc(n.replace("§",t.sale))}</strong><p>${esc(t.P[i])}</p><a href="${esc(L(u))}" target="_blank" rel="sponsored noopener">${t.goP}</a></div>`).join("");
+  drawChips();draw()};
+const drawChips=()=>{const t=T[lang];$("cats").innerHTML=[["",t.all],...Object.entries(t.cat)].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cat}">${esc(l)}</button>`).join("")};
+
+const draw=()=>{const t=T[lang];
   const q=$("q").value.trim().toLowerCase(),st=$("st").value,mn=+$("mn").value,so=$("so").value;
-  let r=D.filter(x=>(!cat||x.c===cat)&&(!st||x.s===st)&&x.d>=mn&&(!q||(x.n+" "+x.s+" "+CAT[x.c]+" "+x.g).toLowerCase().includes(q)));
+  let r=D.filter(x=>(!cat||x.c===cat)&&(!st||x.s===st)&&x.d>=mn&&(!q||[x.n,EN[x.n]||"",x.s,CAT[x.c],T.en.cat[x.c],x.g,T.en.g[x.g]].join(" ").toLowerCase().includes(q)));
   const S={d:(a,b)=>b.d-a.d,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,e:(a,b)=>b.e-a.e};
   r.sort(S[so]);
-  $("cnt").textContent=r.length+" article"+(r.length>1?"s":"")+" en solde";
-  $("grid").innerHTML=r.length?r.map(x=>`<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${x.d} %</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(x.n)}</h3><span class="meta">${esc(CAT[x.c])} · ${esc(x.g)}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>Économie ${f(x.e)}</em></div><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">Voir l'offre</a></div></article>`).join(""):'<p class="empty">Aucun article ne correspond. Essayez un autre filtre.</p>';
+  $("cnt").textContent=t.cnt(r.length);
+  $("grid").innerHTML=r.length?r.map(x=>`<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${pc(x.d)}</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(nm(x))}</h3><span class="meta">${esc(t.cat[x.c])} · ${esc(t.g[x.g])}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>${t.save} ${f(x.e)}</em></div><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">${t.go}</a></div></article>`).join(""):`<p class="empty">${t.none}</p>`;
 };
 
 const P=[
-["50 %","Gap — The Big Gift Event","50 % de rabais sur l'achat, articles soldés inclus (exclusions possibles).",GAP],
-["40 %","Roots — The Knit Sale","Tricots à 40 % de rabais, et le General Store aussi à 40 %.","https://www.roots.com/ca/en/sale"],
-["50 %","Sporting Life — New Balance","FuelCell Rebel v5 et chaussures Under Armour à 50 % de rabais.","https://www.sportinglife.ca/en-CA/sale/"],
-["Jusqu'à 50 %","Altitude Sports — Boxing Day","Plus de 4 000 articles en prévente du Boxing Day.","https://www.altitude-sports.com/c/boxing-day"],
-["Jusqu'à 40 %","Lululemon — We Made Too Much","Leggings, joggers et vestes en fin de série.","https://shop.lululemon.com/en-ca/c/we-made-too-much/n18mhd"],
-["Jusqu'à 50 %","Lacoste — Soldes","Près de 780 articles soldés : pulls, doudounes, polos.","https://www.lacoste.com/ca/en/lacoste/sale/sale-1/"]];
-$("pl").innerHTML=P.map(([b,t,d,u])=>`<div><b>${b}</b><strong>${esc(t)}</strong><p>${esc(d)}</p><a href="${esc(L(u))}" target="_blank" rel="sponsored noopener">Voir la promo</a></div>`).join("");
+["50","Gap — The Big Gift Event",GAP],
+["40","Roots — The Knit Sale","https://www.roots.com/ca/en/sale"],
+["50","Sporting Life — New Balance","https://www.sportinglife.ca/en-CA/sale/"],
+["~50","Altitude Sports — Boxing Day","https://www.altitude-sports.com/c/boxing-day"],
+["~40","Lululemon — We Made Too Much","https://shop.lululemon.com/en-ca/c/we-made-too-much/n18mhd"],
+["~50","Lacoste — §","https://www.lacoste.com/ca/en/lacoste/sale/sale-1/"]];
 
-drawChips();draw();
+drawStatic();
+$("lang").addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";try{localStorage.setItem("lang",lang)}catch(e){}drawStatic()});
 $("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.k;drawChips();draw()});
 ["q","st","mn","so"].forEach(id=>$(id).addEventListener("input",draw));
 }
