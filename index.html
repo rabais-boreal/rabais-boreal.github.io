@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabais Boréal — soldes canadiennes</title>
+<meta name="claude:search" content="Site de bons plans en français qui regroupe des articles en solde chez des détaillants canadiens en ligne : vêtements, chaussures, sacs, articles de sport et électronique. On cherche, filtre par catégorie, magasin et rabais minimum, puis on clique pour acheter chez le détaillant. Look d'affiche de soldes, rouge vif sur blanc, gros pourcentages. Semblable à un agrégateur de deals ou un circulaire de rabais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131011);--ink:light-dark(#151214,#f6f1ef);--mut:light-dark(#5d5559,#b9aeb0);--red:#e2231a;--red2:light-dark(#fde7e4,#3a1715);--card:light-dark(#f6f3f1,#1e1a1b);--line:light-dark(#e6dfdc,#332c2d);--yel:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:"Archivo Black",sans-serif;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+header nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a:hover{text-decoration:underline}
+</style>
+<header>
+  <div class="w">
+    <a class="logo" href="#top" aria-label="Rabais Boréal, accueil">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 15 3h13v13L16 28z" fill="#fff"/><circle cx="22" cy="9" r="2.6" fill="#e2231a"/></svg>
+      Rabais Boréal
+    </a>
+    <nav><a href="#deals">Les soldes</a><a href="#promos">Promos du moment</a><a href="#apropos">À propos</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--red);color:#fff;padding:28px 0 44px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px)}
+.hero p{font-size:18px;max-width:34em;margin:16px 0 22px;opacity:.95}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stats b{display:block;font-family:"Archivo Black",sans-serif;font-size:34px;line-height:1}
+.stats span{font-size:14px;opacity:.9}
+.top{background:#fff;color:#151214;border-radius:18px;padding:24px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.top .tag{position:absolute;top:-18px;right:20px;background:var(--yel);color:#151214;font-family:"Archivo Black",sans-serif;font-size:42px;padding:6px 18px;border-radius:12px;transform:rotate(4deg)}
+.top small{font-weight:600;color:#e2231a}
+.top h2{font-size:clamp(24px,3vw,32px);margin:6px 0 4px}
+.top .ill{height:150px;display:grid;place-items:center;background:#fde7e4;border-radius:12px;margin-bottom:16px}
+.top .ill svg{height:110px;width:auto}
+.top .pr{display:flex;align-items:baseline;gap:12px;margin:8px 0 16px}
+.top .pr b{font-family:"Archivo Black",sans-serif;font-size:36px}
+.top .pr s{color:#6b6366}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#151214;color:#fff;text-decoration:none;font-weight:800}
+.cta:hover{background:#e2231a}
+.note{font-size:13px;opacity:.85;margin-top:14px}
+@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}.top{margin-top:16px}}
+</style>
+<section class="hero" id="top">
+  <div class="w">
+    <div>
+      <h1>Les meilleurs soldes canadiens, au même endroit.</h1>
+      <p>On parcourt les boutiques en ligne canadiennes — vêtements, chaussures, sacs, sport et électronique — et on garde seulement les vrais rabais. Vous cliquez, vous achetez directement chez le détaillant.</p>
+      <div class="stats">
+        <div><b id="sN">—</b><span>articles en solde</span></div>
+        <div><b id="sS">—</b><span>détaillants</span></div>
+        <div><b id="sM">—</b><span>meilleur rabais</span></div>
+      </div>
+      <p class="note">Prix relevés le 12 décembre 2026. Ils changent vite : le prix final est celui affiché chez le détaillant. Certains liens sont des liens d'affiliation : nous pouvons toucher une commission si vous achetez, sans frais pour vous.</p>
+    </div>
+    <div class="top" id="topDeal"></div>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;align-items:center}
+.bar input,.bar select{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px}
+.bar input{flex:1 1 220px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+.chips button{flex:none;min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:0 16px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<div class="bar" id="deals">
+  <div class="w">
+    <input id="q" type="search" placeholder="Chercher : parka, bottes, Arc'teryx…" aria-label="Chercher un article">
+    <select id="st" aria-label="Détaillant"><option value="">Tous les détaillants</option></select>
+    <select id="mn" aria-label="Rabais minimum">
+      <option value="0">Tout rabais</option><option value="30">30 % et plus</option><option value="40">40 % et plus</option><option value="50">50 % et plus</option>
+    </select>
+    <select id="so" aria-label="Trier">
+      <option value="d">Plus gros rabais</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="e">Plus d'économies ($)</option>
+    </select>
+  </div>
+</div>
+
+<style>
+main .w{padding-top:8px;padding-bottom:48px}
+.count{color:var(--mut);font-size:14px;margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .ill{position:relative;height:130px;display:grid;place-items:center;background:var(--red2)}
+.card .ill svg{height:80px;width:auto;color:var(--red)}
+.card .pct{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-family:"Archivo Black",sans-serif;font-size:20px;padding:2px 10px;border-radius:8px}
+.card .pct.hot{background:var(--yel);color:#151214}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .store{font-size:13px;font-weight:800;color:var(--red);text-transform:none}
+.card h3{font-size:16px;line-height:1.3;margin:0;font-weight:600}
+.card .meta{font-size:13px;color:var(--mut)}
+.card .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.card .pr b{font-family:"Archivo Black",sans-serif;font-size:22px}
+.card .pr s{color:var(--mut);font-size:14px}
+.card .pr em{font-style:normal;font-size:13px;color:var(--mut)}
+.card a.go{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800}
+.card a.go:hover{background:var(--red);color:#fff}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+</style>
+<main>
+  <div class="w">
+    <div class="chips" id="cats" role="group" aria-label="Catégories"></div>
+    <p class="count" id="cnt"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<style>
+.promos{background:var(--ink);color:var(--bg);padding:48px 0}
+.promos h2{font-size:clamp(28px,4vw,42px);margin-bottom:20px}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pl div{border:1.5px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:14px;padding:18px}
+.pl b{display:block;font-family:"Archivo Black",sans-serif;font-size:30px;color:var(--yel);line-height:1.1}
+.pl strong{display:block;margin:6px 0 4px}
+.pl p{margin:0 0 10px;font-size:15px;opacity:.85}
+.pl a{font-weight:800}
+</style>
+<section class="promos" id="promos">
+  <div class="w">
+    <h2>Promos du moment</h2>
+    <div class="pl" id="pl"></div>
+  </div>
+</section>
+
+<style>
+.about{padding:48px 0}
+.about .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.about h2{font-size:28px;margin-bottom:10px}
+.about p{margin:0 0 10px;color:var(--mut);max-width:60ch}
+footer{background:var(--red);color:#fff;padding:22px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="about" id="apropos">
+  <div class="w">
+    <div>
+      <h2>Comment ça marche</h2>
+      <p>Chaque article vient de la page « soldes » ou « aubaines » d'un détaillant qui vend au Canada, en dollars canadiens. On affiche le prix soldé, le prix régulier indiqué par le magasin et le rabais calculé.</p>
+      <p>Le bouton « Voir l'offre » vous amène chez le détaillant : c'est là que vous achetez, et ses conditions (livraison, retours, tailles disponibles) s'appliquent.</p>
+    </div>
+    <div>
+      <h2>Liens d'affiliation</h2>
+      <p>Rabais Boréal est gratuit. Quand vous achetez après avoir cliqué sur « Voir l'offre », nous pouvons recevoir une commission du détaillant ou d'un partenaire d'affiliation. Cela ne change pas votre prix, et le choix des articles repose uniquement sur la taille du rabais.</p>
+    </div>
+    <div>
+      <h2>À savoir</h2>
+      <p>Les stocks et les prix bougent tous les jours, surtout pendant le Boxing Day. Vérifiez toujours le prix final avant de payer.</p>
+      <p>Pour certains magasins (MEC, Gap, Best Buy), le lien mène à la page des aubaines plutôt qu'à la fiche produit. Chez Best Buy, le prix régulier est estimé à partir du montant « économisez » affiché.</p>
+    </div>
+  </div>
+</section>
+<footer><div class="w"><span>Rabais Boréal — aubaines canadiennes</span><span>Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : 12 décembre 2026</span></div></footer>
+
+<script>
+{
+const MEC_C="https://www.mec.ca/en/products/clothing/deals",MEC_F="https://www.mec.ca/en/products/footwear/deals",GAP="https://www.gapcanada.ca/browse/category.do?cid=1127938",BB="https://www.bestbuy.ca/en-ca/collection/top-deals/16074";
+// s magasin, n nom, c catégorie, g public, p prix, o prix régulier, u lien
+const D=[
+["Altitude Sports","Vallier Norrebro Down Parka","v","Homme",685.99,979.99,"https://www.altitude-sports.com/p/vallier-norrebro-down-parka-mens-val-vl43mpk002"],
+["Altitude Sports","Lacoste Double Face Piqué Zipped Sweatshirt","v","Homme",174.99,249.99,"https://www.altitude-sports.com/p/lacoste-double-face-piqu-zipped-sweatshirt-mens-lac-sh9454-51"],
+["Altitude Sports","Levi's Ribcage Wide Leg Jeans","v","Femme",82.59,117.99,"https://www.altitude-sports.com/p/levis-ribcage-wide-leg-jeans-womens-lvs-a6081"],
+["Altitude Sports","Dr. Martens Embury Leather Chelsea Boots","c","Unisexe",157.24,184.99,"https://www.altitude-sports.com/p/dr-martens-embury-leather-casual-chelsea-boots-unisex-drm-25978207"],
+["Altitude Sports","Hoka Bondi 9 Running Shoes","c","Femme",159.99,199.99,"https://www.altitude-sports.com/p/hoka-bondi-9-running-shoes-womens-hoo-1162012"],
+["Altitude Sports","Barbour Beaufort Puffer Jacket","v","Homme",438.74,584.99,"https://www.altitude-sports.com/p/barbour-beaufort-puffer-jacket-mens-bar-mqu1921"],
+["Altitude Sports","Nike Killshot 2 Leather Tennis Shoes","c","Homme",93.75,125,"https://www.altitude-sports.com/p/nike-killshot-2-leather-tennis-shoes-mens-nik-432997"],
+["Altitude Sports","Reigning Champ Merino Harry Crewneck","v","Homme",133.5,178,"https://www.altitude-sports.com/p/reigning-champ-harry-crewneck-sweatshirt-mens-rgc-rc-6166"],
+["Altitude Sports","Gloverall Original Monty Duffle Coat","v","Homme",661.59,826.99,"https://www.altitude-sports.com/p/gloverall-original-monty-duffle-coat-mens-gvl-mc5750"],
+["Lacoste","Pull en laine col zippé (brun)","v","Homme",136.99,275,"https://www.lacoste.com/ca/en/lacoste/men/clothing/sweaters-sweatshirts/AH8584-51.html?color=3KE"],
+["Lacoste","Doudoune à capuche déperlante","v","Homme",246.99,495,"https://www.lacoste.com/ca/en/lacoste/men/clothing/jackets-coats/BH5154-52.html?color=GJP"],
+["Lacoste","Cardigan en laine col montant zippé","v","Homme",146.99,295,"https://www.lacoste.com/ca/en/lacoste/men/clothing/sweaters-sweatshirts/AH8585-51.html?color=EL6"],
+["Lacoste","Doudoune mi-longue déperlante","v","Homme",389.99,650,"https://www.lacoste.com/ca/en/lacoste/men/clothing/jackets-coats/BH9386-52.html?color=031"],
+["Lacoste","Polo petit piqué colour-block","v","Homme",79.99,160,"https://www.lacoste.com/ca/en/lacoste/men/clothing/polos/PH9790-52.html?color=DY4"],
+["Lacoste","Coton ouaté molleton embossé","v","Homme",104.99,210,"https://www.lacoste.com/ca/en/lacoste/men/clothing/sweaters-sweatshirts/SH0795-52.html?color=3KE"],
+["Lacoste","Kangourou en molleton","v","Homme",124.99,250,"https://www.lacoste.com/ca/en/lacoste/men/clothing/sweaters-sweatshirts/SH9497-51.html?color=RRF"],
+["Lululemon","Dance Studio Mid-Rise Jogger","v","Femme",49,118,"https://shop.lululemon.com/en-ca/p/dance-studio-jogger-29/o2dx4njotf?color=0001"],
+["Lululemon","Softstreme High-Rise Pant","v","Femme",49,148,"https://shop.lululemon.com/en-ca/p/softstreme-hr-pant/rl4vn2cefr?color=0001"],
+["Lululemon","ABC WovenAir Pull-On Short 7\"","v","Homme",34,98,"https://shop.lululemon.com/en-ca/p/abc-wovenair-pull-on-short-7/krwbf8sb5w?color=33454"],
+["Lululemon","Swiftly Tech Cropped Short-Sleeve 2.0","v","Femme",34,78,"https://shop.lululemon.com/en-ca/p/swiftly-tech-cropped-ss-shirt-2/j3xafxiwqs?color=0572"],
+["Lululemon","Silky High-Rise Wide-Leg Yoga Pant","v","Femme",74,148,"https://shop.lululemon.com/en-ca/p/silky-high-rise-wide-leg-yoga-pant/xk8mk94cu8?color=0001"],
+["Lululemon","Rain Rebel Waterproof Jacket","v","Femme",159,268,"https://shop.lululemon.com/en-ca/p/rain-rebel-waterproof-jacket/eqhrwqmdnk?color=0001"],
+["Lululemon","Define Jacket Nulu","v","Femme",94,138,"https://shop.lululemon.com/en-ca/p/define-jacket-nulu/hnsjuvo8dn?color=4397"],
+["Lululemon","Steady State SuperLoft Hoodie","v","Homme",89,118,"https://shop.lululemon.com/en-ca/p/mens-steady-state-superloft-pullover-hoodie/swl027zrk9?color=75700"],
+["Aldo","Benardo — derby","c","Homme",129.98,245,"https://www.aldoshoes.com/en-ca/products/benardo-brown"],
+["Aldo","Davio — mocassin","c","Homme",129.98,245,"https://www.aldoshoes.com/en-ca/products/davio-brown"],
+["Aldo","Elyne — botte haute","c","Femme",109.98,180,"https://www.aldoshoes.com/en-ca/products/elyne-medium-brown"],
+["Aldo","Norrey — ballerine","c","Femme",64.98,110,"https://www.aldoshoes.com/en-ca/products/norrey-cream-14554115"],
+["Aldo","Stellare — sandale à talon","c","Femme",54.98,110,"https://www.aldoshoes.com/en-ca/products/stellare-medium-brown-14404657"],
+["Aldo","Stessysling2.0 — escarpin à bride","c","Femme",69.98,130,"https://www.aldoshoes.com/en-ca/products/stessysling2-0-light-brown"],
+["Aldo","Cierraa — sac à poignée","s","Femme",34.98,60,"https://www.aldoshoes.com/en-ca/products/cierraa-gold"],
+["Aldo","Furliaax — fourre-tout","s","Femme",69.98,98,"https://www.aldoshoes.com/en-ca/products/furliaax-bone"],
+["Aldo","Aliciequilted — sac bandoulière","s","Femme",54.98,70,"https://www.aldoshoes.com/en-ca/products/aliciequilted-other-black"],
+["MEC","Arc'teryx Liatris Long Coat","v","Femme",540,900,MEC_C],
+["MEC","MEC Synergy HD Gore-Tex Jacket","v","Homme",349.96,499.95,MEC_C],
+["MEC","MEC Guides Down Parka","v","Femme",314.96,449.95,MEC_C],
+["MEC","Arc'teryx Covert Cardigan","v","Homme",161,230,MEC_C],
+["MEC","Rossignol Opside Hoodie Jacket","v","Homme",185.97,309.95,MEC_C],
+["MEC","Arc'teryx Omineca Short Jacket","v","Femme",448,640,MEC_C],
+["MEC","Arc'teryx Norvan LD 4 Gore-Tex","c","Homme",132.56,260,MEC_F],
+["MEC","Arc'teryx Norvan LD 4 Trail Running","c","Femme",112.16,220,MEC_F],
+["MEC","UGG Classic Micro Booties","c","Femme",93.49,164.95,MEC_F],
+["MEC","On Cloudmonster 3","c","Homme",161.47,239.95,MEC_F],
+["MEC","Keen Hightrail Mid Polar Winter Boots","c","Homme",140.21,219.95,MEC_F],
+["MEC","Zamberlan 334 Circe Gore-Tex","c","Femme",208.21,349.95,MEC_F],
+["Decathlon","Parka imperméable d'hiver NH 500","v","Femme",70,140,"https://www.decathlon.ca/en/p/womens-waterproof-winter-parka-nh-500/340342/c377c241m8928779"],
+["Decathlon","T-shirt mérinos demi-zip Merino Resist","v","Femme",34.99,79.99,"https://www.decathlon.ca/en/p/womens-merino-wool-long-sleeved-half-zip-t-shirt-merino-resist/306986/c408m8883025"],
+["Decathlon","Doudoune à capuche MT 100","v","Femme",59.99,85,"https://www.decathlon.ca/en/p/womens-hooded-down-hiking-jacket-mt-100/167572/c106m8587262"],
+["Decathlon","Pantalon de ski 500 (6–14 ans)","p","Enfant",39.99,54.99,"https://www.decathlon.ca/en/p/kids-warm-and-waterproof-ski-pants-500-pnf-age-6-14/378388/c382m8990103"],
+["Decathlon","Manteau de ski 100 (6–14 ans)","p","Enfant",34.99,44.99,"https://www.decathlon.ca/en/p/kids-warm-padded-ski-jacket-100-age-6-14/325558/c329m8993173"],
+["Decathlon","Luge avec freins Trilugik 500","p","Unisexe",36.99,49.99,"https://www.decathlon.ca/en/p/snow-sled-with-brakes-trilugik-500/351828/m8861759"],
+["Decathlon","Mitaines de ski enfant 100","p","Enfant",7.99,11.99,"https://www.decathlon.ca/en/p/kids-warm-and-waterproof-ski-mittens-100/306373/c382m8543179"],
+["Gap","Vegan Leather Swing Jacket","v","Femme",99,248,GAP],
+["Gap","Belted Midi Trench Coat","v","Femme",99,198,GAP],
+["Gap","High Rise Stride Wide-Leg Jeans","v","Femme",59,118,GAP],
+["Gap","CashSoft Scarf","s","Femme",25,64.95,GAP],
+["Gap","CashSoft Crew Sweater","v","Femme",54,108,GAP],
+["Gap","Modern Crew T-Shirt","v","Femme",19,39.95,GAP],
+["Simons","Pull col rond 100 % cachemire","v","Femme",179.95,229,"https://www.simons.ca/en/product--12752-222482?colourId=60"],
+["Simons","Doudoune longue à larges cloisons","v","Femme",159.95,199,"https://www.simons.ca/en/product--11843-223263?colourId=1"],
+["Simons","Coton ouaté molleton col zippé","v","Femme",39.95,59,"https://www.simons.ca/en/product--1533-26943?colourId=60"],
+["Simons","Peignoir en ratine à capuchon","m","Unisexe",99.95,135,"https://www.simons.ca/en/product--6257-17101?colourId=3"],
+["Best Buy","Beats Studio Pro (casque ANC)","e","Unisexe",229.99,399.99,BB],
+["Best Buy","Samsung Galaxy Tab A11+ 128 Go","e","Unisexe",269.99,429.99,BB],
+["Best Buy","Apple AirPods Pro 3","e","Unisexe",259.99,299.99,BB],
+["Best Buy","Samsung 65\" U7900H 4K (2026)","e","Unisexe",649.99,799.99,BB],
+["Best Buy","Roku 55\" Select 4K QLED (2026)","e","Unisexe",329.99,449.99,BB],
+["Best Buy","Meta Quest 3S 128 Go","e","Unisexe",431.99,479.99,BB]
+].map(([s,n,c,g,p,o,u])=>({s,n,c,g,p,o,u,d:Math.round((1-p/o)*100),e:o-p}));
+
+const CAT={v:"Vêtements",c:"Chaussures",s:"Sacs et accessoires",p:"Sport et hiver",e:"Électronique",m:"Maison"};
+const ICO={
+v:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M22 6 8 14l5 13 6-3v34h26V24l6 3 5-13L42 6c-2 5-6 8-10 8s-8-3-10-8z"/></svg>',
+c:'<svg viewBox="0 0 80 48" fill="currentColor"><path d="M6 10c4 0 8 6 16 8l14 2 4-8h6l10 12c8 2 18 4 20 12v6H4c-2 0-2-4-1-8z"/></svg>',
+s:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><path d="M22 22v-6a10 10 0 0 1 20 0v6"/><path d="M10 22h44l-4 34H14z" fill="currentColor"/></svg>',
+p:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M4 54 24 18l10 16 8-10 18 30z"/><path d="M24 18l5 9-5-3-5 3z" fill="#fff"/></svg>',
+e:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6"><path d="M12 36v-6a20 20 0 0 1 40 0v6"/><rect x="8" y="34" width="12" height="20" rx="4" fill="currentColor"/><rect x="44" y="34" width="12" height="20" rx="4" fill="currentColor"/></svg>',
+m:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 6 4 30h8v26h40V30h8z"/></svg>'};
+const SOVRN_KEY=""; // clé API Sovrn Commerce : la coller ici, entre les guillemets
+const L=u=>SOVRN_KEY?"https://redirect.viglink.com?key="+SOVRN_KEY+"&u="+encodeURIComponent(u):u;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const f=n=>n.toLocaleString("fr-CA",{style:"currency",currency:"CAD"});
+const stores=[...new Set(D.map(x=>x.s))].sort();
+
+$("sN").textContent=D.length;$("sS").textContent=stores.length;
+const best=[...D].sort((a,b)=>b.d-a.d)[0];$("sM").textContent="-"+best.d+" %";
+const hero=D.find(x=>x.n.startsWith("Arc'teryx Liatris"))||best;
+$("topDeal").innerHTML=`<span class="tag">-${hero.d} %</span><div class="ill" style="color:#e2231a">${ICO[hero.c]}</div><small>Deal vedette · ${esc(hero.s)}</small><h2>${esc(hero.n)}</h2><div>${esc(CAT[hero.c])} · ${esc(hero.g)}</div><div class="pr"><b>${f(hero.p)}</b><s>${f(hero.o)}</s></div><a class="cta" href="${esc(L(hero.u))}" target="_blank" rel="sponsored noopener">Voir l'offre</a>`;
+
+$("st").innerHTML+=stores.map(s=>`<option>${esc(s)}</option>`).join("");
+let cat="";
+const cats=[["","Tout"],...Object.entries(CAT)];
+const drawChips=()=>{$("cats").innerHTML=cats.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cat}">${l}</button>`).join("")};
+
+const draw=()=>{
+  const q=$("q").value.trim().toLowerCase(),st=$("st").value,mn=+$("mn").value,so=$("so").value;
+  let r=D.filter(x=>(!cat||x.c===cat)&&(!st||x.s===st)&&x.d>=mn&&(!q||(x.n+" "+x.s+" "+CAT[x.c]+" "+x.g).toLowerCase().includes(q)));
+  const S={d:(a,b)=>b.d-a.d,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,e:(a,b)=>b.e-a.e};
+  r.sort(S[so]);
+  $("cnt").textContent=r.length+" article"+(r.length>1?"s":"")+" en solde";
+  $("grid").innerHTML=r.length?r.map(x=>`<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${x.d} %</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(x.n)}</h3><span class="meta">${esc(CAT[x.c])} · ${esc(x.g)}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>Économie ${f(x.e)}</em></div><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">Voir l'offre</a></div></article>`).join(""):'<p class="empty">Aucun article ne correspond. Essayez un autre filtre.</p>';
+};
+
+const P=[
+["50 %","Gap — The Big Gift Event","50 % de rabais sur l'achat, articles soldés inclus (exclusions possibles).",GAP],
+["40 %","Roots — The Knit Sale","Tricots à 40 % de rabais, et le General Store aussi à 40 %.","https://www.roots.com/ca/en/sale"],
+["50 %","Sporting Life — New Balance","FuelCell Rebel v5 et chaussures Under Armour à 50 % de rabais.","https://www.sportinglife.ca/en-CA/sale/"],
+["Jusqu'à 50 %","Altitude Sports — Boxing Day","Plus de 4 000 articles en prévente du Boxing Day.","https://www.altitude-sports.com/c/boxing-day"],
+["Jusqu'à 40 %","Lululemon — We Made Too Much","Leggings, joggers et vestes en fin de série.","https://shop.lululemon.com/en-ca/c/we-made-too-much/n18mhd"],
+["Jusqu'à 50 %","Lacoste — Soldes","Près de 780 articles soldés : pulls, doudounes, polos.","https://www.lacoste.com/ca/en/lacoste/sale/sale-1/"]];
+$("pl").innerHTML=P.map(([b,t,d,u])=>`<div><b>${b}</b><strong>${esc(t)}</strong><p>${esc(d)}</p><a href="${esc(L(u))}" target="_blank" rel="sponsored noopener">Voir la promo</a></div>`).join("");
+
+drawChips();draw();
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.k;drawChips();draw()});
+["q","st","mn","so"].forEach(id=>$(id).addEventListener("input",draw));
+}
+</script>
+</body>
+</html>
