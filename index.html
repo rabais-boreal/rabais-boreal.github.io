@@ -161,6 +161,7 @@ main .w{padding-top:8px;padding-bottom:48px}
 .about p{margin:0 0 10px;color:var(--mut);max-width:60ch}
 footer{background:var(--red);color:#fff;padding:22px 0;font-size:14px}
 footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fl{display:flex;gap:16px;flex-wrap:wrap;width:100%}.fl a{padding:6px 0}
 </style>
 <section class="about" id="apropos">
   <div class="w">
@@ -180,7 +181,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
 </section>
-<footer><div class="w"><span data-i="f1">Rabais Boréal — aubaines canadiennes</span><span data-i="f2">Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : <span class="upd"></span></span></div></footer>
+<footer><div class="w"><span data-i="f1">Rabais Boréal — aubaines canadiennes</span><span data-i="f2">Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : <span class="upd"></span></span><nav class="fl"><a href="contact.html" data-i="f3">Contact</a><a href="confidentialite.html" data-i="f4">Confidentialité</a><a href="mentions-legales.html" data-i="f5">Mentions légales</a></nav></div></footer>
 
 <script>
 {
@@ -206,13 +207,13 @@ upTo:"Jusqu'à",sale:"Soldes"},
 en:{cat:{v:"Clothing",c:"Shoes",s:"Bags & accessories",p:"Sports & winter",e:"Electronics",m:"Home"},g:{Homme:"Men",Femme:"Women",Unisexe:"Unisex",Enfant:"Kids"},all:"All",star:"Featured deal",go:"See the deal",goP:"See the sale",save:"You save",none:"No items match. Try another filter.",cnt:n=>n+" item"+(n>1?"s":"")+" on sale",loc:"en-CA",btn:"FR",btnL:"Français",title:"Rabais Boréal — Canadian sales",
 P:["50% off your purchase, sale items included (exclusions may apply).","Knitwear 40% off, and the General Store also 40% off.","FuelCell Rebel v5 and Under Armour shoes 50% off.","Over 4,000 items in the early Boxing Day sale.","End-of-line leggings, joggers and jackets.","Nearly 780 items on sale: sweaters, down jackets, polos."],
 upTo:"Up to",sale:"Sale",
-s:{nav1:"Deals",nav2:"Current sales",nav3:"About",h1:"The best sales, all in one place.",lead:"We browse Canadian online stores — clothing, shoes, bags, sports and electronics — and keep only the real discounts. You click, and you buy directly from the retailer.",sN:"items on sale",sS:"retailers",sM:"best discount",note:"Prices checked on {d}. They change fast: the final price is the one shown by the retailer. Some links are affiliate links: we may earn a commission if you buy, at no cost to you.",q:"Search: parka, boots, Arc'teryx…",all:"All retailers",m0:"Any discount",m30:"30% and more",m40:"40% and more",m50:"50% and more",sd:"Biggest discount",spa:"Price: low to high",spd:"Price: high to low",se:"Biggest savings ($)",promos:"Current sales",howH:"How it works",how1:"Every item comes from the “sale” or “deals” page of a retailer that sells in Canada, in Canadian dollars. We show the sale price, the regular price listed by the store and the calculated discount.",how2:"The “See the deal” button takes you to the retailer: that's where you buy, and its terms (shipping, returns, available sizes) apply.",affH:"Affiliate links",aff1:"Rabais Boréal is free. When you buy after clicking “See the deal”, we may receive a commission from the retailer or an affiliate partner. It doesn't change your price, and items are chosen only by the size of the discount.",knowH:"Good to know",know1:"Stock and prices change every day, especially around Boxing Day. Always check the final price before paying.",know2:"For some stores (MEC, Gap, Best Buy), the link goes to the deals page rather than the product page. At Best Buy, the regular price is estimated from the “save” amount shown.",f1:"Rabais Boréal — Canadian deals",f2:"Affiliate links: we may earn a commission. · Updated: {d}"}}};
+s:{nav1:"Deals",nav2:"Current sales",nav3:"About",h1:"The best sales, all in one place.",lead:"We browse Canadian online stores — clothing, shoes, bags, sports and electronics — and keep only the real discounts. You click, and you buy directly from the retailer.",sN:"items on sale",sS:"retailers",sM:"best discount",note:"Prices checked on {d}. They change fast: the final price is the one shown by the retailer. Some links are affiliate links: we may earn a commission if you buy, at no cost to you.",q:"Search: parka, boots, Arc'teryx…",all:"All retailers",m0:"Any discount",m30:"30% and more",m40:"40% and more",m50:"50% and more",sd:"Biggest discount",spa:"Price: low to high",spd:"Price: high to low",se:"Biggest savings ($)",promos:"Current sales",howH:"How it works",how1:"Every item comes from the “sale” or “deals” page of a retailer that sells in Canada, in Canadian dollars. We show the sale price, the regular price listed by the store and the calculated discount.",how2:"The “See the deal” button takes you to the retailer: that's where you buy, and its terms (shipping, returns, available sizes) apply.",affH:"Affiliate links",aff1:"Rabais Boréal is free. When you buy after clicking “See the deal”, we may receive a commission from the retailer or an affiliate partner. It doesn't change your price, and items are chosen only by the size of the discount.",knowH:"Good to know",know1:"Stock and prices change every day, especially around Boxing Day. Always check the final price before paying.",know2:"For some stores (MEC, Gap, Best Buy), the link goes to the deals page rather than the product page. At Best Buy, the regular price is estimated from the “save” amount shown.",f1:"Rabais Boréal — Canadian deals",f2:"Affiliate links: we may earn a commission. · Updated: {d}",f3:"Contact",f4:"Privacy",f5:"Legal notice"}}};
 // mémoriser le texte français d'origine
 T.fr.s={};document.querySelectorAll("[data-i]").forEach(e=>T.fr.s[e.dataset.i]=e.innerHTML.replace(/<span class="upd"><\/span>/g,"{d}"));T.fr.s.q=$("q").placeholder;
 let lang="fr";try{lang=localStorage.getItem("lang")||((navigator.language||"").toLowerCase().startsWith("fr")?"fr":"en")}catch(e){lang=(navigator.language||"").toLowerCase().startsWith("en")?"en":"fr"}
 const nm=x=>lang==="en"&&x.en?x.en:x.n;
 const f=n=>n.toLocaleString(T[lang].loc,{style:"currency",currency:"CAD"});
-const pc=d=>lang==="en"?d+"%":d+" %";
+const pc=d=>lang==="en"?d+"%":d+" %";
 let stores=[],best,hero;
 let cat="";
 
