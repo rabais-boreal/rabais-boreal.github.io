@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#083b45"/>
+<g transform="translate(80,160) scale(2)"><path d="M3 15 15 3h13v13L16 28z" fill="#fff"/><circle cx="22" cy="9" r="2.6" fill="#083b45"/></g>
+<text x="160" y="212" fill="#fff" font-family="DejaVu Sans" font-weight="bold" font-size="44">Rabais Boréal</text>
+<text x="80" y="330" fill="#fff" font-family="DejaVu Sans" font-weight="bold" font-size="60">Les meilleurs soldes</text>
+<text x="80" y="405" fill="#fff" font-family="DejaVu Sans" font-weight="bold" font-size="60">canadiens, au même endroit.</text>
+<text x="80" y="475" fill="#fff" fill-opacity=".9" font-family="DejaVu Sans" font-size="30">Vérifiés chaque jour · rabaisboreal.ca</text>
+<g transform="rotate(5 980 115)"><rect x="840" y="60" width="290" height="115" rx="20" fill="#ffd23f"/><text x="985" y="145" text-anchor="middle" fill="#151214" font-family="DejaVu Sans" font-weight="bold" font-size="76">-50 %</text></g>
+</svg>
