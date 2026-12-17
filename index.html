@@ -252,7 +252,7 @@ T.fr.s={};document.querySelectorAll("[data-i]").forEach(e=>T.fr.s[e.dataset.i]=e
 let lang="fr";try{lang=localStorage.getItem("lang")||((navigator.language||"").toLowerCase().startsWith("fr")?"fr":"en")}catch(e){lang=(navigator.language||"").toLowerCase().startsWith("en")?"en":"fr"}
 const nm=x=>lang==="en"&&x.en?x.en:x.n;
 const f=n=>n.toLocaleString(T[lang].loc,{style:"currency",currency:"CAD"});
-const pc=d=>lang==="en"?d+"%":d+" %";
+const pc=d=>lang==="en"?d+"%":d+" %";
 let stores=[],best,hero;
 let cat="";
 
