@@ -143,12 +143,19 @@ main .w{padding-top:8px;padding-bottom:48px}
 .card a.go{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800}
 .card a.go:hover{background:var(--acc);color:#fff}
 .empty{padding:40px;text-align:center;color:var(--mut)}
+.pager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:28px 0 0}
+.pager button{min-width:44px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font-weight:700;cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--ink)}
+.pager button[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .gap{padding:0 4px;color:var(--mut)}
 </style>
 <main>
   <div class="w">
     <div class="chips" id="cats" role="group" aria-label="Catégories"></div>
     <p class="count" id="cnt"></p>
     <div class="grid" id="grid"><!--PRERENDER-START--><!--PRERENDER-END--></div>
+    <nav class="pager" id="pager" aria-label="Pages"></nav>
   </div>
 </main>
 
@@ -242,9 +249,9 @@ const MAXJ=4; // jours : au-delà, un prix non revérifié est masqué
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const T={
-fr:{cat:CAT,g:{Homme:"Homme",Femme:"Femme",Unisexe:"Unisexe",Enfant:"Enfant"},all:"Tout",star:"Deal vedette",go:"Voir l'offre",goP:"Voir la promo",save:"Économie",chk:"Vérifié le",stale:"Aucun prix vérifié récemment. Revenez bientôt !",none:"Aucun article ne correspond. Essayez un autre filtre.",cnt:n=>n+" article"+(n>1?"s":"")+" en solde",loc:"fr-CA",btn:"EN",btnL:"English",title:"Rabais Boréal — soldes canadiennes",
+fr:{cat:CAT,g:{Homme:"Homme",Femme:"Femme",Unisexe:"Unisexe",Enfant:"Enfant"},all:"Tout",star:"Deal vedette",go:"Voir l'offre",goP:"Voir la promo",save:"Économie",chk:"Vérifié le",stale:"Aucun prix vérifié récemment. Revenez bientôt !",none:"Aucun article ne correspond. Essayez un autre filtre.",cnt:n=>n+" article"+(n>1?"s":"")+" en solde",pgOf:(a,b)=>"page "+a+" sur "+b,prev:"‹ Précédent",next:"Suivant ›",pgL:"Page",loc:"fr-CA",btn:"EN",btnL:"English",title:"Rabais Boréal — soldes canadiennes",
 upTo:"Jusqu'à",sale:"Soldes"},
-en:{cat:{v:"Clothing",c:"Shoes",s:"Bags & accessories",p:"Sports & winter",e:"Electronics",m:"Home"},g:{Homme:"Men",Femme:"Women",Unisexe:"Unisex",Enfant:"Kids"},all:"All",star:"Featured deal",go:"See the deal",goP:"See the sale",save:"You save",chk:"Checked",stale:"No recently checked prices. Check back soon!",none:"No items match. Try another filter.",cnt:n=>n+" item"+(n>1?"s":"")+" on sale",loc:"en-CA",btn:"FR",btnL:"Français",title:"Rabais Boréal — Canadian sales",
+en:{cat:{v:"Clothing",c:"Shoes",s:"Bags & accessories",p:"Sports & winter",e:"Electronics",m:"Home"},g:{Homme:"Men",Femme:"Women",Unisexe:"Unisex",Enfant:"Kids"},all:"All",star:"Featured deal",go:"See the deal",goP:"See the sale",save:"You save",chk:"Checked",stale:"No recently checked prices. Check back soon!",none:"No items match. Try another filter.",cnt:n=>n+" item"+(n>1?"s":"")+" on sale",pgOf:(a,b)=>"page "+a+" of "+b,prev:"‹ Previous",next:"Next ›",pgL:"Page",loc:"en-CA",btn:"FR",btnL:"Français",title:"Rabais Boréal — Canadian sales",
 upTo:"Up to",sale:"Sale",
 s:{nav1:"Deals",nav2:"Current sales",nav3:"About",nav4:"Newsletter",h1:"The best sales, all in one place.",lead:"We browse Canadian online stores — clothing, shoes, bags, sports and electronics — and keep only the real discounts. You click, and you buy directly from the retailer.",sN:"items on sale",sS:"retailers",sM:"best discount",note:"Prices checked on {d}. They change fast: the final price is the one shown by the retailer. Some links are affiliate links: we may earn a commission if you buy, at no cost to you.",q:"Search: parka, boots, Arc'teryx…",all:"All retailers",g0:"Everyone",gF:"Women",gH:"Men",gU:"Unisex",gE:"Kids",m0:"Any discount",m30:"30% and more",m40:"40% and more",m50:"50% and more",sd:"Biggest discount",spa:"Price: low to high",spd:"Price: high to low",se:"Biggest savings ($)",promos:"Current sales",howH:"How it works",how1:"Every item comes from the “sale” or “deals” page of a retailer that sells in Canada, in Canadian dollars. We show the sale price, the regular price listed by the store and the calculated discount.",how2:"The “See the deal” button takes you to the retailer: that's where you buy, and its terms (shipping, returns, available sizes) apply.",affH:"Affiliate links",aff1:"Rabais Boréal is free. When you buy after clicking “See the deal”, we may receive a commission from the retailer or an affiliate partner. It doesn't change your price, and items are chosen only by the size of the discount.",knowH:"Good to know",know1:"Stock and prices change every day, especially around Boxing Day. Always check the final price before paying.",know2:"For some stores (MEC, Gap, Best Buy), the link goes to the deals page rather than the product page. At Best Buy, the regular price is estimated from the “save” amount shown.",f1:"Rabais Boréal — Canadian deals",f2:"Affiliate links: we may earn a commission. · Updated: {d}",f3:"Contact",f4:"Privacy",f5:"Legal notice",nH:"The best sales, every Thursday.",nP:"One email a week with the biggest discounts. Free, unsubscribe in one click.",nB:"Sign me up",ne:"you@email.ca",nOk:"Your email app will open: just send the message to confirm."}}};
 // mémoriser le texte français d'origine
@@ -252,9 +259,10 @@ T.fr.s={};document.querySelectorAll("[data-i]").forEach(e=>T.fr.s[e.dataset.i]=e
 let lang="fr";try{lang=localStorage.getItem("lang")||((navigator.language||"").toLowerCase().startsWith("fr")?"fr":"en")}catch(e){lang=(navigator.language||"").toLowerCase().startsWith("en")?"en":"fr"}
 const nm=x=>lang==="en"&&x.en?x.en:x.n;
 const f=n=>n.toLocaleString(T[lang].loc,{style:"currency",currency:"CAD"});
-const pc=d=>lang==="en"?d+"%":d+" %";
+const pc=d=>lang==="en"?d+"%":d+" %";
 let stores=[],best,hero;
-let cat="";
+let cat="",pg=1;
+const PER=24; // articles par page
 
 const drawStatic=()=>{const t=T[lang];
   document.documentElement.lang=lang;document.title=t.title;
@@ -274,8 +282,11 @@ const draw=()=>{const t=T[lang];
   let r=D.filter(x=>(!cat||x.c===cat)&&(!st||x.s===st)&&(!ge||x.g===ge||(ge!=="Enfant"&&x.g==="Unisexe"))&&x.d>=mn&&(!q||[x.n,x.en||"",x.s,CAT[x.c],T.en.cat[x.c],x.g,T.en.g[x.g]].join(" ").toLowerCase().includes(q)));
   const S={d:(a,b)=>b.d-a.d,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,e:(a,b)=>b.e-a.e};
   r.sort(S[so]);
-  $("cnt").textContent=t.cnt(r.length);
-  $("grid").innerHTML=r.length?r.map(x=>`<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${pc(x.d)}</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(nm(x))}</h3><span class="meta">${esc(t.cat[x.c])} · ${esc(t.g[x.g])}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>${t.save} ${f(x.e)}</em></div><span class="chk">${t.chk} ${new Date(x.seen+"T12:00:00").toLocaleDateString(t.loc,{day:"numeric",month:"short"})}</span><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">${t.go}</a></div></article>`).join(""):`<p class="empty">${t.none}</p>`;
+  const np=Math.max(1,Math.ceil(r.length/PER));if(pg>np)pg=np;if(pg<1)pg=1;
+  $("cnt").textContent=t.cnt(r.length)+(np>1?" · "+t.pgOf(pg,np):"");
+  const nums=[];for(let i=1;i<=np;i++)if(i===1||i===np||Math.abs(i-pg)<=1)nums.push(i);else if(nums[nums.length-1]!=="…")nums.push("…");
+  $("pager").innerHTML=np>1?`<button type="button" data-p="${pg-1}"${pg===1?" disabled":""}>${t.prev}</button>`+nums.map(i=>i==="…"?`<span class="gap">…</span>`:`<button type="button" data-p="${i}" aria-label="${t.pgL} ${i}"${i===pg?' aria-current="page"':""}>${i}</button>`).join("")+`<button type="button" data-p="${pg+1}"${pg===np?" disabled":""}>${t.next}</button>`:"";
+  $("grid").innerHTML=r.length?r.slice((pg-1)*PER,pg*PER).map(x=>`<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${pc(x.d)}</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(nm(x))}</h3><span class="meta">${esc(t.cat[x.c])} · ${esc(t.g[x.g])}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>${t.save} ${f(x.e)}</em></div><span class="chk">${t.chk} ${new Date(x.seen+"T12:00:00").toLocaleDateString(t.loc,{day:"numeric",month:"short"})}</span><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">${t.go}</a></div></article>`).join(""):`<p class="empty">${t.none}</p>`;
 };
 
 const init=j=>{
@@ -294,8 +305,9 @@ if(NEWS_ACTION)$("nf").action=NEWS_ACTION;
 $("nf").addEventListener("submit",e=>{if(NEWS_ACTION)return;e.preventDefault();const m=$("ne").value.trim();if(!m)return;
   location.href="mailto:rabaisboreal@gmail.com?subject="+encodeURIComponent("Inscription infolettre / Newsletter signup")+"&body="+encodeURIComponent((lang==="en"?"Please add this address to the newsletter: ":"Merci d'inscrire cette adresse à l'infolettre : ")+m);
   $("nm").textContent=T[lang].s.nOk});
-$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.k;drawChips();draw()});
-["q","st","ge","mn","so"].forEach(id=>$(id).addEventListener("input",draw));
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.k;pg=1;drawChips();draw()});
+["q","st","ge","mn","so"].forEach(id=>$(id).addEventListener("input",()=>{pg=1;draw()}));
+$("pager").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;pg=+b.dataset.p;draw();$("cats").scrollIntoView({behavior:"smooth",block:"start"})});
 }
 </script>
 </body>
