@@ -68,11 +68,60 @@ const drawWho=()=>{const L2=WHO_L[lang],ge=$("ge").value;$("who").setAttribute("
 const drawChips=()=>{const t=T[lang];$("cats").innerHTML=`<a href="/"${PAGE?"":' aria-current="page"'}>${esc(t.s.home||"Accueil")}</a>`+Object.entries(t.cat).map(([k,l])=>`<a href="/${SLUG[k]}"${k===PAGE?' aria-current="page"':""}>${esc(l)}</a>`).join("")};
 const card=x=>{const t=T[lang];return `<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${pc(x.d)}</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(nm(x))}</h3><span class="meta">${esc(t.cat[x.c])} · ${esc(t.g[x.g])}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>${t.save} ${f(x.e)}</em></div><span class="chk">${t.chk} ${new Date(x.seen+"T12:00:00").toLocaleDateString(t.loc,{day:"numeric",month:"short"})}</span><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">${t.go}</a></div></article>`};
 
+
+// ===== Recherche intelligente : sans accents, mots dans n'importe quel ordre, français ↔ anglais =====
+const NRM=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’`´]/g,"").replace(/œ/g,"oe").replace(/æ/g,"ae");
+const SYN=[
+ ["manteau","coat","jacket","parka","veste","blouson","doudoune","puffer","anorak","overcoat","trench"],
+ ["botte","boot","bottillon","chelsea"],
+ ["chaussure","shoe","sneaker","soulier","espadrille","basket","trainer","loafer","derby","oxford","clog","sabot","mocassin","runner"],
+ ["sac","bag","tote","backpack","purse","sacoche","fourre","pochette","clutch","crossbody"],
+ ["chandail","sweater","pull","cardigan","tricot","knit","sweatshirt","hoodie","molleton","coton ouate","fleece","polaire","crewneck","turtleneck"],
+ ["jean","denim"],
+ ["pantalon","pant","jogger","legging","sweatpant","trouser","chino"],
+ ["chemise","shirt","polo","blouse","tshirt","t-shirt","chemisier"],
+ ["robe","dress","jupe","skirt"],
+ ["tuque","beanie","bonnet","chapeau","hat","casquette"],
+ ["gant","glove","mitaine","mitten"],
+ ["foulard","scarf","echarpe"],
+ ["ordinateur","laptop","notebook","computer","chromebook","ideapad","macbook"],
+ ["ecouteur","headphone","earbud","casque","audio","airpod","openrun"],
+ ["tele","tv","television","televiseur"],
+ ["montre","watch"],
+ ["cellulaire","phone","telephone","smartphone","galaxy","iphone","pixel"],
+ ["tablette","tablet","ipad"],
+ ["jeu","game","console","quest","playstation","xbox","nintendo","switch"],
+ ["ski","snowboard","planche"],
+ ["neige","snow","hiver","winter"],
+ ["patin","skate"],
+ ["randonnee","hiking","hike","trail","trek"],
+ ["course","running","run"],
+ ["homme","men","mens"],["femme","women","womens","woman","ladies"],["enfant","kid","junior","child","jeunesse"],["fille","girl"],["garcon","boy"],
+ ["chaud","warm","insulated","isole","thermique","thermal"],
+ ["impermeable","waterproof","gore","repellent","deperlant","rain","pluie"],
+ ["laine","wool","merino","cachemire","cashmere"],
+ ["cuir","leather","suede","daim","nubuck"],
+ ["duvet","down"],
+ ["pyjama","pajama","sleepwear"],
+ ["cuisine","kitchen","cookware","casserole","poele"],["lit","bed","literie","bedding","drap","sheet","couette","duvet cover"],["serviette","towel"],
+ ["lunette","sunglass","glass"],["bijou","jewel","jewellery","jewelry","collier","necklace","bracelet"],["ceinture","belt"],["portefeuille","wallet"]
+].map(g=>g.map(NRM).filter(w=>!w.includes(" ")));
+const stem=w=>w.length>3&&/[sx]$/.test(w)?w.slice(0,-1):w;
+const qTerms=q=>NRM(q).split(/[^a-z0-9]+/).filter(Boolean).map(w=>{const s=stem(w);
+  const g=SYN.filter(g=>g.some(m=>m===s||m===w));return {p:s,a:[...new Set(g.flat())].filter(x=>x!==s)}});
+const HAY=new WeakMap();
+const hay=x=>{let h=HAY.get(x);if(!h){h=NRM([x.n,x.en||"",x.s,CAT[x.c],T.en.cat[x.c],x.g,T.en.g[x.g]].join(" ")).split(/[^a-z0-9]+/).filter(Boolean);HAY.set(x,h)}return h};
+// le mot tapé : début de mot ; ses synonymes : mot entier (ou pluriel)
+const tm=(t,h)=>h.some(w=>w.startsWith(t.p)||t.a.some(a=>w===a||w===a+"s"||w===a+"es"));
+const NAMEH=new WeakMap();
+const score=(x,terms)=>{let h=NAMEH.get(x);if(!h){h=NRM([x.n,x.en||"",x.s].join(" ")).split(/[^a-z0-9]+/).filter(Boolean);NAMEH.set(x,h)}return terms.filter(t=>tm(t,h)).length};
+const hit=(x,terms)=>{const h=hay(x);return terms.every(t=>tm(t,h))};
 const draw=()=>{const t=T[lang];
-  const q=$("q").value.trim().toLowerCase(),st=$("st").value,ge=$("ge").value,mn=+$("mn").value,so=$("so").value;
-  let r=D.filter(x=>(!cat||x.c===cat)&&(!st||x.s===st)&&forWho(x,ge)&&x.d>=mn&&(!q||[x.n,x.en||"",x.s,CAT[x.c],T.en.cat[x.c],x.g,T.en.g[x.g]].join(" ").toLowerCase().includes(q)));
+  const qRaw=$("q").value.trim(),q=qRaw,terms=q?qTerms(q):[],st=$("st").value,ge=$("ge").value,mn=+$("mn").value,so=$("so").value;
+  let r=D.filter(x=>(!cat||x.c===cat)&&(!st||x.s===st)&&forWho(x,ge)&&x.d>=mn&&(!terms.length||hit(x,terms)));
+  if($("hq")&&document.activeElement!==$("hq"))$("hq").value=qRaw;
   const S={d:(a,b)=>b.d-a.d,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,e:(a,b)=>b.e-a.e};
-  r.sort(S[so]);
+  if(terms.length&&so==="d"){const sc=new Map(r.map(x=>[x,score(x,terms)]));r.sort((a,b)=>sc.get(b)-sc.get(a)||S.d(a,b))}else r.sort(S[so]);
   const home=!PAGE&&!q&&!st&&!mn;
   $("secs").hidden=!home;$("res").hidden=home;
   if(home){
@@ -81,10 +130,13 @@ const draw=()=>{const t=T[lang];
     if(!$("secs").innerHTML)$("secs").innerHTML=`<p class="empty">${t.none}</p>`;
     $("cnt").textContent="";$("pager").innerHTML="";return}
   const np=Math.max(1,Math.ceil(r.length/PER));if(pg>np)pg=np;if(pg<1)pg=1;
-  $("cnt").textContent=t.cnt(r.length)+(np>1?" · "+t.pgOf(pg,np):"");
+  const en=lang==="en";
+  $("cnt").textContent=(q?(en?r.length+" result"+(r.length>1?"s":"")+" for “"+qRaw+"”":r.length+" résultat"+(r.length>1?"s":"")+" pour « "+qRaw+" »"):t.cnt(r.length))+(np>1?" · "+t.pgOf(pg,np):"");
   const nums=[];for(let i=1;i<=np;i++)if(i===1||i===np||Math.abs(i-pg)<=1)nums.push(i);else if(nums[nums.length-1]!=="…")nums.push("…");
   $("pager").innerHTML=np>1?`<button type="button" data-p="${pg-1}"${pg===1?" disabled":""}>${t.prev}</button>`+nums.map(i=>i==="…"?`<span class="gap">…</span>`:`<button type="button" data-p="${i}" aria-label="${t.pgL} ${i}"${i===pg?' aria-current="page"':""}>${i}</button>`).join("")+`<button type="button" data-p="${pg+1}"${pg===np?" disabled":""}>${t.next}</button>`:"";
-  $("grid").innerHTML=r.length?r.slice((pg-1)*PER,pg*PER).map(card).join(""):`<p class="empty">${t.none}</p>`;
+  const sugg=(en?["coat","boots","Nike","bag","headphones","sweater"]:["manteau","bottes","Nike","sac","écouteurs","chandail"]).map(w=>`<button type="button" class="sg" data-q="${w}">${w}</button>`).join("");
+  const none=q?`<div class="empty nores"><p>${en?"No deals match “"+esc(qRaw)+"” right now.":"Aucun solde ne correspond à « "+esc(qRaw)+" » pour le moment."}</p>${PAGE?`<p><a class="all" href="/?q=${encodeURIComponent(qRaw)}">${en?"Search all departments →":"Chercher dans tous les rayons →"}</a></p>`:""}<p class="sgs">${en?"Try:":"Essayez :"} ${sugg}</p></div>`:`<p class="empty">${t.none}</p>`;
+  $("grid").innerHTML=r.length?r.slice((pg-1)*PER,pg*PER).map(card).join(""):none;
 };
 
 const init=j=>{
@@ -170,6 +222,22 @@ if(NEWS_ACTION)$("nf").action=NEWS_ACTION;
 $("nf").addEventListener("submit",e=>{if(NEWS_ACTION)return;e.preventDefault();const m=$("ne").value.trim();if(!m)return;
   location.href="mailto:rabaisboreal@gmail.com?subject="+encodeURIComponent("Inscription infolettre / Newsletter signup")+"&body="+encodeURIComponent((lang==="en"?"Please add this address to the newsletter: ":"Merci d'inscrire cette adresse à l'infolettre : ")+m);
   $("nm").textContent=T[lang].s.nOk});
+(()=>{ // Recherche : en-tête sur toutes les pages, ?q= dans l'adresse
+  const hw=document.querySelector("header .w"),f=document.createElement("form");
+  f.className="hs";f.action="/";f.method="get";f.setAttribute("role","search");
+  f.innerHTML='<input id="hq" name="q" type="search" autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>';
+  hw.insertBefore(f,hw.querySelector("nav"));
+  const ph=()=>{const en=lang==="en";$("hq").placeholder=en?"Search items, brands…":"Rechercher un article, une marque…";f.querySelector("button").setAttribute("aria-label",en?"Search":"Rechercher")};
+  ph();$("lang").addEventListener("click",()=>setTimeout(ph));
+  const sync=()=>{if(PAGE)return;const u=new URL(location.href),v=$("q").value.trim();if(v)u.searchParams.set("q",v);else u.searchParams.delete("q");history.replaceState(null,"",u)};
+  const go=v=>{$("q").value=v;pg=1;draw();sync();$("deals").scrollIntoView({behavior:"smooth",block:"start"})};
+  f.addEventListener("submit",e=>{const v=$("hq").value.trim();if(PAGE&&v)return; // page catégorie : on cherche dans tous les rayons
+    e.preventDefault();go(v)});
+  $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("q").blur();$("deals").scrollIntoView({behavior:"smooth",block:"start"})}});
+  $("q").addEventListener("input",sync);
+  $("grid").addEventListener("click",e=>{const b=e.target.closest(".sg");if(b)go(b.dataset.q)});
+  const q0=new URLSearchParams(location.search).get("q");if(q0){$("q").value=q0;$("hq").value=q0;draw();setTimeout(()=>$("deals").scrollIntoView({block:"start"}),60)}
+})();
 ["q","st","ge","mn","so"].forEach(id=>$(id).addEventListener("input",()=>{pg=1;draw()}));
 $("pager").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;pg=+b.dataset.p;draw();$("res").scrollIntoView({behavior:"smooth",block:"start"})});
 }

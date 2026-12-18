@@ -227,3 +227,19 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   background:radial-gradient(circle at 8% 20px,#fff 0 13px,transparent 14px),radial-gradient(circle at 24% 20px,#fff 0 9px,transparent 10px),radial-gradient(circle at 41% 20px,#fff 0 15px,transparent 16px),radial-gradient(circle at 60% 20px,#fff 0 10px,transparent 11px),radial-gradient(circle at 76% 20px,#fff 0 14px,transparent 15px),radial-gradient(circle at 93% 20px,#fff 0 11px,transparent 12px),linear-gradient(#fff 0 20px,transparent 20px);
   filter:drop-shadow(0 2px 1px rgba(8,59,69,.15))}
 .fetes .top .tops-h{padding-top:34px}
+
+/* ===== Recherche dans l'en-tête ===== */
+header .hs{flex:1 1 260px;max-width:420px;display:flex;background:#fff;border-radius:999px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header .hs input{flex:1;min-width:0;border:0;padding:10px 16px;font:inherit;font-size:15px;color:#151214;background:transparent;outline:none}
+header .hs input::-webkit-search-cancel-button{cursor:pointer}
+header .hs button{border:0;background:var(--yel);color:#151214;width:46px;display:grid;place-items:center;cursor:pointer}
+header .hs button svg{width:20px;height:20px}
+header .hs:focus-within{box-shadow:0 0 0 3px var(--yel)}
+@media(max-width:760px){header .hs{order:3;flex-basis:100%;max-width:none;margin-bottom:10px}}
+.nores{text-align:center;padding:28px 12px}
+.nores p{margin:8px 0}
+.nores .all{font-weight:700}
+.nores .sg{border:1px solid #d9d2cf;background:#fff;border-radius:999px;padding:6px 14px;margin:4px;font:inherit;font-weight:600;cursor:pointer}
+.nores .sg:hover{background:#fff6dc;border-color:var(--yel)}
+@media(max-width:760px){header .w{row-gap:8px;padding-top:8px}header nav{gap:14px;font-size:14px;align-items:center;flex-wrap:nowrap}header nav a{padding:6px 0;white-space:nowrap}header #lang{padding:4px 10px}}
+@media(max-width:420px){header nav a[href="#apropos"]{display:none}}
