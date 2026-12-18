@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://rabaisboreal.ca/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://rabaisboreal.ca/vetements/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://rabaisboreal.ca/chaussures/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://rabaisboreal.ca/sacs-accessoires/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://rabaisboreal.ca/sport-hiver/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://rabaisboreal.ca/electronique/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://rabaisboreal.ca/maison/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rabaisboreal.ca/vetements</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rabaisboreal.ca/chaussures</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rabaisboreal.ca/sacs-accessoires</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rabaisboreal.ca/sport-hiver</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rabaisboreal.ca/electronique</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://rabaisboreal.ca/maison</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://rabaisboreal.ca/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://rabaisboreal.ca/confidentialite.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://rabaisboreal.ca/mentions-legales.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
