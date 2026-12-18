@@ -98,6 +98,36 @@ const init=j=>{
   drawWho()})();
 // liens de catégorie : garder le choix « Pour qui »
 document.addEventListener("click",e=>{const a=e.target.closest("#cats a, .sec-h a, .more a");if(!a)return;const g=$("ge").value;const k=Object.keys(SLUG_G).find(s=>SLUG_G[s]===g);if(k){e.preventDefault();location.href=a.getAttribute("href")+"?pour="+k}});
+// ===== Habillage des Fêtes : du 1er décembre au 6 janvier =====
+(()=>{const now=new Date(),m=now.getMonth(),d=now.getDate();
+  if(!((m===11)||(m===0&&d<=6)))return;
+  document.documentElement.classList.add("fetes");
+  const y=m===11?now.getFullYear():now.getFullYear()-1;
+  const box=new Date(y,11,26),days=Math.ceil((box-new Date(now.getFullYear(),m,d))/864e5);
+  const tree='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2 3h-1l3 4h-1.5l3.5 5h-2l4 5H4l4-5H6l3.5-5H8l3-4h-1z" fill="#4cd47a"/><rect x="10.5" y="18" width="3" height="4" fill="#8b5a2b"/><circle cx="12" cy="1.8" r="1.4" fill="#ffd23f"/></svg>';
+  const msg=()=>{const en=lang==="en";
+    if(m===11&&days>1)return en?`Happy Holidays! Boxing Day in <b>${days} days</b> — the biggest sales of the year are coming.`:`Joyeuses Fêtes ! Boxing Day dans <b>${days} jours</b> — les plus gros soldes de l'année arrivent.`;
+    if(m===11&&days===1)return en?`Merry Christmas Eve! <b>Boxing Day is tomorrow</b>.`:`Joyeux réveillon ! <b>Le Boxing Day, c'est demain</b>.`;
+    if(m===11&&days===0)return en?`<b>It's Boxing Day!</b> Prices are dropping everywhere.`:`<b>C'est le Boxing Day !</b> Les prix baissent partout.`;
+    if(m===11)return en?`<b>Boxing Week</b> continues until December 31.`:`La <b>semaine du Boxing Day</b> continue jusqu'au 31 décembre.`;
+    return en?`<b>Happy New Year!</b> The last holiday deals are here.`:`<b>Bonne année !</b> Voici les dernières aubaines des Fêtes.`};
+  let on=true;try{on=localStorage.getItem("neige")!=="0"}catch(e){}
+  const bar=document.createElement("div");bar.className="xmas";bar.setAttribute("role","note");
+  document.querySelector("header").after(bar);
+  const drawBar=()=>{const en=lang==="en";bar.innerHTML=`<div class="w">${tree}<span>${msg()}</span>${tree}<button type="button" id="snowBtn" aria-pressed="${on}">${on?(en?"❄ Stop snow":"❄ Arrêter la neige"):(en?"❄ Let it snow":"❄ Faire neiger")}</button></div>`;
+    $("snowBtn").onclick=()=>{on=!on;try{localStorage.setItem("neige",on?"1":"0")}catch(e){}snow(on);drawBar()}};
+  // neige légère sur un canevas, sans bloquer les clics
+  let cv,raf;const snow=go=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    if(!go){if(cv){cancelAnimationFrame(raf);cv.remove();cv=null}return}
+    if(cv)return;cv=document.createElement("canvas");cv.id="snow";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
+    const c=cv.getContext("2d");let W,H,F;const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;F=Array.from({length:Math.min(90,Math.round(W/16))},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,w:Math.random()*6.28}))};
+    size();addEventListener("resize",size);
+    const tick=()=>{c.clearRect(0,0,W,H);c.fillStyle="rgba(255,255,255,.85)";c.shadowColor="rgba(8,59,69,.35)";c.shadowBlur=2;
+      for(const f of F){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}c.beginPath();c.arc(f.x,f.y,f.r,0,6.28);c.fill()}
+      raf=requestAnimationFrame(tick)};tick()};
+  drawBar();snow(on);
+  $("lang").addEventListener("click",()=>setTimeout(drawBar));
+})();
 fetch("/deals.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>{$("grid").innerHTML=`<p class="empty">${lang==="en"?"Deals could not load. Please refresh the page.":"Les soldes n'ont pas pu se charger. Rechargez la page."}</p>`});
 drawStatic();
 $("lang").addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";try{localStorage.setItem("lang",lang)}catch(e){}drawStatic()});

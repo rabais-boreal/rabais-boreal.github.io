@@ -118,3 +118,33 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .who button{min-height:40px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;font-weight:700;cursor:pointer}
 .who button:hover{border-color:var(--ink)}
 .who button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+/* ===== Habillage des Fêtes (activé par app.js du 1er déc. au 6 janv.) ===== */
+.fetes header{position:relative;padding-bottom:10px}
+.fetes header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;pointer-events:none;
+  background:radial-gradient(circle at 12px 7px,#ff4d4d 0 4px,transparent 5px) 0 0/96px 12px repeat-x,
+  radial-gradient(circle at 36px 7px,#ffd23f 0 4px,transparent 5px) 0 0/96px 12px repeat-x,
+  radial-gradient(circle at 60px 7px,#4cd47a 0 4px,transparent 5px) 0 0/96px 12px repeat-x,
+  radial-gradient(circle at 84px 7px,#7cc3ff 0 4px,transparent 5px) 0 0/96px 12px repeat-x;
+  animation:twinkle 2.4s steps(2) infinite}
+@keyframes twinkle{50%{filter:brightness(1.6) saturate(1.3)}}
+.xmas{background:linear-gradient(90deg,#9e1b32,#c8102e 50%,#9e1b32);color:#fff}
+.xmas .w{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;min-height:48px;padding-top:6px;padding-bottom:6px;text-align:center;font-weight:700}
+.xmas svg{width:22px;height:22px;flex:none}
+.xmas b{font-family:"Archivo Black",sans-serif;font-weight:400;background:#fff;color:#9e1b32;border-radius:8px;padding:1px 9px}
+.xmas button{min-height:34px;padding:0 12px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:transparent;color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.xmas button:hover{background:#fff;color:#9e1b32}
+.fetes .hero{position:relative;overflow:hidden;background-image:radial-gradient(rgba(255,255,255,.10) 1.5px,transparent 2px),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px);background-size:46px 46px,23px 23px;background-position:0 0,11px 17px}
+.fetes .top{border-top:0}
+.fetes .top::before{content:"";position:absolute;left:-6px;right:-6px;top:-10px;height:26px;border-radius:18px 18px 14px 14px;z-index:1;
+  background:radial-gradient(circle at 10% 100%,#fff 0 14px,transparent 15px),radial-gradient(circle at 30% 105%,#fff 0 16px,transparent 17px),radial-gradient(circle at 55% 100%,#fff 0 13px,transparent 14px),radial-gradient(circle at 78% 105%,#fff 0 16px,transparent 17px),radial-gradient(circle at 95% 100%,#fff 0 12px,transparent 13px),#fff;
+  box-shadow:0 2px 0 rgba(8,59,69,.08)}
+.fetes .top small::before{content:"🎁 "}
+.fetes .catnav a[aria-current=page]{background:#9e1b32;border-color:#9e1b32;color:#fff}
+.fetes .who button[aria-pressed=true]{background:#9e1b32;border-color:#9e1b32}
+.fetes .news{background:linear-gradient(135deg,#ffd23f,#ffe27a);position:relative}
+.fetes .news::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background:repeating-linear-gradient(45deg,transparent 0 18px,rgba(158,27,50,.25) 18px 22px)}
+.fetes .news .w{position:relative}
+.fetes footer{background:#0b2f36}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){#snow{display:none}.fetes header::after{animation:none}}
+@media(max-width:600px){.xmas svg{display:none}.xmas .w{font-size:14px;gap:8px}}
