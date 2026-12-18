@@ -8,7 +8,7 @@
 <title>Rabais Boréal — soldes canadiennes</title>
 <meta name="description" content="Les meilleurs soldes des boutiques canadiennes en ligne, mis à jour chaque jour : vêtements, chaussures, sacs, sport, électronique. Lululemon, Altitude Sports, MEC, Simons, Roots et plus.">
 <link rel="canonical" href="https://rabaisboreal.ca/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#083b45">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rabais Boréal">
@@ -19,67 +19,22 @@
 <meta property="og:image" content="https://rabaisboreal.ca/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rabais Boréal","url":"https://rabaisboreal.ca/","inLanguage":["fr-CA","en-CA"],"description":"Les meilleurs soldes des boutiques canadiennes en ligne, mis à jour chaque jour."}</script>
-<meta name="claude:search" content="Site de bons plans en français qui regroupe des articles en solde chez des détaillants canadiens en ligne : vêtements, chaussures, sacs, articles de sport et électronique. On cherche, filtre par catégorie, magasin et rabais minimum, puis on clique pour acheter chez le détaillant. Look d'affiche de soldes, rouge vif sur blanc, gros pourcentages. Semblable à un agrégateur de deals ou un circulaire de rabais.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131011);--ink:light-dark(#151214,#f6f1ef);--mut:light-dark(#5d5559,#b9aeb0);--red:#083b45;--red2:light-dark(#e2f0f1,#0d2a30);--acc:#e8673c;--card:light-dark(#f6f3f1,#1e1a1b);--line:light-dark(#e6dfdc,#332c2d);--yel:#ffd23f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
-a{color:inherit}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-button,select,input{font:inherit;font-size:16px;color:inherit}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
-<body>
-
-<style>
-header{background:var(--red);color:#fff}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{font-family:"Archivo Black",sans-serif;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo svg{width:30px;height:30px}
-header nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
-header nav a{text-decoration:none;padding:10px 0}
-header nav a:hover{text-decoration:underline}
-#lang{min-height:40px;min-width:48px;padding:0 12px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:transparent;color:#fff;font-weight:800;cursor:pointer;align-self:center}
-#lang:hover{background:#fff;color:var(--red)}
-</style>
+<body data-cat="">
 <header>
   <div class="w">
-    <a class="logo" href="#top" aria-label="Rabais Boréal, accueil">
+    <a class="logo" href="/" aria-label="Rabais Boréal, accueil">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 15 3h13v13L16 28z" fill="#fff"/><circle cx="22" cy="9" r="2.6" fill="#083b45"/></svg>
       Rabais Boréal
     </a>
-    <nav><a href="#deals" data-i="nav1">Les soldes</a><a href="#promos" data-i="nav2">Promos du moment</a><a href="#infolettre" data-i="nav4">Infolettre</a><a href="#apropos" data-i="nav3">À propos</a><button type="button" id="lang" aria-label="English">EN</button></nav>
+    <nav><a href="#promos" data-i="nav2">Promos du moment</a><a href="#infolettre" data-i="nav4">Infolettre</a><a href="#apropos" data-i="nav3">À propos</a><button type="button" id="lang" aria-label="English">EN</button></nav>
   </div>
 </header>
+<nav class="catnav" aria-label="Catégories"><div class="w" id="cats"><a href="/" aria-current="page" data-i="home">Accueil</a><a href="/vetements">Vêtements</a><a href="/chaussures">Chaussures</a><a href="/sacs-accessoires">Sacs et accessoires</a><a href="/sport-hiver">Sport et hiver</a><a href="/electronique">Électronique</a><a href="/maison">Maison</a></div></nav>
 
-<style>
-.hero{background:var(--red);color:#fff;padding:28px 0 44px}
-.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
-.hero h1{font-size:clamp(34px,5.4vw,56px)}
-.hero p{font-size:18px;max-width:34em;margin:16px 0 22px;opacity:.95}
-.stats{display:flex;gap:28px;flex-wrap:wrap}
-.stats b{display:block;font-family:"Archivo Black",sans-serif;font-size:34px;line-height:1}
-.stats span{font-size:14px;opacity:.9}
-.top{background:#fff;color:#151214;border-radius:18px;padding:24px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.top .tag{z-index:2;position:absolute;top:-18px;right:20px;background:var(--yel);color:#151214;font-family:"Archivo Black",sans-serif;font-size:42px;padding:6px 18px;border-radius:12px;transform:rotate(4deg)}
-.top small{font-weight:700;color:#c4502a}
-.top h2{font-size:clamp(24px,3vw,32px);margin:6px 0 4px}
-.top .ill{position:relative;overflow:hidden;height:150px;display:grid;place-items:center;background:#e2f0f1;border-radius:12px;margin-bottom:16px}
-.top .ill svg{height:110px;width:auto}
-.top .pr{display:flex;align-items:baseline;gap:12px;margin:8px 0 16px}
-.top .pr b{font-family:"Archivo Black",sans-serif;font-size:36px}
-.top .pr s{color:#6b6366}
-.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#151214;color:#fff;text-decoration:none;font-weight:800}
-.cta:hover{background:#e8673c}
-.note{font-size:13px;opacity:.85;margin-top:14px}
-@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}.top{margin-top:16px}}
-</style>
 <section class="hero" id="top">
   <div class="w">
     <div>
@@ -96,16 +51,6 @@ header nav a:hover{text-decoration:underline}
   </div>
 </section>
 
-<style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .w{display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;align-items:center}
-.bar input,.bar select{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px}
-.bar input{flex:1 1 220px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
-.chips button{flex:none;min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:0 16px;font-weight:600;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media(max-width:900px){.bar{position:static}}
-</style>
 <div class="bar" id="deals">
   <div class="w">
     <input id="q" type="search" data-ph="q" placeholder="Chercher : parka, bottes, Arc'teryx…" aria-label="Chercher un article">
@@ -120,67 +65,17 @@ header nav a:hover{text-decoration:underline}
   </div>
 </div>
 
-<style>
-main .w{padding-top:8px;padding-bottom:48px}
-.count{color:var(--mut);font-size:14px;margin:8px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
-.card .ill{position:relative;height:130px;display:grid;place-items:center;background:var(--red2)}
-.card .ill svg{height:80px;width:auto;color:var(--red)}
-.ill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ill .ph{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px}
-.card .pct{z-index:1;position:absolute;top:10px;left:10px;background:var(--acc);color:#fff;font-family:"Archivo Black",sans-serif;font-size:20px;padding:2px 10px;border-radius:8px}
-.card .pct.hot{background:var(--yel);color:#151214}
-.card .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card .store{font-size:13px;font-weight:800;color:light-dark(#083b45,#7cc3cc);text-transform:none}
-.card h3{font-size:16px;line-height:1.3;margin:0;font-weight:600}
-.card .meta{font-size:13px;color:var(--mut)}
-.card .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-.card .pr b{font-family:"Archivo Black",sans-serif;font-size:22px}
-.card .pr s{color:var(--mut);font-size:14px}
-.card .pr em{font-style:normal;font-size:13px;color:var(--mut)}
-.card .chk{font-size:12px;color:var(--mut)}
-.card a.go{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800}
-.card a.go:hover{background:var(--acc);color:#fff}
-.empty{padding:40px;text-align:center;color:var(--mut)}
-.pager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:28px 0 0}
-.pager button{min-width:44px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font-weight:700;cursor:pointer}
-.pager button:hover:not(:disabled){border-color:var(--ink)}
-.pager button[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pager button:disabled{opacity:.4;cursor:default}
-.pager .gap{padding:0 4px;color:var(--mut)}
-</style>
 <main>
   <div class="w">
-    <div class="chips" id="cats" role="group" aria-label="Catégories"></div>
-    <p class="count" id="cnt"></p>
-    <div class="grid" id="grid"><!--PRERENDER-START--><!--PRERENDER-END--></div>
-    <nav class="pager" id="pager" aria-label="Pages"></nav>
+    <div id="secs"></div>
+    <div id="res" hidden>
+      <p class="count" id="cnt"></p>
+      <div class="grid" id="grid"><!--PRERENDER-START--><!--PRERENDER-END--></div>
+      <nav class="pager" id="pager" aria-label="Pages"></nav>
+    </div>
   </div>
 </main>
 
-<style>
-.promos{background:var(--ink);color:var(--bg);padding:48px 0}
-.promos h2{font-size:clamp(28px,4vw,42px);margin-bottom:20px}
-.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.pl div{border:1.5px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:14px;padding:18px}
-.pl b{display:block;font-family:"Archivo Black",sans-serif;font-size:30px;color:var(--yel);line-height:1.1}
-.pl strong{display:block;margin:6px 0 4px}
-.pl p{margin:0 0 10px;font-size:15px;opacity:.85}
-.pl a{font-weight:800}
-</style>
-<style>
-.news{background:var(--yel);color:#151214;padding:36px 0}
-.news .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-.news h2{font-size:clamp(24px,3.4vw,34px)}
-.news p{margin:8px 0 0}
-.news form{display:flex;gap:10px;flex-wrap:wrap}
-.news input{flex:1 1 220px;min-height:48px;border:2px solid #151214;border-radius:10px;padding:0 14px;background:#fff;color:#151214}
-.news button{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#151214;color:#fff;font-weight:800;cursor:pointer}
-.news button:hover{background:var(--red)}
-.news small{display:block;width:100%;font-size:13px}
-@media(max-width:820px){.news .w{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="news" id="infolettre">
   <div class="w">
     <div><h2 data-i="nH">Les meilleurs soldes, chaque jeudi.</h2><p data-i="nP">Un courriel par semaine avec les plus gros rabais. Gratuit, désabonnement en un clic.</p></div>
@@ -199,15 +94,6 @@ main .w{padding-top:8px;padding-bottom:48px}
   </div>
 </section>
 
-<style>
-.about{padding:48px 0}
-.about .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
-.about h2{font-size:28px;margin-bottom:10px}
-.about p{margin:0 0 10px;color:var(--mut);max-width:60ch}
-footer{background:var(--red);color:#fff;padding:22px 0;font-size:14px}
-footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.fl{display:flex;gap:16px;flex-wrap:wrap;width:100%}.fl a{padding:6px 0}
-</style>
 <section class="about" id="apropos">
   <div class="w">
     <div>
@@ -226,89 +112,8 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
 </section>
-<footer><div class="w"><span data-i="f1">Rabais Boréal — aubaines canadiennes</span><span data-i="f2">Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : <span class="upd"></span></span><nav class="fl"><a href="contact.html" data-i="f3">Contact</a><a href="confidentialite.html" data-i="f4">Confidentialité</a><a href="mentions-legales.html" data-i="f5">Mentions légales</a></nav></div></footer>
+<footer><div class="w"><span data-i="f1">Rabais Boréal — aubaines canadiennes</span><span data-i="f2">Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : <span class="upd"></span></span><nav class="fl"><a href="/contact.html" data-i="f3">Contact</a><a href="/confidentialite.html" data-i="f4">Confidentialité</a><a href="/mentions-legales.html" data-i="f5">Mentions légales</a></nav></div></footer>
 
-<script>
-{
-let D=[],P=[],UPD="",LOADED=false;
-
-const CAT={v:"Vêtements",c:"Chaussures",s:"Sacs et accessoires",p:"Sport et hiver",e:"Électronique",m:"Maison"};
-const ICO={
-v:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M22 6 8 14l5 13 6-3v34h26V24l6 3 5-13L42 6c-2 5-6 8-10 8s-8-3-10-8z"/></svg>',
-c:'<svg viewBox="0 0 80 48" fill="currentColor"><path d="M6 10c4 0 8 6 16 8l14 2 4-8h6l10 12c8 2 18 4 20 12v6H4c-2 0-2-4-1-8z"/></svg>',
-s:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5"><path d="M22 22v-6a10 10 0 0 1 20 0v6"/><path d="M10 22h44l-4 34H14z" fill="currentColor"/></svg>',
-p:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M4 54 24 18l10 16 8-10 18 30z"/><path d="M24 18l5 9-5-3-5 3z" fill="#fff"/></svg>',
-e:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6"><path d="M12 36v-6a20 20 0 0 1 40 0v6"/><rect x="8" y="34" width="12" height="20" rx="4" fill="currentColor"/><rect x="44" y="34" width="12" height="20" rx="4" fill="currentColor"/></svg>',
-m:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 6 4 30h8v26h40V30h8z"/></svg>'};
-const SOVRN_KEY="e7c22489b614338773d99ee582c2951d"; // clé API Sovrn Commerce
-const L=u=>SOVRN_KEY&&!u.includes("sovrn.co/")?"https://redirect.viglink.com?key="+SOVRN_KEY+"&u="+encodeURIComponent(u):u;
-// Infolettre : quand le compte Buttondown (ou autre) existe, mettre son adresse d'inscription ici,
-// ex. "https://buttondown.com/api/emails/embed-subscribe/rabaisboreal". Vide = inscription par courriel.
-const NEWS_ACTION="";
-const MAXJ=4; // jours : au-delà, un prix non revérifié est masqué
-const $=id=>document.getElementById(id);
-const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const T={
-fr:{cat:CAT,g:{Homme:"Homme",Femme:"Femme",Unisexe:"Unisexe",Enfant:"Enfant"},all:"Tout",star:"Deal vedette",go:"Voir l'offre",goP:"Voir la promo",save:"Économie",chk:"Vérifié le",stale:"Aucun prix vérifié récemment. Revenez bientôt !",none:"Aucun article ne correspond. Essayez un autre filtre.",cnt:n=>n+" article"+(n>1?"s":"")+" en solde",pgOf:(a,b)=>"page "+a+" sur "+b,prev:"‹ Précédent",next:"Suivant ›",pgL:"Page",loc:"fr-CA",btn:"EN",btnL:"English",title:"Rabais Boréal — soldes canadiennes",
-upTo:"Jusqu'à",sale:"Soldes"},
-en:{cat:{v:"Clothing",c:"Shoes",s:"Bags & accessories",p:"Sports & winter",e:"Electronics",m:"Home"},g:{Homme:"Men",Femme:"Women",Unisexe:"Unisex",Enfant:"Kids"},all:"All",star:"Featured deal",go:"See the deal",goP:"See the sale",save:"You save",chk:"Checked",stale:"No recently checked prices. Check back soon!",none:"No items match. Try another filter.",cnt:n=>n+" item"+(n>1?"s":"")+" on sale",pgOf:(a,b)=>"page "+a+" of "+b,prev:"‹ Previous",next:"Next ›",pgL:"Page",loc:"en-CA",btn:"FR",btnL:"Français",title:"Rabais Boréal — Canadian sales",
-upTo:"Up to",sale:"Sale",
-s:{nav1:"Deals",nav2:"Current sales",nav3:"About",nav4:"Newsletter",h1:"The best sales, all in one place.",lead:"We browse Canadian online stores — clothing, shoes, bags, sports and electronics — and keep only the real discounts. You click, and you buy directly from the retailer.",sN:"items on sale",sS:"retailers",sM:"best discount",note:"Prices checked on {d}. They change fast: the final price is the one shown by the retailer. Some links are affiliate links: we may earn a commission if you buy, at no cost to you.",q:"Search: parka, boots, Arc'teryx…",all:"All retailers",g0:"Everyone",gF:"Women",gH:"Men",gU:"Unisex",gE:"Kids",m0:"Any discount",m30:"30% and more",m40:"40% and more",m50:"50% and more",sd:"Biggest discount",spa:"Price: low to high",spd:"Price: high to low",se:"Biggest savings ($)",promos:"Current sales",howH:"How it works",how1:"Every item comes from the “sale” or “deals” page of a retailer that sells in Canada, in Canadian dollars. We show the sale price, the regular price listed by the store and the calculated discount.",how2:"The “See the deal” button takes you to the retailer: that's where you buy, and its terms (shipping, returns, available sizes) apply.",affH:"Affiliate links",aff1:"Rabais Boréal is free. When you buy after clicking “See the deal”, we may receive a commission from the retailer or an affiliate partner. It doesn't change your price, and items are chosen only by the size of the discount.",knowH:"Good to know",know1:"Stock and prices change every day, especially around Boxing Day. Always check the final price before paying.",know2:"For some stores (MEC, Gap, Best Buy), the link goes to the deals page rather than the product page. At Best Buy, the regular price is estimated from the “save” amount shown.",f1:"Rabais Boréal — Canadian deals",f2:"Affiliate links: we may earn a commission. · Updated: {d}",f3:"Contact",f4:"Privacy",f5:"Legal notice",nH:"The best sales, every Thursday.",nP:"One email a week with the biggest discounts. Free, unsubscribe in one click.",nB:"Sign me up",ne:"you@email.ca",nOk:"Your email app will open: just send the message to confirm."}}};
-// mémoriser le texte français d'origine
-T.fr.s={};document.querySelectorAll("[data-i]").forEach(e=>T.fr.s[e.dataset.i]=e.innerHTML.replace(/<span class="upd"><\/span>/g,"{d}"));T.fr.s.q=$("q").placeholder;T.fr.s.ne=$("ne").placeholder;T.fr.s.nOk="Votre logiciel de courriel va s'ouvrir : envoyez simplement le message pour confirmer.";
-let lang="fr";try{lang=localStorage.getItem("lang")||((navigator.language||"").toLowerCase().startsWith("fr")?"fr":"en")}catch(e){lang=(navigator.language||"").toLowerCase().startsWith("en")?"en":"fr"}
-const nm=x=>lang==="en"&&x.en?x.en:x.n;
-const f=n=>n.toLocaleString(T[lang].loc,{style:"currency",currency:"CAD"});
-const pc=d=>lang==="en"?d+"%":d+" %";
-let stores=[],best,hero;
-let cat="",pg=1;
-const PER=24; // articles par page
-
-const drawStatic=()=>{const t=T[lang];
-  document.documentElement.lang=lang;document.title=t.title;
-  const dt=UPD?new Date(UPD+"T12:00:00").toLocaleDateString(t.loc,{day:"numeric",month:"long",year:"numeric"}):"…";
-  document.querySelectorAll("[data-i]").forEach(e=>{const v=t.s[e.dataset.i];if(v)e.textContent=v.replace("{d}",dt)});
-  $("q").placeholder=t.s.q;$("ne").placeholder=t.s.ne;
-  $("lang").textContent=t.btn;$("lang").setAttribute("aria-label",t.btnL);
-  if(!D.length){if(LOADED)$("grid").innerHTML=`<p class="empty">${t.stale}</p>`;else if(!$("grid").querySelector(".card"))$("grid").innerHTML=`<p class="empty">${lang==="en"?"Loading deals…":"Chargement des soldes…"}</p>`;return}
-  $("sN").textContent=D.length;$("sS").textContent=stores.length;$("sM").textContent="-"+pc(best.d);
-  $("topDeal").innerHTML=`<span class="tag">-${pc(hero.d)}</span><div class="ill" style="color:#083b45">${ICO[hero.c]}</div><small>${t.star} · ${esc(hero.s)}</small><h2>${esc(nm(hero))}</h2><div>${esc(t.cat[hero.c])} · ${esc(t.g[hero.g])}</div><div class="pr"><b>${f(hero.p)}</b><s>${f(hero.o)}</s></div><a class="cta" href="${esc(L(hero.u))}" target="_blank" rel="sponsored noopener">${t.go}</a>`;
-  $("pl").innerHTML=P.map(p=>`<div><b>${(p.upTo?t.upTo+" ":"")+esc(pc(p.pct))}</b><strong>${esc(lang==="en"?p.nameEn:p.name)}</strong><p>${esc(lang==="en"?p.en:p.fr)}</p><a href="${esc(L(p.u))}" target="_blank" rel="sponsored noopener">${t.goP}</a></div>`).join("");
-  drawChips();draw()};
-const drawChips=()=>{const t=T[lang];$("cats").innerHTML=[["",t.all],...Object.entries(t.cat)].map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===cat}">${esc(l)}</button>`).join("")};
-
-const draw=()=>{const t=T[lang];
-  const q=$("q").value.trim().toLowerCase(),st=$("st").value,ge=$("ge").value,mn=+$("mn").value,so=$("so").value;
-  let r=D.filter(x=>(!cat||x.c===cat)&&(!st||x.s===st)&&(!ge||x.g===ge||(ge!=="Enfant"&&x.g==="Unisexe"))&&x.d>=mn&&(!q||[x.n,x.en||"",x.s,CAT[x.c],T.en.cat[x.c],x.g,T.en.g[x.g]].join(" ").toLowerCase().includes(q)));
-  const S={d:(a,b)=>b.d-a.d,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,e:(a,b)=>b.e-a.e};
-  r.sort(S[so]);
-  const np=Math.max(1,Math.ceil(r.length/PER));if(pg>np)pg=np;if(pg<1)pg=1;
-  $("cnt").textContent=t.cnt(r.length)+(np>1?" · "+t.pgOf(pg,np):"");
-  const nums=[];for(let i=1;i<=np;i++)if(i===1||i===np||Math.abs(i-pg)<=1)nums.push(i);else if(nums[nums.length-1]!=="…")nums.push("…");
-  $("pager").innerHTML=np>1?`<button type="button" data-p="${pg-1}"${pg===1?" disabled":""}>${t.prev}</button>`+nums.map(i=>i==="…"?`<span class="gap">…</span>`:`<button type="button" data-p="${i}" aria-label="${t.pgL} ${i}"${i===pg?' aria-current="page"':""}>${i}</button>`).join("")+`<button type="button" data-p="${pg+1}"${pg===np?" disabled":""}>${t.next}</button>`:"";
-  $("grid").innerHTML=r.length?r.slice((pg-1)*PER,pg*PER).map(x=>`<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${pc(x.d)}</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(nm(x))}</h3><span class="meta">${esc(t.cat[x.c])} · ${esc(t.g[x.g])}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>${t.save} ${f(x.e)}</em></div><span class="chk">${t.chk} ${new Date(x.seen+"T12:00:00").toLocaleDateString(t.loc,{day:"numeric",month:"short"})}</span><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">${t.go}</a></div></article>`).join(""):`<p class="empty">${t.none}</p>`;
-};
-
-const init=j=>{
-  UPD=j.updated||"";P=j.promos||[];LOADED=true;
-  const now=Date.now(),age=x=>x.seen?(now-new Date(x.seen+"T12:00:00").getTime())/864e5:Infinity;
-  D=(j.deals||[]).filter(x=>x&&x.p>0&&x.o>x.p&&x.u&&age(x)<=MAXJ).map(x=>({...x,d:Math.round((1-x.p/x.o)*100),e:x.o-x.p}));
-  stores=[...new Set(D.map(x=>x.s))].sort();
-  $("st").innerHTML=`<option value="" data-i="all">${esc(T[lang].s.all)}</option>`+stores.map(s=>`<option>${esc(s)}</option>`).join("");
-  best=[...D].sort((a,b)=>b.d-a.d)[0];
-  hero=[...D].filter(x=>x.d>=35).sort((a,b)=>b.e-a.e)[0]||best;
-  drawStatic()};
-fetch("deals.json?v="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>{$("grid").innerHTML=`<p class="empty">${lang==="en"?"Deals could not load. Please refresh the page.":"Les soldes n'ont pas pu se charger. Rechargez la page."}</p>`});
-drawStatic();
-$("lang").addEventListener("click",()=>{lang=lang==="fr"?"en":"fr";try{localStorage.setItem("lang",lang)}catch(e){}drawStatic()});
-if(NEWS_ACTION)$("nf").action=NEWS_ACTION;
-$("nf").addEventListener("submit",e=>{if(NEWS_ACTION)return;e.preventDefault();const m=$("ne").value.trim();if(!m)return;
-  location.href="mailto:rabaisboreal@gmail.com?subject="+encodeURIComponent("Inscription infolettre / Newsletter signup")+"&body="+encodeURIComponent((lang==="en"?"Please add this address to the newsletter: ":"Merci d'inscrire cette adresse à l'infolettre : ")+m);
-  $("nm").textContent=T[lang].s.nOk});
-$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.k;pg=1;drawChips();draw()});
-["q","st","ge","mn","so"].forEach(id=>$(id).addEventListener("input",()=>{pg=1;draw()}));
-$("pager").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;pg=+b.dataset.p;draw();$("cats").scrollIntoView({behavior:"smooth",block:"start"})});
-}
-</script>
+<script src="/app.js"></script>
 </body>
 </html>

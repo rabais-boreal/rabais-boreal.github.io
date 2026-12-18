@@ -29,7 +29,7 @@ def card(x):
             f'<a class="go" href="{e(x["u"])}" target="_blank" rel="sponsored noopener">Voir l\'offre</a></div></article>')
 
 SLUG = {"v": "vetements", "c": "chaussures", "s": "sacs-accessoires", "p": "sport-hiver", "e": "electronique", "m": "maison"}
-pages = [(ROOT / "index.html", deals)] + [(ROOT / s / "index.html", [x for x in deals if x["c"] == c]) for c, s in SLUG.items()]
+pages = [(ROOT / "index.html", deals)] + [(ROOT / f"{s}.html", [x for x in deals if x["c"] == c]) for c, s in SLUG.items()]
 for idx, items in pages:
     if not idx.exists():
         continue
