@@ -1,5 +1,5 @@
 {
-let D=[],P=[],UPD="",LOADED=false;
+let D=[],ALLD=[],P=[],UPD="",LOADED=false;
 const PAGE=document.body.dataset.cat||""; // "" = accueil, sinon v/c/s/p/e/m
 const SLUG={v:"vetements",c:"chaussures",s:"sacs-accessoires",p:"sport-hiver",e:"electronique",m:"maison"};
 const HOME_N=8; // articles par catégorie sur l'accueil
@@ -22,6 +22,7 @@ const L=u=>SOVRN_KEY&&!u.includes("sovrn.co/")&&!u.includes("amazon.ca/")?"https
 // Infolettre : quand le compte Buttondown (ou autre) existe, mettre son adresse d'inscription ici,
 // ex. "https://buttondown.com/api/emails/embed-subscribe/rabaisboreal". Vide = inscription par courriel.
 const NEWS_ACTION="";
+const ALERT_ACTION=""; // adresse du script Google (alertes par courriel) — vide = alertes sur le site seulement
 const MAXJ=4; // jours : au-delà, un prix non revérifié est masqué
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -66,8 +67,80 @@ const drawStatic=()=>{const t=T[lang];
   drawWho();drawChips();draw()};
 const drawWho=()=>{const L2=WHO_L[lang],ge=$("ge").value;$("who").setAttribute("aria-label",L2.lbl);$("who").innerHTML=WHO.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===ge}">${L2[g]}</button>`).join("")};
 const drawChips=()=>{const t=T[lang];$("cats").innerHTML=`<a href="/"${PAGE?"":' aria-current="page"'}>${esc(t.s.home||"Accueil")}</a>`+Object.entries(t.cat).map(([k,l])=>`<a href="/${SLUG[k]}"${k===PAGE?' aria-current="page"':""}>${esc(l)}</a>`).join("")};
-const card=x=>{const t=T[lang];return `<article class="card"><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${pc(x.d)}</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(nm(x))}</h3><span class="meta">${esc(t.cat[x.c])} · ${esc(t.g[x.g])}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>${t.save} ${f(x.e)}</em></div><span class="chk">${t.chk} ${new Date(x.seen+"T12:00:00").toLocaleDateString(t.loc,{day:"numeric",month:"short"})}</span><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">${t.go}</a></div></article>`};
+const card=x=>{const t=T[lang];return `<article class="card"><button type="button" class="bell${hasAlert(x.u)?" on":""}" data-u="${esc(x.u)}" aria-label="${lang==="en"?"Price alert":"Alerte de prix"}" title="${lang==="en"?"Alert me when the price drops":"M'avertir quand le prix baisse"}">${BELL}</button><div class="ill">${ICO[x.c]}<span class="pct${x.d>=50?" hot":""}">-${pc(x.d)}</span></div><div class="body"><span class="store">${esc(x.s)}</span><h3>${esc(nm(x))}</h3><span class="meta">${esc(t.cat[x.c])} · ${esc(t.g[x.g])}</span><div class="pr"><b>${f(x.p)}</b><s>${f(x.o)}</s><em>${t.save} ${f(x.e)}</em></div><span class="chk">${t.chk} ${new Date(x.seen+"T12:00:00").toLocaleDateString(t.loc,{day:"numeric",month:"short"})}</span><a class="go" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener">${t.go}</a></div></article>`};
 
+
+// ===== Alertes de prix =====
+const BELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16a1 1 0 0 0 .9 1.4h13.6a1 1 0 0 0 .9-1.4L18 12.6V9a6 6 0 0 0-6-6Z" fill="currentColor"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const AK="alertes";
+const getA=()=>{try{return JSON.parse(localStorage.getItem(AK)||"[]")}catch(e){return[]}};
+const setA=a=>{try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}alertBtn()};
+const hasAlert=u=>getA().some(a=>a.k==="p"&&a.u===u);
+const aMatches=a=>{const src=ALLD.length?ALLD:D;
+  if(a.k==="p")return src.filter(x=>x.u===a.u&&((a.tp&&x.p<=a.tp)||(a.td&&x.d>=a.td)));
+  const terms=qTerms(a.q);return src.filter(x=>hit(x,terms)&&forWho(x,a.g||"")&&x.d>=(a.td||0)&&(!a.tp||x.p<=a.tp))};
+const aLabel=a=>{const en=lang==="en";
+  if(a.k==="p")return (a.tp?(en?"price "+f(a.tp)+" or less":"prix de "+f(a.tp)+" ou moins"):(en?pc(a.td)+" off or more":"rabais de "+pc(a.td)+" ou plus"));
+  return "« "+a.q+" »"+(a.g?" · "+T[lang].g[a.g]:"")+" · "+(en?pc(a.td)+" off or more":"rabais de "+pc(a.td)+" ou plus")+(a.tp?(en?" · max "+f(a.tp):" · max "+f(a.tp)):"")};
+let dlg;
+const openDlg=html=>{if(!dlg){dlg=document.createElement("dialog");dlg.id="adlg";document.body.append(dlg);
+    dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".x"))dlg.close()})}
+  dlg.innerHTML=`<div class="ab"><button type="button" class="x" aria-label="${lang==="en"?"Close":"Fermer"}">×</button>${html}</div>`;dlg.showModal()};
+const mailPart=()=>{const en=lang==="en";return ALERT_ACTION?`<label class="af">${en?"Email (optional) — we'll write you when it happens":"Courriel (facultatif) — on vous écrit dès que c'est atteint"}<input type="email" name="em" autocomplete="email" placeholder="${en?"you@example.com":"vous@exemple.com"}"></label><p class="fine">${en?"One email to confirm, then only when your alert is reached. Unsubscribe in one click.":"Un courriel pour confirmer, puis seulement quand votre alerte est atteinte. Désabonnement en un clic."} <a href="/confidentialite">${en?"Privacy":"Confidentialité"}</a></p>`
+  :`<p class="fine">${en?"You'll see the alert on this site, on this device, as soon as it is reached.":"Vous verrez l'alerte sur ce site, sur cet appareil, dès qu'elle est atteinte."}</p>`};
+const sendMail=(a,em)=>{if(!ALERT_ACTION||!em)return;
+  const seen=a.k==="q"?aMatches(a).map(x=>x.u).join("\n"):"";
+  fetch(ALERT_ACTION,{method:"POST",mode:"no-cors",body:new URLSearchParams({email:em,k:a.k,u:a.u||"",n:a.n||"",s:a.s||"",tp:a.tp||"",td:a.td||"",q:a.q||"",g:a.g||"",lang,seen})}).catch(()=>{})};
+const itemDlg=u=>{const x=(ALLD.length?ALLD:D).find(x=>x.u===u);if(!x)return;const en=lang==="en";
+  const ex=getA().find(a=>a.k==="p"&&a.u===u);
+  const tp=Math.max(1,Math.floor(x.p*.85)),td=Math.min(90,Math.ceil((x.d+10)/5)*5);
+  openDlg(`<h2>${BELL}${en?"Price alert":"Alerte de prix"}</h2><p class="ait"><b>${esc(nm(x))}</b><br>${esc(x.s)} · ${en?"now":"en ce moment"} <b>${f(x.p)}</b> (-${pc(x.d)})</p>
+  <form class="aform"><fieldset><legend>${en?"Alert me when…":"M'avertir quand…"}</legend>
+  <label class="ar"><input type="radio" name="m" value="p" checked> ${en?"the price is at":"le prix est à"} <input type="number" name="tp" min="1" step="0.01" value="${tp}" inputmode="decimal"> $ ${en?"or less":"ou moins"}</label>
+  <label class="ar"><input type="radio" name="m" value="d"> ${en?"the discount reaches":"le rabais atteint"} <input type="number" name="td" min="5" max="95" step="5" value="${td}" inputmode="numeric"> % ${en?"or more":"ou plus"}</label></fieldset>
+  ${mailPart()}<div class="abtn">${ex?`<button type="button" class="del" data-id="${ex.id}">${en?"Remove alert":"Supprimer l'alerte"}</button>`:""}<button type="submit" class="ok">${BELL}${ex?(en?"Update alert":"Modifier l'alerte"):(en?"Create alert":"Créer l'alerte")}</button></div></form>`);
+  const fm=dlg.querySelector("form");
+  fm.querySelectorAll('input[type=number]').forEach(i=>i.addEventListener("focus",()=>{fm.m.value=i.name==="tp"?"p":"d"}));
+  fm.addEventListener("submit",e=>{e.preventDefault();const m=fm.m.value,v=+fm[m==="p"?"tp":"td"].value;if(!(v>0))return;
+    const a={id:ex?ex.id:Date.now().toString(36),k:"p",u:x.u,n:x.n,en:x.en||"",s:x.s,p0:x.p,tp:m==="p"?v:0,td:m==="d"?v:0,at:Date.now()};
+    setA([...getA().filter(b=>b.id!==a.id),a]);sendMail(a,fm.em&&fm.em.value.trim());done(a)});
+  const dl=fm.querySelector(".del");if(dl)dl.addEventListener("click",()=>{setA(getA().filter(b=>b.id!==dl.dataset.id));dlg.close();redraw()})};
+const qDlg=q=>{const en=lang==="en",g=$("ge").value;
+  openDlg(`<h2>${BELL}${en?"Search alert":"Alerte de recherche"}</h2><p class="ait">${en?"Tell me about new deals for":"M'avertir des nouveaux rabais pour"} <b>« ${esc(q)} »</b>${g?" · "+esc(T[lang].g[g]):""}</p>
+  <form class="aform"><label class="ar">${en?"Minimum discount":"Rabais minimum"} <select name="td">${[30,40,50,60,70].map(n=>`<option value="${n}"${n===50?" selected":""}>${pc(n)}</option>`).join("")}</select></label>
+  <label class="ar">${en?"Maximum price (optional)":"Prix maximum (facultatif)"} <input type="number" name="tp" min="1" step="1" inputmode="decimal" placeholder="—"> $</label>
+  ${mailPart()}<div class="abtn"><button type="submit" class="ok">${BELL}${en?"Create alert":"Créer l'alerte"}</button></div></form>`);
+  const fm=dlg.querySelector("form");
+  fm.addEventListener("submit",e=>{e.preventDefault();
+    const a={id:Date.now().toString(36),k:"q",q,g,td:+fm.td.value,tp:+fm.tp.value||0,at:Date.now()};
+    a.vus=aMatches(a).map(x=>x.u);setA([...getA(),a]);sendMail(a,fm.em&&fm.em.value.trim());done(a)})};
+const done=a=>{const en=lang==="en",now=a.k==="q"?a.vus.length:aMatches(a).length;
+  dlg.querySelector(".ab").innerHTML=`<button type="button" class="x" aria-label="${en?"Close":"Fermer"}">×</button><h2>${BELL}${en?"Alert created":"Alerte créée"} ✓</h2><p>${esc(aLabel(a))}</p>
+  <p>${a.k==="q"&&now?(en?now+" deal"+(now>1?"s":"")+" already match — new ones will be flagged when you come back.":now+" article"+(now>1?"s":"")+" correspond"+(now>1?"ent":"")+" déjà — les nouveaux vous seront signalés à votre retour."):a.k==="p"&&now?(en?"Good news: it's already reached!":"Bonne nouvelle : c'est déjà atteint !"):(en?"Prices are checked every morning. Come back to see if it's reached.":"Les prix sont vérifiés chaque matin. Revenez voir si c'est atteint.")}</p>
+  <p class="fine">${en?"Your alerts: the 🔔 button at the bottom right.":"Vos alertes : le bouton 🔔 en bas à droite de l'écran."}</p>`;redraw()};
+const redraw=()=>{const s=scrollY;draw();scrollTo(0,s)};
+// Vérification au chargement : alertes atteintes
+window.alertCheck=()=>{const A=getA();let ch=false;const hits=[];
+  A.forEach(a=>{const m=aMatches(a);
+    if(a.k==="p"){const x=m[0];if(x&&(!a.hitP||x.p<a.hitP)){hits.push({a,x});a.hitP=x.p;ch=true}}
+    else{const v=new Set(a.vus||[]);m.filter(x=>!v.has(x.u)).forEach(x=>{hits.push({a,x});v.add(x.u);ch=true});a.vus=[...v]}});
+  if(ch)setA(A);alertBtn();if(hits.length)showHits(hits)};
+const showHits=hits=>{const en=lang==="en";let t=document.getElementById("ahits");if(!t){t=document.createElement("aside");t.id="ahits";document.body.append(t)}
+  t.innerHTML=`<button type="button" class="x" aria-label="${en?"Close":"Fermer"}">×</button><h3>${BELL}${en?(hits.length>1?hits.length+" alerts reached!":"Your alert is reached!"):(hits.length>1?hits.length+" alertes atteintes !":"Votre alerte est atteinte !")}</h3>`+
+  hits.slice(0,6).map(({a,x})=>`<a href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener"><span>${esc(x.s)}</span><b>${esc(nm(x))}</b><em>${f(x.p)} <s>${f(x.o)}</s> · -${pc(x.d)}</em></a>`).join("")+(hits.length>6?`<p>+${hits.length-6}</p>`:"");
+  t.querySelector(".x").onclick=()=>t.remove()};
+const alertBtn=()=>{let b=document.getElementById("abtn");const A=getA();
+  if(!A.length){if(b)b.remove();return}
+  if(!b){b=document.createElement("button");b.type="button";b.id="abtn";document.body.append(b);b.addEventListener("click",listDlg)}
+  b.innerHTML=BELL+`<span>${A.length}</span>`;b.setAttribute("aria-label",(lang==="en"?"My alerts: ":"Mes alertes : ")+A.length)};
+const listDlg=()=>{const en=lang==="en",A=getA();
+  openDlg(`<h2>${BELL}${en?"My alerts":"Mes alertes"}</h2>`+(A.length?`<ul class="alist">${A.map(a=>{const m=aMatches(a);
+    return `<li><div><b>${a.k==="p"?esc(lang==="en"&&a.en?a.en:a.n):(en?"Search":"Recherche")}</b><span>${a.k==="p"?esc(a.s)+" · ":""}${esc(aLabel(a))}</span>${m.length?`<em class="yes">✓ ${en?"Reached":"Atteinte"}${a.k==="q"?" · "+m.length:""}</em>`:`<em>${en?"Waiting":"En attente"}</em>`}</div><button type="button" class="del" data-id="${a.id}" aria-label="${en?"Delete":"Supprimer"}">×</button></li>`}).join("")}</ul>`:`<p>${en?"No alerts yet.":"Aucune alerte pour l'instant."}</p>`)+
+  `<p class="fine">${en?"Alerts are saved in this browser. Tap 🔔 on any deal to add one.":"Les alertes sont gardées dans ce navigateur. Touchez 🔔 sur un article pour en ajouter."}</p>`);
+  dlg.querySelectorAll(".alist .del").forEach(b=>b.addEventListener("click",()=>{setA(getA().filter(a=>a.id!==b.dataset.id));listDlg();redraw()}));
+  dlg.querySelectorAll(".alist li").forEach((li,i)=>{const a=A[i];const m=aMatches(a);if(!m.length)return;li.style.cursor="pointer";li.querySelector("div").addEventListener("click",()=>{dlg.close();if(a.k==="q"){location.href="/?q="+encodeURIComponent(a.q)}else window.open(L(m[0].u),"_blank","noopener")})})};
+document.addEventListener("click",e=>{const b=e.target.closest(".bell");if(b){e.preventDefault();itemDlg(b.dataset.u);return}
+  const q=e.target.closest(".qalert");if(q)qDlg(q.dataset.q)});
 
 // ===== Recherche intelligente : sans accents, mots dans n'importe quel ordre, français ↔ anglais =====
 const NRM=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’`´]/g,"").replace(/œ/g,"oe").replace(/æ/g,"ae");
@@ -131,7 +204,7 @@ const draw=()=>{const t=T[lang];
     $("cnt").textContent="";$("pager").innerHTML="";return}
   const np=Math.max(1,Math.ceil(r.length/PER));if(pg>np)pg=np;if(pg<1)pg=1;
   const en=lang==="en";
-  $("cnt").textContent=(q?(en?r.length+" result"+(r.length>1?"s":"")+" for “"+qRaw+"”":r.length+" résultat"+(r.length>1?"s":"")+" pour « "+qRaw+" »"):t.cnt(r.length))+(np>1?" · "+t.pgOf(pg,np):"");
+  $("cnt").innerHTML=esc(q?(en?r.length+" result"+(r.length>1?"s":"")+" for “"+qRaw+"”":r.length+" résultat"+(r.length>1?"s":"")+" pour « "+qRaw+" »"):t.cnt(r.length))+esc(np>1?" · "+t.pgOf(pg,np):"")+(q?` <button type="button" class="qalert" data-q="${esc(qRaw)}">${BELL}${en?"Alert me about new deals":"M'avertir des nouveaux rabais"}</button>`:"");
   const nums=[];for(let i=1;i<=np;i++)if(i===1||i===np||Math.abs(i-pg)<=1)nums.push(i);else if(nums[nums.length-1]!=="…")nums.push("…");
   $("pager").innerHTML=np>1?`<button type="button" data-p="${pg-1}"${pg===1?" disabled":""}>${t.prev}</button>`+nums.map(i=>i==="…"?`<span class="gap">…</span>`:`<button type="button" data-p="${i}" aria-label="${t.pgL} ${i}"${i===pg?' aria-current="page"':""}>${i}</button>`).join("")+`<button type="button" data-p="${pg+1}"${pg===np?" disabled":""}>${t.next}</button>`:"";
   const sugg=(en?["coat","boots","Nike","bag","headphones","sweater"]:["manteau","bottes","Nike","sac","écouteurs","chandail"]).map(w=>`<button type="button" class="sg" data-q="${w}">${w}</button>`).join("");
@@ -143,12 +216,13 @@ const init=j=>{
   UPD=j.updated||"";P=j.promos||[];LOADED=true;
   const now=Date.now(),age=x=>x.seen?(now-new Date(x.seen+"T12:00:00").getTime())/864e5:Infinity;
   D=(j.deals||[]).filter(x=>x&&x.p>0&&x.o>x.p&&x.u&&age(x)<=MAXJ).map(x=>({...x,d:Math.round((1-x.p/x.o)*100),e:x.o-x.p}));
+  ALLD=D;
   if(PAGE)D=D.filter(x=>x.c===PAGE);
   stores=[...new Set(D.map(x=>x.s))].sort();
   $("st").innerHTML=`<option value="" data-i="all">${esc(T[lang].s.all)}</option>`+stores.map(s=>`<option>${esc(s)}</option>`).join("");
   best=[...D].sort((a,b)=>b.d-a.d)[0];
   hero=[...D].filter(x=>x.d>=35).sort((a,b)=>b.e-a.e)[0]||best;
-  drawStatic()};
+  drawStatic();if(window.alertCheck)alertCheck()};
 (()=>{const sel=$("ge");sel.hidden=true;
   if(![...sel.options].some(o=>o.value==="Fille"))sel.insertAdjacentHTML("beforeend",'<option value="Fille">Fille</option><option value="Garçon">Garçon</option>');
   const w=document.createElement("div");w.id="who";w.className="who";w.setAttribute("role","group");$("deals").querySelector(".w").prepend(w);
