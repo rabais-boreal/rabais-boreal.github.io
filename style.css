@@ -148,3 +148,14 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 @media (prefers-reduced-motion:reduce){#snow{display:none}.fetes header::after{animation:none}}
 @media(max-width:600px){.xmas svg{display:none}.xmas .w{font-size:14px;gap:8px}}
+
+.amz{padding:44px 0;background:linear-gradient(180deg,var(--bg),var(--card))}
+.amz-h h2{font-size:clamp(26px,3.6vw,38px)}
+.amz-h p{color:var(--mut);margin:8px 0 18px;max-width:60ch}
+.amz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.amz-g a{display:flex;flex-direction:column;gap:6px;padding:18px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);text-decoration:none;transition:transform .15s}
+.amz-g a:hover{border-color:#ff9900;transform:translateY(-2px)}
+.amz-g svg{width:34px;height:34px;color:#ff9900}
+.amz-g span{font-weight:800;font-size:17px}
+.amz-g em{font-style:normal;font-size:14px;color:var(--mut)}
+.amzdisc{display:block;width:100%;opacity:.85;font-size:12px}

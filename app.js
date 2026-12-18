@@ -18,7 +18,7 @@ p:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M4 54 24 18l10 16 8-10 
 e:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6"><path d="M12 36v-6a20 20 0 0 1 40 0v6"/><rect x="8" y="34" width="12" height="20" rx="4" fill="currentColor"/><rect x="44" y="34" width="12" height="20" rx="4" fill="currentColor"/></svg>',
 m:'<svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 6 4 30h8v26h40V30h8z"/></svg>'};
 const SOVRN_KEY="e7c22489b614338773d99ee582c2951d"; // clé API Sovrn Commerce
-const L=u=>SOVRN_KEY&&!u.includes("sovrn.co/")?"https://redirect.viglink.com?key="+SOVRN_KEY+"&u="+encodeURIComponent(u):u;
+const L=u=>SOVRN_KEY&&!u.includes("sovrn.co/")&&!u.includes("amazon.ca/")?"https://redirect.viglink.com?key="+SOVRN_KEY+"&u="+encodeURIComponent(u):u;
 // Infolettre : quand le compte Buttondown (ou autre) existe, mettre son adresse d'inscription ici,
 // ex. "https://buttondown.com/api/emails/embed-subscribe/rabaisboreal". Vide = inscription par courriel.
 const NEWS_ACTION="";
@@ -98,6 +98,23 @@ const init=j=>{
   drawWho()})();
 // liens de catégorie : garder le choix « Pour qui »
 document.addEventListener("click",e=>{const a=e.target.closest("#cats a, .sec-h a, .more a");if(!a)return;const g=$("ge").value;const k=Object.keys(SLUG_G).find(s=>SLUG_G[s]===g);if(k){e.preventDefault();location.href=a.getAttribute("href")+"?pour="+k}});
+// ===== Meilleures ventes Amazon.ca (pages officielles, toujours à jour) =====
+const AMZ_TAG="yastore006-20"; // identifiant Partenaires Amazon
+const AMZ=[["electronics","Électronique","Electronics",'<path d="M4 6h16v10H4zM2 18h20" stroke="currentColor" stroke-width="2" fill="none"/>'],
+ ["fashion","Mode","Fashion",'<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 2-2 3-4 3s-3.5-1-4-3z" fill="currentColor"/>'],
+ ["toys","Jouets","Toys",'<circle cx="12" cy="9" r="5" fill="currentColor"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6z" fill="currentColor"/>'],
+ ["beauty","Beauté","Beauty",'<path d="M9 2h6v5H9zM7 9h10v13H7z" fill="currentColor"/>'],
+ ["kitchen","Maison et cuisine","Home & kitchen",'<path d="M12 3 2 11h3v10h14V11h3z" fill="currentColor"/>'],
+ ["sports","Sports et plein air","Sports & outdoors",'<path d="M3 20 10 7l4 6 3-4 4 11z" fill="currentColor"/>'],
+ ["videogames","Jeux vidéo","Video games",'<rect x="2" y="7" width="20" height="11" rx="5" fill="currentColor"/>'],
+ ["","Top 100 tout Amazon","Amazon top 100",'<path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z" fill="currentColor"/>']];
+const amzUrl=s=>"https://www.amazon.ca/gp/bestsellers"+(s?"/"+s:"")+"?tag="+AMZ_TAG;
+(()=>{if(PAGE)return;const main=document.querySelector("main");const sec=document.createElement("section");sec.className="amz";sec.id="amazon";main.after(sec);
+  const foot=document.querySelector("footer .w");const disc=document.createElement("small");disc.className="amzdisc";foot.appendChild(disc);
+  const drawAmz=()=>{const en=lang==="en";
+    sec.innerHTML=`<div class="w"><div class="amz-h"><h2>${en?"Amazon.ca best sellers":"Meilleures ventes Amazon.ca"}</h2><p>${en?"Amazon's most popular products right now, updated frequently by Amazon. Pick a category:":"Les produits les plus vendus en ce moment sur Amazon.ca, mis à jour régulièrement par Amazon. Choisissez une catégorie :"}</p></div><div class="amz-g">${AMZ.map(([s,fr,enl,ic])=>`<a href="${amzUrl(s)}" target="_blank" rel="sponsored noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${en?enl:fr}</span><em>${en?"See the top sellers →":"Voir les meilleures ventes →"}</em></a>`).join("")}</div></div>`;
+    disc.textContent=en?"As an Amazon Associate, Rabais Boréal earns from qualifying purchases.":"En tant que Partenaire Amazon, Rabais Boréal réalise un bénéfice sur les achats remplissant les conditions requises."};
+  drawAmz();$("lang").addEventListener("click",()=>setTimeout(drawAmz))})();
 // ===== Habillage des Fêtes : du 1er décembre au 6 janvier =====
 (()=>{const now=new Date(),m=now.getMonth(),d=now.getDate();
   if(!((m===11)||(m===0&&d<=6)))return;
