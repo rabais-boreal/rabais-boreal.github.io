@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sport et hiver en solde — Rabais Boréal</title>
+<meta name="description" content="Skis, casques, patins, raquettes et équipement plein air en solde chez les détaillants canadiens, vérifiés chaque jour.">
+<link rel="canonical" href="https://rabaisboreal.ca/sport-hiver">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#083b45">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rabais Boréal">
+<meta property="og:locale" content="fr_CA"><meta property="og:locale:alternate" content="en_CA">
+<meta property="og:url" content="https://rabaisboreal.ca/sport-hiver">
+<meta property="og:title" content="Sport et hiver en solde — Rabais Boréal">
+<meta property="og:description" content="Skis, casques, patins, raquettes et équipement plein air en solde chez les détaillants canadiens, vérifiés chaque jour.">
+<meta property="og:image" content="https://rabaisboreal.ca/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rabais Boréal","item":"https://rabaisboreal.ca/"},{"@type":"ListItem","position":2,"name":"Sport et hiver en solde","item":"https://rabaisboreal.ca/sport-hiver"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-cat="p">
+<header>
+  <div class="w">
+    <a class="logo" href="/" aria-label="Rabais Boréal, accueil">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 15 3h13v13L16 28z" fill="#fff"/><circle cx="22" cy="9" r="2.6" fill="#083b45"/></svg>
+      Rabais Boréal
+    </a>
+    <nav><a href="#promos" data-i="nav2">Promos du moment</a><a href="#infolettre" data-i="nav4">Infolettre</a><a href="#apropos" data-i="nav3">À propos</a><button type="button" id="lang" aria-label="English">EN</button></nav>
+  </div>
+</header>
+<nav class="catnav" aria-label="Catégories"><div class="w" id="cats"><a href="/" data-i="home">Accueil</a><a href="/vetements">Vêtements</a><a href="/chaussures">Chaussures</a><a href="/sacs-accessoires">Sacs et accessoires</a><a href="/sport-hiver" aria-current="page">Sport et hiver</a><a href="/electronique">Électronique</a><a href="/maison">Maison</a></div></nav>
+
+<section class="hero" id="top">
+  <div class="w">
+    <div>
+      <h1 data-i="h1">Sport et hiver en solde</h1>
+      <p data-i="lead">Skis, casques, patins, raquettes et équipement plein air en solde chez les détaillants canadiens, vérifiés chaque jour.</p>
+      <div class="stats">
+        <div><b id="sN">—</b><span data-i="sN">articles en solde</span></div>
+        <div><b id="sS">—</b><span data-i="sS">détaillants</span></div>
+        <div><b id="sM">—</b><span data-i="sM">meilleur rabais</span></div>
+      </div>
+      <p class="note" data-i="note">Prix relevés le <span class="upd"></span>. Ils changent vite : le prix final est celui affiché chez le détaillant. Certains liens sont des liens d'affiliation : nous pouvons toucher une commission si vous achetez, sans frais pour vous.</p>
+    </div>
+    <div class="top" id="topDeal"></div>
+  </div>
+</section>
+
+<div class="bar" id="deals">
+  <div class="w">
+    <input id="q" type="search" data-ph="q" placeholder="Chercher : parka, bottes, Arc'teryx…" aria-label="Chercher un article">
+    <select id="st" aria-label="Détaillant"><option value="" data-i="all">Tous les détaillants</option></select>
+    <select id="ge" aria-label="Pour qui"><option value="" data-i="g0">Pour tous</option><option value="Femme" data-i="gF">Femme</option><option value="Homme" data-i="gH">Homme</option><option value="Unisexe" data-i="gU">Unisexe</option><option value="Enfant" data-i="gE">Enfant</option></select>
+    <select id="mn" aria-label="Rabais minimum">
+      <option value="0" data-i="m0">Tout rabais</option><option value="30" data-i="m30">30 % et plus</option><option value="40" data-i="m40">40 % et plus</option><option value="50" data-i="m50">50 % et plus</option>
+    </select>
+    <select id="so" aria-label="Trier">
+      <option value="d" data-i="sd">Plus gros rabais</option><option value="pa" data-i="spa">Prix croissant</option><option value="pd" data-i="spd">Prix décroissant</option><option value="e" data-i="se">Plus d'économies ($)</option>
+    </select>
+  </div>
+</div>
+
+<main>
+  <div class="w">
+    <div id="secs" hidden></div>
+    <div id="res">
+      <p class="count" id="cnt"></p>
+      <div class="grid" id="grid"><!--PRERENDER-START--><!--PRERENDER-END--></div>
+      <nav class="pager" id="pager" aria-label="Pages"></nav>
+    </div>
+  </div>
+</main>
+
+<section class="news" id="infolettre">
+  <div class="w">
+    <div><h2 data-i="nH">Les meilleurs soldes, chaque jeudi.</h2><p data-i="nP">Un courriel par semaine avec les plus gros rabais. Gratuit, désabonnement en un clic.</p></div>
+    <form id="nf" method="post" target="_blank">
+      <input type="email" name="email" id="ne" required autocomplete="email" data-ph="ne" placeholder="votre@courriel.ca" aria-label="Adresse courriel">
+      <button type="submit" data-i="nB">Je m'inscris</button>
+      <small id="nm" role="status" aria-live="polite"></small>
+    </form>
+  </div>
+</section>
+
+<section class="promos" id="promos">
+  <div class="w">
+    <h2 data-i="promos">Promos du moment</h2>
+    <div class="pl" id="pl"></div>
+  </div>
+</section>
+
+<section class="about" id="apropos">
+  <div class="w">
+    <div>
+      <h2 data-i="howH">Comment ça marche</h2>
+      <p data-i="how1">Chaque article vient de la page « soldes » ou « aubaines » d'un détaillant qui vend au Canada, en dollars canadiens. On affiche le prix soldé, le prix régulier indiqué par le magasin et le rabais calculé.</p>
+      <p data-i="how2">Le bouton « Voir l'offre » vous amène chez le détaillant : c'est là que vous achetez, et ses conditions (livraison, retours, tailles disponibles) s'appliquent.</p>
+    </div>
+    <div>
+      <h2 data-i="affH">Liens d'affiliation</h2>
+      <p data-i="aff1">Rabais Boréal est gratuit. Quand vous achetez après avoir cliqué sur « Voir l'offre », nous pouvons recevoir une commission du détaillant ou d'un partenaire d'affiliation. Cela ne change pas votre prix, et le choix des articles repose uniquement sur la taille du rabais.</p>
+    </div>
+    <div>
+      <h2 data-i="knowH">À savoir</h2>
+      <p data-i="know1">Les stocks et les prix bougent tous les jours, surtout pendant le Boxing Day. Vérifiez toujours le prix final avant de payer.</p>
+      <p data-i="know2">Pour certains magasins (MEC, Gap, Best Buy), le lien mène à la page des aubaines plutôt qu'à la fiche produit. Chez Best Buy, le prix régulier est estimé à partir du montant « économisez » affiché.</p>
+    </div>
+  </div>
+</section>
+<footer><div class="w"><span data-i="f1">Rabais Boréal — aubaines canadiennes</span><span data-i="f2">Liens d'affiliation : nous pouvons toucher une commission. · Mise à jour : <span class="upd"></span></span><nav class="fl"><a href="/contact.html" data-i="f3">Contact</a><a href="/confidentialite.html" data-i="f4">Confidentialité</a><a href="/mentions-legales.html" data-i="f5">Mentions légales</a></nav></div></footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
