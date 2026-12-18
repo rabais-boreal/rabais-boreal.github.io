@@ -114,3 +114,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .more a:hover{background:var(--ink);color:var(--bg)}
 [hidden]{display:none!important}
 
+.who{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.who button{min-height:40px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;font-weight:700;cursor:pointer}
+.who button:hover{border-color:var(--ink)}
+.who button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
