@@ -95,7 +95,16 @@ const init=j=>{
   w.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel.value=b.dataset.g;pg=1;
     const u=new URL(location.href);const k=Object.keys(SLUG_G).find(s=>SLUG_G[s]===b.dataset.g);if(k)u.searchParams.set("pour",k);else u.searchParams.delete("pour");history.replaceState(null,"",u);
     drawWho();draw()});
-  drawWho()})();
+  drawWho();
+  // Affichage : grille (cartes) ou liste (lignes compactes), mémorisé dans le navigateur
+  const v=document.createElement("div");v.className="view";v.setAttribute("role","group");w.after(v);
+  let mode="grille";try{mode=localStorage.getItem("vue")||"grille"}catch(e){}
+  const icG='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>';
+  const icL='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1.5"/><rect x="2" y="8.5" width="16" height="3" rx="1.5"/><rect x="2" y="14" width="16" height="3" rx="1.5"/></svg>';
+  const drawView=()=>{const en=lang==="en";document.documentElement.classList.toggle("listv",mode==="liste");v.setAttribute("aria-label",en?"Display":"Affichage");
+    v.innerHTML=`<button type="button" data-v="grille" aria-pressed="${mode==="grille"}">${icG}<span>${en?"Grid":"Grille"}</span></button><button type="button" data-v="liste" aria-pressed="${mode==="liste"}">${icL}<span>${en?"List":"Liste"}</span></button>`};
+  v.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.v;try{localStorage.setItem("vue",mode)}catch(e){}drawView()});
+  drawView();$("lang").addEventListener("click",()=>setTimeout(drawView))})();
 // liens de catégorie : garder le choix « Pour qui »
 document.addEventListener("click",e=>{const a=e.target.closest("#cats a, .sec-h a, .more a");if(!a)return;const g=$("ge").value;const k=Object.keys(SLUG_G).find(s=>SLUG_G[s]===g);if(k){e.preventDefault();location.href=a.getAttribute("href")+"?pour="+k}});
 // ===== Meilleures ventes Amazon.ca (pages officielles, toujours à jour) =====

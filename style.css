@@ -159,3 +159,36 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .amz-g span{font-weight:800;font-size:17px}
 .amz-g em{font-style:normal;font-size:14px;color:var(--mut)}
 .amzdisc{display:block;width:100%;opacity:.85;font-size:12px}
+
+/* ===== Bouton Grille / Liste ===== */
+.who{width:auto;flex:1 1 60%}
+.view{display:flex;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
+.view button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;background:var(--bg);font-weight:700;cursor:pointer}
+.view button svg{width:16px;height:16px;fill:currentColor}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Affichage en liste */
+.listv main .grid{grid-template-columns:minmax(0,1fr);gap:8px}
+.listv main .card{flex-direction:row;align-items:stretch}
+.listv main .card .ill{width:104px;height:auto;min-height:96px;flex:none}
+.listv main .card .ill svg{height:46px}
+.listv main .card .pct{font-size:15px;top:6px;left:6px;padding:1px 7px}
+.listv main .card .body{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"store pr go" "h3 pr go" "meta chk go";align-items:center;column-gap:18px;row-gap:2px;padding:10px 16px}
+.listv main .card .store{grid-area:store}
+.listv main .card h3{grid-area:h3;font-size:16px}
+.listv main .card .meta{grid-area:meta}
+.listv main .card .pr{grid-area:pr;margin:0;padding:0;flex-direction:column;align-items:flex-end;gap:0}
+.listv main .card .pr b{font-size:22px}
+.listv main .card .pr em{display:none}
+.listv main .card .chk{grid-area:chk;text-align:right}
+.listv main .card a.go{grid-area:go;margin:0;padding:0 18px;white-space:nowrap}
+@media(max-width:640px){
+  .listv main .card .ill{width:72px;min-height:72px}
+  .listv main .card .ill svg{height:34px}
+  .listv main .card .pct{font-size:12px}
+  .listv main .card .body{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"store store" "h3 h3" "pr go" "meta meta";padding:8px 12px}
+  .listv main .card .pr{align-items:flex-start}
+  .listv main .card .chk{display:none}
+  .view button span{display:none}
+  .who{flex-basis:100%}
+  .view{margin-left:0}
+}
