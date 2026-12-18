@@ -21,17 +21,22 @@ for x in data.get("deals", []):
 deals.sort(key=lambda x: -x["d"])
 
 e = html.escape
-cards = "".join(
-    f'<article class="card"><div class="body"><span class="store">{e(x["s"])}</span><h3>{e(x["n"])}</h3>'
-    f'<span class="meta">{e(CAT.get(x["c"], ""))} · {e(x["g"])} · -{x["d"]} %</span>'
-    f'<div class="pr"><b>{money(x["p"])}</b><s>{money(x["o"])}</s></div>'
-    f'<a class="go" href="{e(x["u"])}" target="_blank" rel="sponsored noopener">Voir l\'offre</a></div></article>'
-    for x in deals)
 
-idx = ROOT / "index.html"
-page = idx.read_text(encoding="utf-8")
-new = re.sub(r"<!--PRERENDER-START-->.*?<!--PRERENDER-END-->",
-             lambda m: "<!--PRERENDER-START-->" + cards + "<!--PRERENDER-END-->", page, count=1, flags=re.S)
-if new != page:
-    idx.write_text(new, encoding="utf-8")
-print(f"{len(deals)} articles pré-affichés")
+def card(x):
+    return (f'<article class="card"><div class="body"><span class="store">{e(x["s"])}</span><h3>{e(x["n"])}</h3>'
+            f'<span class="meta">{e(CAT.get(x["c"], ""))} · {e(x["g"])} · -{x["d"]} %</span>'
+            f'<div class="pr"><b>{money(x["p"])}</b><s>{money(x["o"])}</s></div>'
+            f'<a class="go" href="{e(x["u"])}" target="_blank" rel="sponsored noopener">Voir l\'offre</a></div></article>')
+
+SLUG = {"v": "vetements", "c": "chaussures", "s": "sacs-accessoires", "p": "sport-hiver", "e": "electronique", "m": "maison"}
+pages = [(ROOT / "index.html", deals)] + [(ROOT / s / "index.html", [x for x in deals if x["c"] == c]) for c, s in SLUG.items()]
+for idx, items in pages:
+    if not idx.exists():
+        continue
+    page = idx.read_text(encoding="utf-8")
+    html_cards = "".join(card(x) for x in items)
+    new = re.sub(r"<!--PRERENDER-START-->.*?<!--PRERENDER-END-->",
+                 lambda m: "<!--PRERENDER-START-->" + html_cards + "<!--PRERENDER-END-->", page, count=1, flags=re.S)
+    if new != page:
+        idx.write_text(new, encoding="utf-8")
+    print(f"{idx.relative_to(ROOT)} : {len(items)} articles pré-affichés")
