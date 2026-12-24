@@ -256,6 +256,16 @@ const AMZ=[["electronics","Électronique","Electronics",'<path d="M4 6h16v10H4zM
  ["videogames","Jeux vidéo","Video games",'<rect x="2" y="7" width="20" height="11" rx="5" fill="currentColor"/>'],
  ["","Top 100 tout Amazon","Amazon top 100",'<path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z" fill="currentColor"/>']];
 const amzUrl=s=>"https://www.amazon.ca/gp/bestsellers"+(s?"/"+s:"")+"?tag="+AMZ_TAG;
+// Bandeau « Ce qui se vend le plus sur Amazon.ca » sous l'en-tête (pages officielles d'Amazon, toujours à jour)
+const AMZF=[
+ ["https://www.amazon.ca/deals","Offres du jour","Today's deals","Les rabais du jour sur Amazon.ca","Amazon.ca's deals of the day",'<path d="M3 12 12 3h9v9l-9 9z" fill="currentColor"/><circle cx="16.5" cy="7.5" r="1.8" fill="#fff"/>'],
+ ["https://www.amazon.ca/gp/bestsellers","Meilleures ventes","Best sellers","Le top 100, mis à jour souvent","The top 100, updated often",'<path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z" fill="currentColor"/>'],
+ ["https://www.amazon.ca/gp/movers-and-shakers","En forte hausse","Movers & shakers","Les produits dont les ventes explosent","Products whose sales are soaring",'<path d="M3 17l6-6 4 4 8-8M15 7h6v6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+ ["https://www.amazon.ca/gp/most-wished-for","Les plus souhaités","Most wished for","Les plus ajoutés aux listes de souhaits","Most added to wish lists",'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/>']];
+(()=>{if(PAGE)return;const hero=document.querySelector(".hero");if(!hero)return;const f=document.createElement("section");f.className="amzf";hero.after(f);
+  const draw=()=>{const en=lang==="en";
+    f.innerHTML=`<div class="w"><div class="amzf-h"><h2>${en?"What's selling most on Amazon.ca right now":"Ce qui se vend le plus sur Amazon.ca en ce moment"}</h2><p>${en?"Amazon's own live rankings, updated around the clock.":"Les classements officiels d'Amazon, mis à jour en continu."}</p></div><div class="amzf-g">${AMZF.map(([u,fr,enl,dfr,den,ic])=>`<a href="${u}?tag=${AMZ_TAG}" target="_blank" rel="sponsored noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${en?enl:fr}</b><span>${en?den:dfr}</span><em>${en?"See on Amazon.ca →":"Voir sur Amazon.ca →"}</em></a>`).join("")}</div><small>${en?"As an Amazon Associate, Rabais Boréal earns from qualifying purchases.":"En tant que Partenaire Amazon, Rabais Boréal réalise un bénéfice sur les achats remplissant les conditions requises."}</small></div>`};
+  draw();$("lang").addEventListener("click",()=>setTimeout(draw))})();
 (()=>{if(PAGE)return;const main=document.querySelector("main");const sec=document.createElement("section");sec.className="amz";sec.id="amazon";main.after(sec);
   const foot=document.querySelector("footer .w");const disc=document.createElement("small");disc.className="amzdisc";foot.appendChild(disc);
   const drawAmz=()=>{const en=lang==="en";
