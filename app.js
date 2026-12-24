@@ -256,11 +256,9 @@ const AMZ=[["electronics","Électronique","Electronics",'<path d="M4 6h16v10H4zM
  ["videogames","Jeux vidéo","Video games",'<rect x="2" y="7" width="20" height="11" rx="5" fill="currentColor"/>'],
  ["","Top 100 tout Amazon","Amazon top 100",'<path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z" fill="currentColor"/>']];
 const amzUrl=s=>"https://www.amazon.ca/gp/bestsellers"+(s?"/"+s:"")+"?tag="+AMZ_TAG;
-(()=>{if(PAGE)return;const main=document.querySelector("main");const sec=document.createElement("section");sec.className="amz";sec.id="amazon";main.after(sec);
+(()=>{if(PAGE)return;
   const foot=document.querySelector("footer .w");const disc=document.createElement("small");disc.className="amzdisc";foot.appendChild(disc);
-  const drawAmz=()=>{const en=lang==="en";
-    sec.innerHTML=`<div class="w"><div class="amz-h"><h2>${en?"Amazon.ca best sellers":"Meilleures ventes Amazon.ca"}</h2><p>${en?"Amazon's most popular products right now, updated frequently by Amazon. Pick a category:":"Les produits les plus vendus en ce moment sur Amazon.ca, mis à jour régulièrement par Amazon. Choisissez une catégorie :"}</p></div><div class="amz-g">${AMZ.map(([s,fr,enl,ic])=>`<a href="${amzUrl(s)}" target="_blank" rel="sponsored noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${en?enl:fr}</span><em>${en?"See the top sellers →":"Voir les meilleures ventes →"}</em></a>`).join("")}</div></div>`;
-    disc.textContent=en?"As an Amazon Associate, Rabais Boréal earns from qualifying purchases.":"En tant que Partenaire Amazon, Rabais Boréal réalise un bénéfice sur les achats remplissant les conditions requises."};
+  const drawAmz=()=>{const en=lang==="en"; disc.textContent=en?"As an Amazon Associate, Rabais Boréal earns from qualifying purchases.":"En tant que Partenaire Amazon, Rabais Boréal réalise un bénéfice sur les achats remplissant les conditions requises."};
   drawAmz();$("lang").addEventListener("click",()=>setTimeout(drawAmz))})();
 // ===== Habillage des Fêtes : du 1er décembre au 6 janvier =====
 (()=>{const now=new Date(),m=now.getMonth(),d=now.getDate();
