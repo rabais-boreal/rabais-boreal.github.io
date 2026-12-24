@@ -53,14 +53,17 @@ const drawStatic=()=>{const t=T[lang];
   $("lang").textContent=t.btn;$("lang").setAttribute("aria-label",t.btnL);
   if(!D.length){if(LOADED){$("secs").hidden=true;$("res").hidden=false}if(LOADED)$("grid").innerHTML=`<p class="empty">${t.stale}</p>`;else if(!$("grid").querySelector(".card"))$("grid").innerHTML=`<p class="empty">${lang==="en"?"Loading deals…":"Chargement des soldes…"}</p>`;return}
   $("sN").textContent=D.length;$("sS").textContent=stores.length;$("sM").textContent="-"+pc(best.d);
-  // Encadré du haut : 4 coups de cœur (1 par magasin, plus grosses économies)
+  // Encadré du haut : 3 coups de cœur du quotidien, abordables (vêtements, chaussures, sacs ; 10 à 75 $), 1 par magasin, plus gros rabais
+  const TOPN=3,TOPMAX=75,daily=x=>["v","c","s"].includes(x.c)&&x.p>=10&&x.p<=TOPMAX;
   const tops=[],used=new Set();
-  for(const x of [...D].filter(x=>x.d>=30).sort((a,b)=>b.e-a.e)){if(!used.has(x.s)){tops.push(x);used.add(x.s)}if(tops.length===4)break}
-  for(const x of [...D].sort((a,b)=>b.d-a.d)){if(tops.length>=4)break;if(!tops.includes(x))tops.push(x)}
+  const addTops=list=>{for(const x of list){if(tops.length>=TOPN)break;if(!used.has(x.s)&&!tops.includes(x)){tops.push(x);used.add(x.s)}}};
+  addTops([...D].filter(x=>daily(x)&&x.d>=30).sort((a,b)=>b.d-a.d||a.p-b.p));
+  addTops([...D].filter(daily).sort((a,b)=>b.d-a.d||a.p-b.p));
+  for(const x of [...D].filter(x=>x.p<=150).sort((a,b)=>b.d-a.d)){if(tops.length>=TOPN)break;if(!tops.includes(x))tops.push(x)}
   const en=lang==="en",fete=document.documentElement.classList.contains("fetes");
   const tree='<svg class="tree" viewBox="0 0 120 150" aria-hidden="true"><polygon points="60,4 66,18 81,18 69,27 74,41 60,32 46,41 51,27 39,18 54,18" fill="#ffd23f"/><polygon points="60,30 96,74 24,74" fill="#1f8a4c"/><polygon points="60,52 106,104 14,104" fill="#17733f"/><polygon points="60,78 116,136 4,136" fill="#125e33"/><rect x="52" y="136" width="16" height="12" rx="2" fill="#8b5a2b"/><path d="M34 70 Q60 82 86 66 M24 100 Q60 114 98 96 M14 132 Q60 146 108 128" stroke="#fff" stroke-width="1.5" fill="none" opacity=".55"/><g class="bulbs"><circle cx="44" cy="74" r="4.5" fill="#ff4d4d"/><circle cx="74" cy="72" r="4.5" fill="#7cc3ff"/><circle cx="32" cy="100" r="4.5" fill="#ffd23f"/><circle cx="60" cy="106" r="4.5" fill="#ff4d4d"/><circle cx="88" cy="99" r="4.5" fill="#4cd4ff"/><circle cx="22" cy="132" r="4.5" fill="#7cc3ff"/><circle cx="50" cy="139" r="4.5" fill="#ffd23f"/><circle cx="80" cy="137" r="4.5" fill="#ff4d4d"/><circle cx="104" cy="129" r="4.5" fill="#ffd23f"/></g></svg>';
   const lights='<svg class="tlights" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q25 22 50 8 T100 8 T150 8 T200 8 T250 8 T300 8 T350 8 T400 8" stroke="#0b2f36" stroke-width="2" fill="none"/>'+[...Array(16)].map((_,i)=>`<circle class="b${i%4}" cx="${12+i*25}" cy="${i%2?11:16}" r="5"/>`).join("")+'</svg>';
-  $("topDeal").innerHTML=`<div class="tops-h">${fete?tree:""}<h2>${fete?(en?"Holiday top picks":"Coups de cœur des Fêtes"):(en?"Today's top picks":"Coups de cœur du jour")}</h2><p>${en?"The 4 biggest savings today":"Les 4 plus grosses économies du jour"}</p>${fete?lights:""}</div>`+
+  $("topDeal").innerHTML=`<div class="tops-h">${fete?tree:""}<h2>${fete?(en?"Holiday top picks":"Coups de cœur des Fêtes"):(en?"Today's top picks":"Coups de cœur du jour")}</h2><p>${en?"3 everyday deals under $"+TOPMAX:"3 aubaines du quotidien à moins de "+TOPMAX+" $"}</p>${fete?lights:""}</div>`+
     `<div class="trows">${tops.map(x=>`<a class="trow" href="${esc(L(x.u))}" target="_blank" rel="sponsored noopener"><span class="ticon">${ICO[x.c]}<span class="tpct">-${pc(x.d)}</span></span><span class="tinfo"><span class="tstore">${esc(x.s)}</span><span class="tname">${esc(nm(x))}</span></span><span class="tprice"><b>${f(x.p)}</b><s>${f(x.o)}</s></span></a>`).join("")}</div>`+
     `<p class="tops-f">${en?"Prices checked today · they can change":"Prix vérifiés aujourd'hui · ils peuvent changer"}</p>`;
   $("pl").innerHTML=P.map(p=>`<div><b>${(p.upTo?t.upTo+" ":"")+esc(pc(p.pct))}</b><strong>${esc(lang==="en"?p.nameEn:p.name)}</strong><p>${esc(lang==="en"?p.en:p.fr)}</p><a href="${esc(L(p.u))}" target="_blank" rel="sponsored noopener">${t.goP}</a></div>`).join("");
