@@ -243,7 +243,7 @@ const init=j=>{
 // liens de catégorie : garder le choix « Pour qui »
 document.addEventListener("click",e=>{const a=e.target.closest("#cats a, .sec-h a, .more a");if(!a)return;const g=$("ge").value;const k=Object.keys(SLUG_G).find(s=>SLUG_G[s]===g);if(k){e.preventDefault();location.href=a.getAttribute("href")+"?pour="+k}});
 // ===== Meilleures ventes Amazon.ca (pages officielles, toujours à jour) =====
-const AMZ_TAG="yastore006-20"; // identifiant Partenaires Amazon
+const AMZ_TAG="rabaisboreal-20"; // identifiant Partenaires Amazon
 const AMZ=[["electronics","Électronique","Electronics",'<path d="M4 6h16v10H4zM2 18h20" stroke="currentColor" stroke-width="2" fill="none"/>'],
  ["fashion","Mode","Fashion",'<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-.5 2-2 3-4 3s-3.5-1-4-3z" fill="currentColor"/>'],
  ["toys","Jouets","Toys",'<circle cx="12" cy="9" r="5" fill="currentColor"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6z" fill="currentColor"/>'],
