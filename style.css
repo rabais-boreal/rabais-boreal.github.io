@@ -392,3 +392,20 @@ footer,.fetes footer{background:#061c1a}
 @media(max-width:600px){.stats>div{padding:10px 14px}.stats b{font-size:24px}.news .w{border-radius:20px;margin:0 12px}}
 .hero .note{font-size:13px;margin-top:16px}
 .sec-h a{color:light-dark(#0f6b4f,#7fe0b5)}
+
+/* ===== Bandeau Amazon sous l'en-tête ===== */
+.amzf{padding:28px 0 8px}
+.amzf-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}
+.amzf-h h2{font-size:clamp(22px,2.8vw,30px)}
+.amzf-h p{margin:0;color:var(--mut);font-size:15px}
+.amzf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.amzf-g a{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;padding:18px;border-radius:20px;text-decoration:none;color:#1a1206;
+  background:linear-gradient(135deg,#ffe8b8,#ffc86b);box-shadow:0 10px 26px rgba(255,153,0,.22);transition:transform .15s,box-shadow .15s}
+.amzf-g a:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(255,153,0,.32)}
+.amzf-g svg{grid-row:span 3;width:44px;height:44px;padding:9px;border-radius:14px;background:#1a1206;color:#ffb22c}
+.amzf-g b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:19px;line-height:1.15}
+.amzf-g span{font-size:14px;opacity:.85}
+.amzf-g em{font-style:normal;font-weight:800;font-size:14px;margin-top:4px}
+.amzf small{display:block;margin-top:10px;font-size:12px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.amzf-g a:hover{transform:none}}
+@media(max-width:600px){.amzf-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.amzf-g a{grid-template-columns:minmax(0,1fr);padding:14px;row-gap:4px}.amzf-g svg{grid-row:auto;width:36px;height:36px;padding:7px}.amzf-g b{font-size:16px}.amzf-g span{display:none}.amzf-g em{font-size:13px}}
