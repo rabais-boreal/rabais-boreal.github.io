@@ -4,7 +4,7 @@ import json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 SITE_KEY = re.search(r'SOVRN_KEY="([0-9a-f]+)"', open("app.js").read()).group(1)  # clé publique du site, lue dans app.js
-SECRET = os.environ.get("SOVRN_SECRET", "").strip()
+SECRET = re.sub(r"(?i)^secret\s+", "", os.environ.get("SOVRN_SECRET", "").strip().strip('"'))
 API = f"https://comparisons.sovrn.com/api/affiliate/v3.5/sites/{SITE_KEY}/compare/prices/cad_en/by/accuracy"
 if not SECRET:
     sys.exit("SOVRN_SECRET manquant")
@@ -96,9 +96,9 @@ for u, x in urls.items():
             stats["errors"][str(code)] = str(res)[:200]
     if len(samples) < 12:
         samples.append({"store": x["s"], "name": x["n"], "why": why, "img": (got or {}).get("i")})
-    fails = fails + 1 if code in (401, 403) else 0
+    fails = fails + 1 if code in (401, 403) or "authorization" in str(res).lower() else 0
     if fails >= 5:
-        stats["aborted"] = "acces refuse (401/403) : verifier la cle secrete ou l'acces API chez Sovrn"
+        stats["aborted"] = "acces refuse par Sovrn (authorization error) : verifier que la cle secrete est celle du site " + SITE_KEY[:6] + "..."
         break
     time.sleep(0.05)
 
