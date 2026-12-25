@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-25T16:24Z",
+"updated": "2026-12-25T16:28Z",
 "count": 0,
 "img": {},
 "miss": {
@@ -197,14 +197,15 @@
 "https://www.sportchek.ca/en/sale-clearance/sale.html": "2026-12-25"
 },
 "stats": {
-"asked": 192,
+"asked": 5,
 "found": 0,
 "errors": {
 "500": "{\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"authorization error\"}"
 },
 "reasons": {
-"http500": 192
-}
+"http500": 5
+},
+"aborted": "acces refuse par Sovrn (authorization error) : verifier que la cle secrete est celle du site e7c224..."
 },
 "samples": [
 {
@@ -234,48 +235,6 @@
 {
 "store": "Altitude Sports",
 "name": "Cable Knit Meridian Crewneck Sweater - Men's",
-"why": "http500",
-"img": null
-},
-{
-"store": "Altitude Sports",
-"name": "Hyperboost GTX Running Shoes - Men's",
-"why": "http500",
-"img": null
-},
-{
-"store": "Altitude Sports",
-"name": "Down Sleeping Bag 25°F /-5°C Regular",
-"why": "http500",
-"img": null
-},
-{
-"store": "Altitude Sports",
-"name": "Yoot PAC Winter Boots - Big Kids",
-"why": "http500",
-"img": null
-},
-{
-"store": "Altitude Sports",
-"name": "Cinch Baggy Jeans - Women's",
-"why": "http500",
-"img": null
-},
-{
-"store": "Lacoste",
-"name": "Men's Water-Repellent Hooded Down Jacket",
-"why": "http500",
-"img": null
-},
-{
-"store": "Lacoste",
-"name": "Classic Fit Metallic Crocodile Polo Shirt",
-"why": "http500",
-"img": null
-},
-{
-"store": "Lacoste",
-"name": "Striped Wool V Neck Sweater",
 "why": "http500",
 "img": null
 }
