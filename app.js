@@ -268,8 +268,9 @@ const amzUrl=s=>"https://www.amazon.ca/gp/bestsellers"+(s?"/"+s:"")+"?tag="+AMZ_
   const box=new Date(y,11,26),days=Math.ceil((box-new Date(now.getFullYear(),m,d))/864e5);
   const tree='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2 3h-1l3 4h-1.5l3.5 5h-2l4 5H4l4-5H6l3.5-5H8l3-4h-1z" fill="#4cd47a"/><rect x="10.5" y="18" width="3" height="4" fill="#8b5a2b"/><circle cx="12" cy="1.8" r="1.4" fill="#ffd23f"/></svg>';
   const msg=()=>{const en=lang==="en";
+    if(m===11&&days===2)return en?`Merry Christmas Eve! <b>Boxing Day in 2 days</b>.`:`Joyeux réveillon ! <b>Boxing Day dans 2 jours</b>.`;
     if(m===11&&days>1)return en?`Happy Holidays! Boxing Day in <b>${days} days</b> — the biggest sales of the year are coming.`:`Joyeuses Fêtes ! Boxing Day dans <b>${days} jours</b> — les plus gros soldes de l'année arrivent.`;
-    if(m===11&&days===1)return en?`Merry Christmas Eve! <b>Boxing Day is tomorrow</b>.`:`Joyeux réveillon ! <b>Le Boxing Day, c'est demain</b>.`;
+    if(m===11&&days===1)return en?`Merry Christmas! <b>Boxing Day is tomorrow</b>.`:`Joyeux Noël ! <b>Le Boxing Day, c'est demain</b>.`;
     if(m===11&&days===0)return en?`<b>It's Boxing Day!</b> Prices are dropping everywhere.`:`<b>C'est le Boxing Day !</b> Les prix baissent partout.`;
     if(m===11)return en?`<b>Boxing Week</b> continues until December 31.`:`La <b>semaine du Boxing Day</b> continue jusqu'au 31 décembre.`;
     return en?`<b>Happy New Year!</b> The last holiday deals are here.`:`<b>Bonne année !</b> Voici les dernières aubaines des Fêtes.`};
