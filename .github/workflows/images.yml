@@ -1,0 +1,34 @@
+name: Photos des produits (Sovrn)
+on:
+  push:
+    branches: [main]
+    paths: [deals.json, scripts/images.py, .github/workflows/images.yml]
+  schedule:
+    - cron: "40 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: images
+  cancel-in-progress: false
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Chercher les photos
+        env:
+          SOVRN_SECRET: ${{ secrets.SOVRN_SECRET }}
+        run: python scripts/images.py
+      - name: Enregistrer images.json
+        run: |
+          git config user.name "rabais-boreal-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add images.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Photos des produits $(date -u +%F)"
+          git pull --rebase origin main
+          git push
