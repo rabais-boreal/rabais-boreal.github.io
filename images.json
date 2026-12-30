@@ -1,16 +1,13 @@
 {
-"updated": "2026-12-29T12:23Z",
+"updated": "2026-12-30T10:18Z",
 "count": 0,
 "img": {},
 "miss": {
-"https://www.altitude-sports.com/p/ugg-adirondack-xxv-boots-womens-ugg-1170591": "2026-12-28",
-"https://www.altitude-sports.com/p/sorel-yoot-pac-winter-boots-big-kids-srl-2176701": "2026-12-28",
 "https://www.lacoste.com/ca/en/lacoste/men/clothing/jackets-coats/BH5154-52.html?color=031": "2026-12-25",
 "https://www.aldoshoes.com/en-ca/products/kimmia-medium-brown": "2026-12-25",
 "https://www.aldoshoes.com/en-ca/products/zailah-black": "2026-12-25",
 "https://www.aldoshoes.com/en-ca/products/davio-brown": "2026-12-25",
 "https://www.mec.ca/en/products/clothing/deals": "2026-12-25",
-"https://www.mec.ca/fr/product/5047-246/manteau-nano-puff-de-patagonia-femmes": "2026-12-25",
 "https://www.mec.ca/en/products/footwear/deals": "2026-12-25",
 "https://www.gapcanada.ca/browse/category.do?cid=1127938": "2026-12-25",
 "https://www.simons.ca/en/product--4386-26312?colourId=1": "2026-12-25",
@@ -48,25 +45,18 @@
 "https://ca.ecco.com/product/ecco-street-lite/212803/51052": "2026-12-25",
 "https://www.sharkninja.ca/shark-powerdetect-reveal-xl-clean-empty/IP3262.html": "2026-12-25",
 "https://www.sharkninja.ca/shark-stainstriker-portable-carpet-upholstery-cleaner/PX201C.html": "2026-12-25",
-"https://www.sharkninja.ca/ninja-crispi-pro-6-in-1-countertop-glass-air-fryer-rose-quartz/AS101CRS.html": "2026-12-25",
-"https://www.sharkninja.ca/shark-glam-6-in-1-multi-styler-air-straightener-hair-dryer-pink/HD6051SPK.html": "2026-12-25",
 "https://www.logitech.com/en-ca/shop/p/mx-master-4.910-007558": "2026-12-25",
 "https://www.logitech.com/en-ca/shop/p/mx-brio-4k-webcam.960-001550": "2026-12-25",
 "https://www.logitech.com/en-ca/shop/p/mx-mechanical": "2026-12-25",
-"https://www.decathlon.ca/en/p/snow-sled-with-brakes-trilugik-500/351828/m8861759": "2026-12-25",
 "https://www.decathlon.ca/en/p/kids-snow-sled-with-brakes-trilugik-500-age-3-10/351994/m8861767": "2026-12-25",
 "https://www.decathlon.ca/en/p/kids-warm-and-waterproof-ski-pants-500-pnf-age-6-14/378388/c382m8990103": "2026-12-25",
-"https://www.decathlon.ca/en/p/men-s-waterproof-ski-and-snowboard-jacket-500/365757/c1m8992762": "2026-12-25",
 "https://www.decathlon.ca/en/p/mens-waterproof-winter-boots-nh-100-mid/338961/c382m8737445": "2026-12-25",
-"https://www.decathlon.ca/en/p/women-s-warm-and-breathable-ski-and-snowboard-pants-500/352882/c382m8872027": "2026-12-25",
 "https://ca.tommy.com/en/women/clothing/jackets/hooded-puffer-coat/XW06091-BDS.html": "2026-12-25",
-"https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-mens-tnf-nf0a3uzn": "2026-12-29",
-"https://www.altitude-sports.com/p/fjallraven-vidda-pro-trousers-pants-regular-mens-fjr-f87177": "2026-12-27",
-"https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-womens-tnf-nf0a3v1h": "2026-12-29",
-"https://www.altitude-sports.com/p/smartwool-merino-250-baselayer-bottom-mens-smt-sw016362": "2026-12-28",
-"https://www.altitude-sports.com/p/vuori-strato-long-sleeve-polo-mens-vuo-v1006": "2026-12-29",
-"https://www.altitude-sports.com/p/tentree-w-flint-pant-ten-tcw6649": "2026-12-29",
-"https://www.altitude-sports.com/p/hoka-bondi-9-running-shoes-womens-hoo-1162012": "2026-12-29"
+"https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-mens-tnf-nf0a3uzn": "2026-12-30",
+"https://www.altitude-sports.com/p/fjallraven-vidda-pro-trousers-pants-regular-mens-fjr-f87177": "2026-12-30",
+"https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-womens-tnf-nf0a3v1h": "2026-12-30",
+"https://www.altitude-sports.com/p/hoka-bondi-9-running-shoes-womens-hoo-1162012": "2026-12-30",
+"https://www.altitude-sports.com/p/the-north-face-veste-entirement-zippe-tnf-fleeski-pour-femme-tnf-nf0a88z2": "2026-12-30"
 },
 "stats": {
 "asked": 5,
@@ -82,13 +72,7 @@
 "samples": [
 {
 "store": "Altitude Sports",
-"name": "Vuori Strato Long Sleeve Polo - Men's",
-"why": "http500",
-"img": null
-},
-{
-"store": "Altitude Sports",
-"name": "tentree Flint Pant - Women's",
+"name": "TNF Fleeski Full-Zip Fleece Jacket - Women's",
 "why": "http500",
 "img": null
 },
@@ -101,6 +85,12 @@
 {
 "store": "Altitude Sports",
 "name": "The North Face ThermoBall Traction Mules V - Women's",
+"why": "http500",
+"img": null
+},
+{
+"store": "Altitude Sports",
+"name": "Fjallraven Vidda Pro Trousers Regular - Men's",
 "why": "http500",
 "img": null
 },
