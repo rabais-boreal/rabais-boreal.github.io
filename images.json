@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30T12:19Z",
+"updated": "2026-12-31T10:20Z",
 "count": 0,
 "img": {},
 "miss": {
@@ -20,8 +20,6 @@
 "https://www2.hm.com/en_ca/women/sale/view-all.html": "2026-12-25",
 "https://www2.hm.com/en_ca/men/sale/view-all.html": "2026-12-25",
 "https://www.aritzia.com/en/clothing/sale": "2026-12-25",
-"https://www.llbean.ca/llb/shop/5847948.html": "2026-12-25",
-"https://www.llbean.ca/llb/shop/129746.html": "2026-12-25",
 "https://www.brownsshoes.com/en/sale": "2026-12-25",
 "https://www.nike.com/ca/t/tech-mens-fleece-windrunner-full-zip-jacket-of8LkiGT/HV0949-411": "2026-12-25",
 "https://www.nike.com/ca/t/sportswear-club-mens-therma-fit-down-puffer-jacket-lsrhxhhO/IB2975-491": "2026-12-25",
@@ -37,12 +35,6 @@
 "https://www.newbalance.ca/en_ca/pd/fuelcell-ohtani-1/MSHOV1-46862.html": "2026-12-25",
 "https://www.newbalance.ca/en_ca/pd/fresh-foam-x-880v15/W880V15-48604.html": "2026-12-25",
 "https://www.saxxunderwear.ca/products/sxpp2vx_jbr": "2026-12-25",
-"https://www.saxxunderwear.ca/products/sxpp3n_blk": "2026-12-25",
-"https://www.saxxunderwear.ca/products/sxms20_bbl": "2026-12-25",
-"https://ca.ecco.com/product/ecco-soft-7/470824/51866": "2026-12-25",
-"https://ca.ecco.com/product/ecco-rugged-track/838204/51094": "2026-12-25",
-"https://ca.ecco.com/product/ecco-soft-7/440303/01001": "2026-12-25",
-"https://ca.ecco.com/product/ecco-street-lite/212803/51052": "2026-12-25",
 "https://www.sharkninja.ca/shark-powerdetect-reveal-xl-clean-empty/IP3262.html": "2026-12-25",
 "https://www.sharkninja.ca/shark-stainstriker-portable-carpet-upholstery-cleaner/PX201C.html": "2026-12-25",
 "https://www.logitech.com/en-ca/shop/p/mx-master-4.910-007558": "2026-12-25",
@@ -52,11 +44,13 @@
 "https://www.decathlon.ca/en/p/kids-warm-and-waterproof-ski-pants-500-pnf-age-6-14/378388/c382m8990103": "2026-12-25",
 "https://www.decathlon.ca/en/p/mens-waterproof-winter-boots-nh-100-mid/338961/c382m8737445": "2026-12-25",
 "https://ca.tommy.com/en/women/clothing/jackets/hooded-puffer-coat/XW06091-BDS.html": "2026-12-25",
-"https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-mens-tnf-nf0a3uzn": "2026-12-30",
+"https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-mens-tnf-nf0a3uzn": "2026-12-31",
 "https://www.altitude-sports.com/p/fjallraven-vidda-pro-trousers-pants-regular-mens-fjr-f87177": "2026-12-30",
-"https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-womens-tnf-nf0a3v1h": "2026-12-30",
+"https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-womens-tnf-nf0a3v1h": "2026-12-31",
 "https://www.altitude-sports.com/p/hoka-bondi-9-running-shoes-womens-hoo-1162012": "2026-12-30",
-"https://www.altitude-sports.com/p/the-north-face-veste-entirement-zippe-tnf-fleeski-pour-femme-tnf-nf0a88z2": "2026-12-30"
+"https://www.altitude-sports.com/p/the-north-face-veste-entirement-zippe-tnf-fleeski-pour-femme-tnf-nf0a88z2": "2026-12-31",
+"https://www.altitude-sports.com/p/levis-cinch-baggy-jeans-womens-lvs-001up": "2026-12-31",
+"https://www.altitude-sports.com/p/smartwool-everyday-anchor-line-crew-socks-unisex-smt-sw001735": "2026-12-31"
 },
 "stats": {
 "asked": 5,
@@ -72,7 +66,13 @@
 "samples": [
 {
 "store": "Altitude Sports",
-"name": "TNF Fleeski Full-Zip Fleece Jacket - Women's",
+"name": "The North Face TNF Fleeski Full-Zip Fleece Jacket - Women's",
+"why": "http500",
+"img": null
+},
+{
+"store": "Altitude Sports",
+"name": "Levi's Cinch Baggy Jeans - Women's",
 "why": "http500",
 "img": null
 },
@@ -90,13 +90,7 @@
 },
 {
 "store": "Altitude Sports",
-"name": "Fjallraven Vidda Pro Trousers Regular - Men's",
-"why": "http500",
-"img": null
-},
-{
-"store": "Altitude Sports",
-"name": "Hoka Bondi 9 Running Shoes - Women's",
+"name": "Smartwool Everyday Anchor Line Crew Socks - Unisex",
 "why": "http500",
 "img": null
 }
