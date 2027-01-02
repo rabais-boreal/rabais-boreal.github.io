@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-01T12:21Z",
+"updated": "2027-01-02T10:22Z",
 "count": 0,
 "img": {},
 "miss": {
@@ -8,7 +8,6 @@
 "https://www.aldoshoes.com/en-ca/products/zailah-black": "2026-12-25",
 "https://www.aldoshoes.com/en-ca/products/davio-brown": "2026-12-25",
 "https://www.mec.ca/en/products/clothing/deals": "2026-12-25",
-"https://www.mec.ca/en/products/footwear/deals": "2026-12-25",
 "https://www.gapcanada.ca/browse/category.do?cid=1127938": "2026-12-25",
 "https://www.simons.ca/en/product--12850-6262000?colourId=11": "2026-12-25",
 "https://www.simons.ca/en/product--9293-231258?colourId=1": "2026-12-25",
@@ -17,13 +16,10 @@
 "https://www2.hm.com/en_ca/women/sale/view-all.html": "2026-12-25",
 "https://www2.hm.com/en_ca/men/sale/view-all.html": "2026-12-25",
 "https://www.aritzia.com/en/clothing/sale": "2026-12-25",
-"https://www.brownsshoes.com/en/sale": "2026-12-25",
 "https://www.nike.com/ca/t/tech-mens-fleece-windrunner-full-zip-jacket-of8LkiGT/HV0949-411": "2026-12-25",
 "https://www.nike.com/ca/t/sportswear-club-mens-therma-fit-down-puffer-jacket-lsrhxhhO/IB2975-491": "2026-12-25",
-"https://www.nike.com/ca/t/sportswear-tech-fleece-womens-mid-rise-joggers-Wj0jJEcE/FB8330-621": "2026-12-25",
 "https://www.nike.com/ca/t/jordan-brooklyn-womens-puffer-jacket-Gv4WMv2D/IM7234-010": "2026-12-25",
 "https://reebok.ca/collections/sale": "2026-12-25",
-"https://www.adidas.ca/en/handball-spezial-shoes/BD7633.html": "2026-12-25",
 "https://www.adidas.ca/en/hyperboost-edge-running-shoes/KI0358.html": "2026-12-25",
 "https://www.adidas.ca/en/samba-og-shoes/KI6679.html": "2026-12-25",
 "https://www.underarmour.ca/en-ca/p/ua_charged_gemini_mens_running_shoes/3026501.html?dwvar_3026501_color=001": "2026-12-25",
@@ -33,18 +29,19 @@
 "https://www.newbalance.ca/en_ca/pd/fresh-foam-x-880v15/W880V15-48604.html": "2026-12-25",
 "https://www.saxxunderwear.ca/products/sxpp2vx_jbr": "2026-12-25",
 "https://www.sharkninja.ca/shark-stainstriker-portable-carpet-upholstery-cleaner/PX201C.html": "2026-12-25",
-"https://www.logitech.com/en-ca/shop/p/mx-master-4.910-007558": "2026-12-25",
-"https://www.logitech.com/en-ca/shop/p/mx-brio-4k-webcam.960-001550": "2026-12-25",
 "https://www.logitech.com/en-ca/shop/p/mx-mechanical": "2026-12-25",
 "https://www.decathlon.ca/en/p/kids-snow-sled-with-brakes-trilugik-500-age-3-10/351994/m8861767": "2026-12-25",
 "https://www.decathlon.ca/en/p/kids-warm-and-waterproof-ski-pants-500-pnf-age-6-14/378388/c382m8990103": "2026-12-25",
 "https://www.decathlon.ca/en/p/mens-waterproof-winter-boots-nh-100-mid/338961/c382m8737445": "2026-12-25",
-"https://ca.tommy.com/en/women/clothing/jackets/hooded-puffer-coat/XW06091-BDS.html": "2026-12-25",
 "https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-mens-tnf-nf0a3uzn": "2027-01-01",
 "https://www.altitude-sports.com/p/the-north-face-thermoball-traction-mules-v-womens-tnf-nf0a3v1h": "2027-01-01",
-"https://www.altitude-sports.com/p/hoka-bondi-9-running-shoes-womens-hoo-1162012": "2027-01-01",
 "https://www.altitude-sports.com/p/the-north-face-veste-entirement-zippe-tnf-fleeski-pour-femme-tnf-nf0a88z2": "2027-01-01",
-"https://www.altitude-sports.com/p/the-north-face-hydrenalite-down-hoodie-mens-tnf-nf0a5gie": "2027-01-01"
+"https://www.altitude-sports.com/p/the-north-face-hydrenalite-down-hoodie-mens-tnf-nf0a5gie": "2027-01-01",
+"https://ca.tommy.com/en/women/clothing/jackets/lightweight-quilted-hooded-jacket/XW09404-VLP.html": "2027-01-02",
+"https://ca.tommy.com/en/men/clothing/tops/cable-knit-quarter-zip-sweater/XM05669-LZP.html": "2027-01-02",
+"https://ca.tommy.com/en/sale/mens-sale/clothing/water-resistant-hooded-regatta-jacket/78J8297-VLP.html": "2027-01-02",
+"https://ca.tommy.com/en/men/clothing/tops/colorblock-flag-stripe-logo-t-shirt/78JB107-DCC.html": "2027-01-02",
+"https://ca.tommy.com/en/men/clothing/tops/long-sleeve-tonal-flag-logo-t-shirt/78JB627-FAP.html": "2027-01-02"
 },
 "stats": {
 "asked": 5,
@@ -59,32 +56,32 @@
 },
 "samples": [
 {
-"store": "Altitude Sports",
-"name": "The North Face TNF Fleeski Full-Zip Fleece Jacket",
+"store": "Tommy Hilfiger",
+"name": "Lightweight Quilted Hooded Jacket",
 "why": "http500",
 "img": null
 },
 {
-"store": "Altitude Sports",
-"name": "The North Face ThermoBall Traction Mules V - Men's",
+"store": "Tommy Hilfiger",
+"name": "Cable Knit Quarter-Zip Sweater",
 "why": "http500",
 "img": null
 },
 {
-"store": "Altitude Sports",
-"name": "The North Face ThermoBall Traction Mules V - Women's",
+"store": "Tommy Hilfiger",
+"name": "Water-Resistant Hooded Regatta Jacket",
 "why": "http500",
 "img": null
 },
 {
-"store": "Altitude Sports",
-"name": "Hoka Bondi 9 Running Shoes - Women's",
+"store": "Tommy Hilfiger",
+"name": "Colorblock Flag Stripe Logo T-Shirt",
 "why": "http500",
 "img": null
 },
 {
-"store": "Altitude Sports",
-"name": "The North Face Hydrenalite Down Hoodie - Men's",
+"store": "Tommy Hilfiger",
+"name": "Long-Sleeve Tonal Flag Logo T-Shirt",
 "why": "http500",
 "img": null
 }
